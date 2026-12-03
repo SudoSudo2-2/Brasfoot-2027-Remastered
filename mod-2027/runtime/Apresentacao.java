@@ -52,7 +52,15 @@ final class Apresentacao {
             if(f.getTitle()!=null && f.getTitle().matches("(?i)brasfoot( 22/?23)?"))f.setTitle("Brasfoot Remastered 2027");
             BufferedImage icon=imagem("icone.png");if(icon!=null)f.setIconImage(icon);
         }
+        centralizar(w);
         transicao(((RootPaneContainer)w).getRootPane());
+    }
+    static void centralizar(Window w){
+        if(!(w instanceof Frame || w instanceof Dialog) || w.getType()==Window.Type.POPUP)return;
+        if(w instanceof Frame && (((Frame)w).getExtendedState() & Frame.MAXIMIZED_BOTH)!=0)return;
+        Rectangle area=TelaUtil.getUsableBounds(w.getGraphicsConfiguration().getDevice());
+        w.setLocation(area.x+Math.max(0,(area.width-w.getWidth())/2),
+                      area.y+Math.max(0,(area.height-w.getHeight())/2));
     }
     private static final class Cortina extends JComponent {
         long inicio=System.nanoTime();
@@ -98,7 +106,7 @@ final class Apresentacao {
         b.addActionListener(e->nativo.dispatchEvent(new MouseEvent(nativo,MouseEvent.MOUSE_CLICKED,System.currentTimeMillis(),0,1,1,1,false,MouseEvent.BUTTON1)));
         return b;
     }
-    private static void inicio(JFrame frame){
+    static void inicio(JFrame frame){
         if(frame.getRootPane().getClientProperty("bf.inicio")!=null)return;
         Map<String,JLabel> labels=new HashMap<>();mapear(frame.getContentPane(),labels);
         if(!labels.keySet().containsAll(java.util.Arrays.asList("a.gr","a.gu","a.gs","a.gv")))return;

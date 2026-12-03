@@ -17,7 +17,7 @@ def motor(base, saida, javac):
         for nome in original.namelist():
             if nome.endswith(".jar") and "/" not in nome:
                 original.extract(nome, classes)
-        fontes = ["Apresentacao", "TelaUtil", "Fundos", "TemaPreto", "CarreiraRemaster"]
+        fontes = ["MenuFrame", "Apresentacao", "TelaUtil", "Fundos", "TemaPreto", "CarreiraRemaster"]
         subprocess.run([javac, "--release", "25", "-encoding", "UTF-8", "-cp", f"{base};{classes}/*",
                         "-d",str(classes),*[str(MOD/"runtime"/(f+".java")) for f in fontes],str(MOD/"runtime/editor/aD.java")],check=True)
         novos = {p.relative_to(classes).as_posix():p.read_bytes() for p in classes.rglob("*.class")}
@@ -32,6 +32,7 @@ def motor(base, saida, javac):
                 if dado.count(constante(antigo))!=1:
                     raise ValueError(f"Referência incompatível em {nome}")
                 novos[nome]=dado.replace(constante(antigo),constante(novo))
+        redirecionar(["a/gq.class"], b"javax/swing/JFrame", b"brasil2027/MenuFrame")
         redirecionar(["components/c.class","components/E.class","components/F.class"],
                      b"javax/imageio/ImageIO",b"brasil2027/Fundos")
         redirecionar(["d/n.class","d/X.class","forms/h.class","best/S.class"],
