@@ -188,6 +188,12 @@ A tabela apresenta as principais frentes de desenvolvimento do BF27 Remastered. 
 | 🎨 Interface e dados | Modernizar telas e revisar escudos, estádios, estatísticas e geração de nomes. |
 | 🧪 Estabilidade | Testar carreiras de múltiplas temporadas, migração de saves e regressões. |
 
+## Finanças do clube
+
+Abra **Finanças** na barra do clube para consultar o extrato, os vencimentos e a projeção por campeonato. A bilheteria prevista considera os mandos já agendados e a arrecadação da carreira. O prêmio por título aparece separadamente. Em uma carreira antiga, o extrato começa pelo saldo de abertura.
+
+Em **Contas e crédito**, confira o total com juros e o prazo antes de contratar. Em **Interessados**, veja as empresas compatíveis com a divisão e a reputação do clube. **Propor contrato** permite consultar o catálogo completo e negociar espaço, duração, pagamentos mensais ou anuais, luvas e bônus por vitória. A primeira parcela vence na assinatura. Os valores e as exigências são simulados pelo jogo.
+
 ## 📥 Como jogar
 
 Baixe o instalador para Windows na [última release](https://github.com/SudoSudo2-2/Brasfoot-2027-Remastered/releases/latest/download/Instalar-Brasfoot-2027-Remastered.exe). O jogo usa Java 25. Se necessário, o instalador oferece baixar o Eclipse Temurin 25 para uso exclusivo do jogo. A remoção do Brasfoot original é opcional e depende da verificação da instalação e da migração dos saves.

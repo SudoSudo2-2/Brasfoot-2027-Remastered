@@ -144,7 +144,9 @@ public final class CarreiraRemaster {
             });
             JPanel galeria=caixa(null);galeria.add(total,BorderLayout.NORTH);
             JPanel topoClubes=liso(new BorderLayout());topoClubes.add(clubes,BorderLayout.NORTH);
-            JScrollPane scroll=new JScrollPane(topoClubes);scroll.getViewport().setBackground(FUNDO);scroll.setBorder(BorderFactory.createEmptyBorder());scroll.getVerticalScrollBar().setUnitIncrement(24);galeria.add(scroll);
+            JScrollPane scroll=new JScrollPane(topoClubes,ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED,ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+            scroll.setPreferredSize(new Dimension(486,310));
+            scroll.getViewport().setBackground(FUNDO);scroll.setBorder(BorderFactory.createEmptyBorder());scroll.getVerticalScrollBar().setUnitIncrement(24);galeria.add(scroll);
             JScrollPane secoes=new JScrollPane(abas);secoes.setPreferredSize(new Dimension(177,120));galeria.add(secoes,BorderLayout.WEST);
             centro.add(galeria);p.add(centro);
             JPanel rodape=liso(new BorderLayout());rodape.add(linha(texto("Clube",12,SUAVE),item(p,"BN")));
@@ -225,6 +227,8 @@ public final class CarreiraRemaster {
                 }
             }
             clubes.revalidate();clubes.repaint();
+            JViewport viewport=(JViewport)SwingUtilities.getAncestorOfClass(JViewport.class,clubes);
+            if(viewport!=null)viewport.setViewPosition(new Point());
         }
         void selecionar(ah t){
             for(int i=0;i<originais.length;i++){

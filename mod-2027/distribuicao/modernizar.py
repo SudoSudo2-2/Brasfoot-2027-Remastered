@@ -1,4 +1,5 @@
 """Aplica a UI Java 25 ao motor da release 2.2.0, sem alterar o original."""
+from caixa import instrumentar
 import argparse
 from pathlib import Path
 import struct
@@ -17,10 +18,15 @@ def motor(base, saida, javac):
         for nome in original.namelist():
             if nome.endswith(".jar") and "/" not in nome:
                 original.extract(nome, classes)
-        fontes = ["MenuFrame", "Apresentacao", "TelaUtil", "Fundos", "TemaPreto", "CarreiraRemaster"]
+        fontes = ["Gestao", "GestaoUI", "AgendaClube", "Financas", "FinancasUI", "Premiacao", "ProjecaoFinanceira",
+                  "TabelaAcademia", "CentroUI", "JunioresUI", "MenuFrame", "Apresentacao", "TelaUtil", "Fundos", "TemaPreto", "CarreiraRemaster"]
         subprocess.run([javac, "--release", "25", "-encoding", "UTF-8", "-cp", f"{base};{classes}/*",
                         "-d",str(classes),*[str(MOD/"runtime"/(f+".java")) for f in fontes],str(MOD/"runtime/editor/aD.java")],check=True)
         novos = {p.relative_to(classes).as_posix():p.read_bytes() for p in classes.rglob("*.class")}
+        novos["best/ah.class"]=instrumentar(original.read("best/ah.class"))
+        catalogo=MOD/"patrocinios"
+        novos.update({"brasil2027/patrocinios/"+p.relative_to(catalogo).as_posix():p.read_bytes()
+                      for p in catalogo.rglob("*") if p.is_file() and p.suffix in {".tsv", ".png"}})
         novos.update({"brasil2027/arte/"+p.name:p.read_bytes() for p in (MOD/"arte").iterdir() if p.is_file()})
         novos["brasil2027/escudos-carreira.tsv"]=(MOD/"escudos-carreira.tsv").read_bytes()
         novos["brasil2027/versao.txt"]=b"3.0.0"
@@ -32,6 +38,7 @@ def motor(base, saida, javac):
                 if dado.count(constante(antigo))!=1:
                     raise ValueError(f"Referência incompatível em {nome}")
                 novos[nome]=dado.replace(constante(antigo),constante(novo))
+        redirecionar(["a/ds.class"], b"b/N", b"brasil2027/TabelaAcademia")
         redirecionar(["a/gq.class"], b"javax/swing/JFrame", b"brasil2027/MenuFrame")
         redirecionar(["components/c.class","components/E.class","components/F.class"],
                      b"javax/imageio/ImageIO",b"brasil2027/Fundos")
