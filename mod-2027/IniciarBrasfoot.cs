@@ -81,7 +81,7 @@ class IniciarBrasfoot {
             }catch(Exception ex){File.WriteAllText("atualizacao.log",DateTime.Now+" "+ex.Message);}
             finally{if(dono)lockfile.ReleaseMutex();}
         }
-        try{Process.Start(new ProcessStartInfo(Path.GetFullPath(Motor)){WorkingDirectory=Directory.GetCurrentDirectory()});}
+        try{Java25.Abrir(Directory.GetCurrentDirectory());}
         catch(Exception ex){MessageBox.Show(ex.Message,"Brasfoot");}
     }
 }

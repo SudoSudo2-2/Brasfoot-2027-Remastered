@@ -13,8 +13,8 @@ internal class Setup {
     const string Nome="Brasfoot 2027 Remastered";
     const string Marca=".remastered-manifest";
     static readonly string Raiz=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs",Nome);
-    static string Hash(string file){using(var f=File.OpenRead(file))using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(f)).Replace("-","");}
-    static string Alvo(string root,string name){
+    internal static string Hash(string file){using(var f=File.OpenRead(file))using(var h=SHA256.Create())return BitConverter.ToString(h.ComputeHash(f)).Replace("-","");}
+    internal static string Alvo(string root,string name){
         if(Path.IsPathRooted(name)||name.Contains(":")||Array.Exists(name.Replace('\\','/').Split('/'),s=>s=="."||s==".."||s==""))throw new InvalidDataException(name);
         string path=Path.GetFullPath(Path.Combine(root,name));
         for(string p=path;p!=null;p=Path.GetDirectoryName(p)){
@@ -31,7 +31,7 @@ internal class Setup {
         }
         return m;
     }
-    static void Aplicar(string root){
+    static void Aplicar(string root,Action<string> status){
         Directory.CreateDirectory(root);
         string marker=Alvo(root,Marca);
         if(!File.Exists(marker)&&Directory.GetFileSystemEntries(root).Length!=0)throw new IOException("A pasta de destino já contém outra instalação: "+root);
@@ -45,7 +45,9 @@ internal class Setup {
             using(var zip=new ZipArchive(resource,ZipArchiveMode.Read)){
                 var manifest=zip.GetEntry(Marca);string novo=Path.Combine(temp,"manifesto");manifest.ExtractToFile(novo);
                 var entradas=Ler(novo);
+                int processados=0;
                 foreach(var par in entradas){
+                    if(processados++%80==0)status("Instalando arquivos do jogo · "+processados+" / "+entradas.Count);
                     string name=par.Key,dest=Alvo(root,name),anterior;
                     bool existe=File.Exists(dest);
                     if(existe){
@@ -86,7 +88,24 @@ internal class Setup {
         Directory.CreateDirectory(folder);
         dynamic shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
         dynamic link=shell.CreateShortcut(Path.Combine(folder,Nome+".lnk"));
-        link.TargetPath=Path.Combine(Raiz,"Iniciar-Brasfoot.exe");link.WorkingDirectory=Raiz;link.IconLocation=Path.Combine(Raiz,"Brasfoot-Interface.exe")+",0";link.Save();
+        link.TargetPath=Path.Combine(Raiz,"Iniciar-Brasfoot.exe");link.WorkingDirectory=Raiz;link.IconLocation=Path.Combine(Raiz,"remastered.ico")+",0";link.Save();
+    }
+    internal static void Instalar(string root,string origem,bool remover,Action<string> status){
+        using(var mutex=new Mutex(false,"Local\\BrasfootRemasteredInstalador")){
+            try{if(!mutex.WaitOne(30000))throw new IOException("Outra instalação está em andamento.");}catch(AbandonedMutexException){}
+            try{
+                Aplicar(root,status);
+                if(origem!=null){
+                    status("Migrando e verificando carreiras…");
+                    var copias=Original.Migrar(origem,root);
+                    if(remover){status("Removendo a instalação original…");Original.Remover(origem,root,copias);}
+                }
+                if(String.Equals(root,Raiz,StringComparison.OrdinalIgnoreCase)){
+                    Atalho(Environment.GetFolderPath(Environment.SpecialFolder.Programs));
+                    Atalho(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory));
+                }
+            }finally{mutex.ReleaseMutex();}
+        }
     }
     [STAThread] static int Main(string[] args){
         bool local=args.Length==1 && args[0]=="--instalar";bool teste=args.Length==2&&args[0]=="--teste";
@@ -94,18 +113,16 @@ internal class Setup {
         string root=teste?Path.GetFullPath(args[1]):Raiz;
         try{
             if(auto){try{using(var parent=Process.GetProcessById(pid)){if(!parent.WaitForExit(15000))throw new IOException("O iniciador ainda está aberto.");}}catch(ArgumentException){}}
-            if(!auto&&!teste&&!local&&MessageBox.Show("Instalar ou atualizar em "+root+"?",Nome,MessageBoxButtons.OKCancel)!=DialogResult.OK)return 0;
-            using(var mutex=new Mutex(false,"Local\\BrasfootRemasteredInstalador")){
-                try{if(!mutex.WaitOne(30000))throw new IOException("Outra instalação está em andamento.");}catch(AbandonedMutexException){}
-                try{Aplicar(root);}finally{mutex.ReleaseMutex();}
+            if(!auto&&!teste&&!local){
+                Application.EnableVisualStyles();
+                using(var janela=new JanelaInstalador(root))Application.Run(janela);
+                return 0;
             }
-            if(!teste){
-                Atalho(Environment.GetFolderPath(Environment.SpecialFolder.Programs));
-                Atalho(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory));
-                if(auto || (!local && MessageBox.Show("Instalação concluída. Abrir o jogo?",Nome,MessageBoxButtons.YesNo)==DialogResult.Yes))
-                    Process.Start(new ProcessStartInfo(Path.Combine(root,"Brasfoot-Interface.exe")){WorkingDirectory=root});
-            }
+            if(!teste)Java25.Obter(delegate{});
+            Instalar(root,null,false,delegate{});
+            if(auto)Java25.Abrir(root);
             return 0;
-        }catch(Exception ex){if(teste)Console.Error.WriteLine(ex);else MessageBox.Show(ex.Message,Nome);return 1;}
+        }catch(OperationCanceledException){return 1;}
+        catch(Exception ex){if(teste)Console.Error.WriteLine(ex);else MessageBox.Show(ex.Message,Nome);return 1;}
     }
 }

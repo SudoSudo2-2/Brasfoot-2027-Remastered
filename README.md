@@ -190,7 +190,7 @@ A tabela apresenta as principais frentes de desenvolvimento do BF27 Remastered. 
 
 ## 📥 Como jogar
 
-Baixe o instalador para Windows na [última release](https://github.com/SudoSudo2-2/Brasfoot-2027-Remastered/releases/latest/download/Instalar-Brasfoot-2027-Remastered.exe). O jogo usa Java 8 instalado no computador.
+Baixe o instalador para Windows na [última release](https://github.com/SudoSudo2-2/Brasfoot-2027-Remastered/releases/latest/download/Instalar-Brasfoot-2027-Remastered.exe). O jogo usa Java 25. Se necessário, o instalador oferece baixar o Eclipse Temurin 25 para uso exclusivo do jogo. A remoção do Brasfoot original é opcional e depende da verificação da instalação e da migração dos saves.
 
 1. Execute **Instalar-Brasfoot-2027-Remastered.exe**. O pacote reúne a base do Brasfoot 22–23 e o patch em uma pasta própria do usuário.
 2. Abra **Brasfoot 2027 Remastered** pelo menu Iniciar ou pela área de trabalho. Esse atalho consulta a release mais recente antes de abrir o jogo.
