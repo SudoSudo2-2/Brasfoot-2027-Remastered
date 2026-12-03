@@ -8,7 +8,7 @@
 ![Java](https://img.shields.io/badge/Linguagem-Java-f89820?style=for-the-badge)
 ![Projeto independente](https://img.shields.io/badge/Projeto-Independente-2563eb?style=for-the-badge)
 
-**Mais do que conquistar títulos: construa um legado.**
+**Melhor patch atual do brasfoot22-23!.**
 
 Simulação de futebol • Gestão de clubes • Carreira • História • Realismo
 
