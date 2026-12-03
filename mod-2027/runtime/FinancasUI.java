@@ -32,7 +32,12 @@ final class FinancasUI {
             botao.setHorizontalTextPosition(SwingConstants.CENTER);botao.setVerticalTextPosition(SwingConstants.BOTTOM);
             botao.setFocusable(false);botao.setBorderPainted(false);botao.setContentAreaFilled(false);botao.setForeground(ancora.getForeground());
             botao.addActionListener(ev->{if(painel.qp()!=null)new FinancasUI(painel).abrir();});
-            ancora.putClientProperty("brasfoot.financas",botao);bar.add(botao,bar.getComponentZOrder(ancora));bar.revalidate();
+            ancora.putClientProperty("brasfoot.financas",botao);
+            int posicao=bar.getComponentZOrder(ancora);
+            for(Component item:bar.getComponents())if(item instanceof JButton nativo && nativo.getClientProperty("brasfoot.estadio")!=null){
+                posicao=bar.getComponentZOrder(item)+1;break;
+            }
+            bar.add(botao,posicao);bar.revalidate();
         }
         botao.setVisible(visivel);
     }
