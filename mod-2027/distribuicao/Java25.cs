@@ -14,20 +14,26 @@ using System.Windows.Forms;
 internal static class Java25 {
     const string Api="https://api.adoptium.net/v3/assets/latest/25/hotspot";
     internal static readonly string Privado=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"BrasfootRemastered","Java");
+    static string Pasta(string valor){
+        if(String.IsNullOrWhiteSpace(valor))return null;
+        string path=Environment.ExpandEnvironmentVariables(valor.Trim().Trim('"'));
+        if(path.IndexOfAny(Path.GetInvalidPathChars())>=0||!Directory.Exists(path))return null;
+        return Path.IsPathRooted(path)?path:null;
+    }
     internal static string Localizar(){
         var locais=new List<string>();
         if(Directory.Exists(Privado))locais.AddRange(Directory.GetDirectories(Privado,"temurin-*"));
-        locais.Add(Environment.GetEnvironmentVariable("JAVA_HOME"));
+        locais.Add(Pasta(Environment.GetEnvironmentVariable("JAVA_HOME")));
         foreach(var nome in new[]{"ProgramW6432","ProgramFiles","ProgramFiles(x86)"}){
-            var prefixo=Environment.GetEnvironmentVariable(nome);
+            var prefixo=Pasta(Environment.GetEnvironmentVariable(nome));
             if(String.IsNullOrEmpty(prefixo))continue;
             foreach(var marca in new[]{"Java","Eclipse Adoptium","Microsoft","Amazon Corretto","Zulu","BellSoft"}){
                 var pasta=Path.Combine(prefixo,marca);
                 if(Directory.Exists(pasta))locais.AddRange(Directory.GetDirectories(pasta));
             }
         }
-        foreach(var bin in (Environment.GetEnvironmentVariable("PATH")??"").Split(';')){
-            if(bin.Length==0||!Path.IsPathRooted(bin)||!Directory.Exists(bin))continue;
+        foreach(var entrada in (Environment.GetEnvironmentVariable("PATH")??"").Split(';')){
+            var bin=Pasta(entrada);if(bin==null)continue;
             if(File.Exists(Path.Combine(bin,"javaw.exe"))){
                 var parent=Directory.GetParent(bin.TrimEnd('\\'));if(parent!=null)locais.Add(parent.FullName);
             }

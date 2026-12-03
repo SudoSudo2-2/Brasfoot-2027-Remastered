@@ -32,9 +32,7 @@ def build(args):
         work=Path(temp)
         base=work/"base"
         subprocess.run([args.sevenzip,"x",str(args.original),"-o"+str(base),"-y"],check=True,stdout=subprocess.DEVNULL)
-        engine=out/ENGINE
-        if args.motor.resolve()==engine.resolve():
-            raise ValueError("Motor de entrada e arquivo de saída coincidem.")
+        engine=work/ENGINE
         referencias=["System.Windows.Forms","System.Web.Extensions","System.IO.Compression","System.IO.Compression.FileSystem"]
         compile_cs([HERE/"Compatibilidade.cs",HERE/"Java25.cs"],work/"entrada.exe",referencias)
         recursos={"brasil2027/arte/"+nome:(ARTE/nome).read_bytes()

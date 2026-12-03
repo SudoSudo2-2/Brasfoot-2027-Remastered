@@ -43,8 +43,7 @@ class IniciarBrasfoot {
             var dados=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(json);
             var tag=(string)dados["tag_name"];Version nova;
             if(!Version.TryParse(tag.TrimStart('v'),out nova)||nova<=Versao(Motor))return false;
-            bool completo=File.Exists(".remastered-manifest");
-            string asset=completo?"Instalar-Brasfoot-2027-Remastered.exe":Motor;
+            string asset="Instalar-Brasfoot-2027-Remastered.exe";
             foreach(Dictionary<string,object> item in (IEnumerable)dados["assets"]){
                 if(!asset.Equals(item["name"]))continue;
                 string digest=Convert.ToString(item["digest"]), url=(string)item["browser_download_url"];
@@ -52,8 +51,8 @@ class IniciarBrasfoot {
                 string tmp=Path.GetFullPath(Motor+"."+Guid.NewGuid()+".tmp");
                 try{
                     client.DownloadFile(url,tmp);
-                    if(Hash(tmp)!=digest || (!completo && Versao(tmp)!=nova))throw new InvalidDataException("Verificação da atualização falhou.");
-                    if(completo){
+                    if(Hash(tmp)!=digest)throw new InvalidDataException("Verificação da atualização falhou.");
+                    {
                         string cache=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"BrasfootRemastered","Atualizacoes");
                         Directory.CreateDirectory(cache);
                         string setup=Path.Combine(cache,"Instalar-Brasfoot.exe");
@@ -61,9 +60,7 @@ class IniciarBrasfoot {
                         Process.Start(new ProcessStartInfo(setup,"--atualizar "+Process.GetCurrentProcess().Id){WorkingDirectory=cache});
                         return true;
                     }
-                    File.Replace(tmp,Motor,Motor+".anterior",true);
                 }finally{if(File.Exists(tmp))File.Delete(tmp);}
-                return false;
             }
             throw new InvalidDataException("A release não contém "+asset);
         }
