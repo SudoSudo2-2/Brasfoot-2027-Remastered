@@ -190,14 +190,13 @@ A tabela apresenta as principais frentes de desenvolvimento do BF27 Remastered. 
 
 ## 📥 Como jogar
 
-Quando uma versão jogável for disponibilizada, consulte a aba **Releases** deste repositório para obter os arquivos, as notas da versão e as instruções de instalação correspondentes.
+Baixe o instalador para Windows na [última release](https://github.com/SudoSudo2-2/Brasfoot-2027-Remastered/releases/latest/download/Instalar-Brasfoot-2027-Remastered.exe). O jogo usa Java 8 instalado no computador.
 
-1. Escolha uma versão disponibilizada para download.
-2. Confira os requisitos e as instruções específicas da versão.
-3. Faça backup dos saves antes de instalar qualquer atualização.
-4. Instale ou execute o projeto conforme as orientações daquela distribuição.
+1. Execute **Instalar-Brasfoot-2027-Remastered.exe**. O pacote reúne a base do Brasfoot 22–23 e o patch em uma pasta própria do usuário.
+2. Abra **Brasfoot 2027 Remastered** pelo menu Iniciar ou pela área de trabalho. Esse atalho consulta a release mais recente antes de abrir o jogo.
+3. Para trazer uma carreira de outra instalação, feche o jogo e copie os arquivos dessa carreira da pasta `sav` antiga para `%LOCALAPPDATA%\Programs\Brasfoot 2027 Remastered\sav`. Preserve os arquivos que já existirem com o mesmo nome.
 
-A compatibilidade, os requisitos do sistema e as instruções exatas de execução dependem da versão publicada.
+As atualizações comparam os arquivos instalados com o manifesto da versão anterior. Carreiras, preferências, arquivos adicionais e dados personalizados são preservados. O executável avulso **Brasfoot-Interface.exe** atende às instalações antigas que já usam o iniciador da versão 2.1.
 
 ## 🤝 Como contribuir
 
