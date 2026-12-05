@@ -118,7 +118,9 @@ class IniciarBrasfoot {
                 try{dono=lockfile.WaitOne(15000);}catch(AbandonedMutexException){dono=true;}
                 if(dono){
                     string repo=File.Exists("atualizacoes.github.txt")?File.ReadAllText("atualizacoes.github.txt").Trim():RepositorioPadrao;
-                    if(repo.Length>0&&Atualizar(repo))return;
+                    bool iniciouAtualizacao=repo.Length>0&&Atualizar(repo);
+                    try{if(File.Exists("atualizacao.log"))File.Delete("atualizacao.log");}catch{}
+                    if(iniciouAtualizacao)return;
                 }
             }catch(Exception ex){File.WriteAllText("atualizacao.log",DateTime.Now+" "+ex);}
             finally{if(dono)lockfile.ReleaseMutex();}
