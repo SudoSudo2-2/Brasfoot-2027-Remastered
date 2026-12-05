@@ -1,4 +1,4 @@
-"""Aplica a UI Java 25 ao motor da release 2.2.0, sem alterar o original."""
+"""Compila e integra os módulos Java 25 sem alterar o motor de entrada."""
 from caixa import instrumentar
 import argparse
 from pathlib import Path
@@ -18,7 +18,7 @@ def motor(base, saida, javac, version):
         for nome in original.namelist():
             if nome.endswith(".jar") and "/" not in nome:
                 original.extract(nome, classes)
-        fontes = ["Gestao", "GestaoUI", "AgendaClube", "Financas", "FinancasUI", "Premiacao", "ProjecaoFinanceira",
+        fontes = ["Gestao", "GestaoUI", "AgendaClube", "Financas", "FinancasUI", "Premiacao", "Estadual", "CopaBrasil", "CopaBrasil2027", "Intercontinental", "Mundial2029", "ProjecaoFinanceira",
                   "TabelaAcademia", "CentroUI", "JunioresUI", "MenuFrame", "Apresentacao", "TelaUtil", "Fundos", "TemaPreto", "CarreiraRemaster", "TimesUI"]
         subprocess.run([javac, "--release", "25", "-encoding", "UTF-8", "-cp", f"{base};{classes}/*",
                         "-d",str(classes),*[str(MOD/"runtime"/(f+".java")) for f in fontes],str(MOD/"runtime/editor/aD.java")],check=True)
@@ -35,9 +35,13 @@ def motor(base, saida, javac, version):
                 return bytes([1])+struct.pack(">H",len(valor))+valor
             for nome in nomes:
                 dado=original.read(nome)
-                if dado.count(constante(antigo))!=1:
+                velha, nova = constante(antigo), constante(novo)
+                if dado.count(velha)==1:
+                    novos[nome]=dado.replace(velha,nova)
+                elif dado.count(velha)==0 and dado.count(nova)==1:
+                    novos[nome]=dado
+                else:
                     raise ValueError(f"Referência incompatível em {nome}")
-                novos[nome]=dado.replace(constante(antigo),constante(novo))
         redirecionar(["a/ds.class"], b"b/N", b"brasil2027/TabelaAcademia")
         redirecionar(["a/gq.class"], b"javax/swing/JFrame", b"brasil2027/MenuFrame")
         redirecionar(["components/c.class","components/E.class","components/F.class"],
@@ -45,7 +49,17 @@ def motor(base, saida, javac, version):
         redirecionar(["d/n.class","d/X.class","forms/h.class","best/S.class"],
                      b"sun/java2d/SunGraphicsEnvironment",b"brasil2027/TelaUtil")
         java=Path(javac).with_name("java.exe") if Path(javac).parent!=Path(".") else "java"
-        for nome, ferramenta in [("best/ah","Uniformizar"),("d/n","PrepararTelas"),("best/S","PrepararTelas")]:
+        uniformizar=original.read("best/ah.class")
+        ja_uniforme=(b"brasil2027/Financas" in uniformizar and b"uniforme" in uniformizar and b"uniformes" in uniformizar)
+        if not ja_uniforme:
+            lista=[("best/ah","Uniformizar")]
+        else:
+            lista=[]
+        for classe, metodo in (("d/n","editor"),("best/S","exibir")):
+            dado=original.read(classe+".class")
+            if not (b"brasil2027/Apresentacao" in dado and metodo.encode() in dado):
+                lista.append((classe,"PrepararTelas"))
+        for nome, ferramenta in lista:
             preparado=classes/"transformacao.bin"
             preparado.write_bytes(novos[nome+".class"])
             subprocess.run([str(java), "--class-path", f"{base};{classes}/*",

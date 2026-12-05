@@ -8,6 +8,7 @@ import best.L;
 import f.o;
 import f.s;
 import f.z;
+import components.y;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -29,6 +30,7 @@ public final class Premiacao {
     public static void depoisDoTitulo(at owner, L competition, ah champion, ah runnerUp) {
         if (owner == null || competition == null || champion == null) return;
         String name = (owner.getNome() + " " + competition.getNome()).toLowerCase(Locale.ROOT);
+        if (pagarInternacionais(owner, competition, champion, runnerUp, name)) return;
         if (name.contains("copa do nordeste") || name.contains("copa nordeste")) {
             pagarRegional((competition instanceof s) ? (s)competition : null,
                     champion, runnerUp, "nordeste");
@@ -40,6 +42,8 @@ public final class Premiacao {
             return;
         }
         if (name.contains("sul-sudeste") || name.contains("sul sudeste")) {
+            // A CBF suspendeu a Copa Sul-Sudeste em 2027; não creditar a verba de 2026.
+            if (Temporada.ano() == 2027) return;
             pagarRegional((competition instanceof s) ? (s)competition : null,
                     champion, runnerUp, "sul-sudeste");
             return;
@@ -70,6 +74,377 @@ public final class Premiacao {
             long amount = official(state, division, marker, place);
             if (amount == -1) amount = estimate(division, place);
             if (amount > 0) pagar(club, "estadual-" + state + "-" + division, place, amount);
+        }
+    }
+
+    private static boolean pagarInternacionais(at owner, L competition, ah champion,
+            ah runnerUp, String name) {
+        String ids = name;
+        String[] keys = owner.mA();
+        if (keys != null) for (String key : keys)
+            if (key != null) ids += " " + key.toLowerCase(Locale.ROOT);
+        if (ids.contains("tr_libertadores")) {
+            pagarConmebol(owner, competition, "libertadores", champion, runnerUp);
+            return true;
+        }
+        if (ids.contains("tr_sulamericana")) {
+            pagarConmebol(owner, competition, "sul-americana", champion, runnerUp);
+            return true;
+        }
+        if (owner instanceof Mundial2029 || ids.contains("tr_mundialclubes")) {
+            if (owner instanceof Mundial2029)
+                pagarMundial((Mundial2029)owner, champion, runnerUp);
+            return true;
+        }
+        if (ids.contains("tr_recopasulamaericana") || name.contains("recopa sul-americana")) {
+            if (eventoFinal(owner, competition, champion)) {
+                pagar(champion, "recopa-sul-americana", 1, usd(1800000));
+                pagar(runnerUp, "recopa-sul-americana", 2, usd(900000));
+            }
+            return true;
+        }
+        if (name.contains("supercopa rei") || ids.contains("tr_supercopa")) {
+            if (eventoFinal(owner, competition, champion)) {
+                pagar(champion, "supercopa-rei", 1, 6350000 + usd(1000000));
+                pagar(runnerUp, "supercopa-rei", 2, 6350000);
+            }
+            return true;
+        }
+        if (ids.contains("tr_ligacampeoes")) {
+            pagarUefa(owner, competition, champion, runnerUp);
+            return true;
+        }
+        if (ids.contains("tr_ligaafc")) {
+            pagarAfc(owner, competition, champion, runnerUp);
+            return true;
+        }
+        if (ids.contains("tr_ligacaf")) {
+            pagarCaf(owner, competition, champion, runnerUp);
+            return true;
+        }
+        if (ids.contains("tr_ligaconcacaf")) {
+            if (eventoFinal(owner, competition, champion))
+                pagar(champion, "concacaf-champions-cup", 1, usd(5000000));
+            return true;
+        }
+        if (ids.contains("tr_ligaofc")) return true; // Sem prêmio monetário público localizado.
+        if (owner instanceof Intercontinental) return true; // Pago ao avançar cada chave da FIFA.
+        return false;
+    }
+
+    private static void pagarConmebol(at owner, L competition, String code, ah champion, ah runnerUp) {
+        boolean libertadores = "libertadores".equals(code);
+        long groupFee = usd(libertadores ? 1000000 : 300000);
+        long groupWin = usd(libertadores ? 340000 : 125000);
+        f.s groups = faseLiga(owner, "Fase de Grupos");
+        if (groups != null) {
+            List fixtures = partidas(owner, groups);
+            boolean complete = !fixtures.isEmpty();
+            for (Object value : fixtures) if (!((I)value).e()) complete = false;
+            if (complete) {
+            for (Object value : groups.yK())
+                if (value instanceof ah) pagar((ah)value, code + "-grupos", 0, groupFee);
+            for (Object value : fixtures) {
+                I match = (I)value;
+                if (!match.e() || match.hc() == null || match.hd() == null) continue;
+                if (match.hu() > match.hw()) pagar(match.hc(), code + "-vitoria", match.hM(), groupWin);
+                else if (match.hw() > match.hu()) pagar(match.hd(), code + "-vitoria", match.hM(), groupWin);
+            }
+            }
+        }
+
+        f.z preliminary = faseChave(owner, "Fase Preliminar");
+        if (preliminary != null) {
+            List rounds = preliminary.zp();
+            if (libertadores) {
+                long[] fees = {400000, 500000, 600000};
+                for (int i = 0; i < rounds.size(); i++) {
+                    long fee = usd(fees[Math.min(i, fees.length - 1)]);
+                    pagarParticipantes((f.G)rounds.get(i), code + "-preliminar-" + i, fee);
+                }
+            } else {
+                for (int i = 0; i < rounds.size(); i++) {
+                    f.G round = (f.G)rounds.get(i);
+                    for (Object match : jogos(round)) if (match instanceof I) {
+                        I game = (I)match;
+                        if (!game.e()) continue;
+                        pagar(game.hc(), code + "-preliminar-casa", game.hM(), usd(225000));
+                        pagar(game.hd(), code + "-preliminar-fora", game.hM(), usd(250000));
+                    }
+                }
+            }
+        }
+
+        f.z finals = faseChave(owner, "Fase Final");
+        if (finals != null) {
+            List rounds = finals.zp();
+            long[] libFees = {1250000, 1700000, 2300000};
+            long[] sulaFees = {500000, 600000, 700000, 800000};
+            long[] fees = libertadores ? libFees : sulaFees;
+            int count = Math.max(0, rounds.size() - 1);
+            for (int i = 0; i < count; i++)
+                pagarParticipantes((f.G)rounds.get(i), code + "-mata-mata-" + i,
+                        usd(fees[Math.min(i, fees.length - 1)]));
+            if (eventoFinal(owner, competition, champion)) {
+                pagar(champion, code + "-final", 1, usd(libertadores ? 25000000 : 10000000));
+                pagar(runnerUp, code + "-final", 2, usd(libertadores ? 7000000 : 2500000));
+            }
+        }
+    }
+
+    private static void pagarUefa(at owner, L competition, ah champion, ah runnerUp) {
+        f.s groups = faseLiga(owner, "Fase de Grupos");
+        if (groups != null) {
+            List fixtures = partidas(owner, groups);
+            boolean complete = !fixtures.isEmpty();
+            for (Object value : fixtures) if (!((I)value).e()) complete = false;
+            if (complete) for (Object value : groups.yK())
+                if (value instanceof ah) pagar((ah)value, "uefa-ucl-participacao", 0, euro(18620000));
+            if (complete) for (Object value : fixtures) {
+                I match = (I)value;
+                if (!match.e() || match.hc() == null || match.hd() == null) continue;
+                if (match.hu() > match.hw()) pagar(match.hc(), "uefa-ucl-resultado", match.hM(), euro(2100000));
+                else if (match.hw() > match.hu()) pagar(match.hd(), "uefa-ucl-resultado", match.hM(), euro(2100000));
+                else {
+                    pagar(match.hc(), "uefa-ucl-empate", match.hM(), euro(700000));
+                    pagar(match.hd(), "uefa-ucl-empate", match.hM(), euro(700000));
+                }
+            }
+        }
+        if (!eventoFinal(owner, competition, champion)) return;
+        f.z bracket = faseChave(owner, "Fase Final");
+        if (bracket == null && competition instanceof f.s) bracket = ((f.s)competition).yY();
+        if (bracket != null) {
+            List rounds = bracket.zp();
+            long[] fees = {11000000, 12500000, 15000000, 18500000};
+            int count = Math.max(0, rounds.size() - 1);
+            for (int i = 0; i < count; i++)
+                pagarParticipantes((f.G)rounds.get(i), "uefa-ucl-fase-" + i,
+                        euro(fees[Math.min(i, fees.length - 1)]));
+            if (!rounds.isEmpty()) pagar(champion, "uefa-ucl-campeao", 1, euro(6500000));
+        }
+    }
+
+    private static void pagarAfc(at owner, L competition, ah champion, ah runnerUp) {
+        if (!eventoFinal(owner, competition, champion)) return;
+        f.z bracket = faseChave(owner, "Fase Final");
+        if (bracket != null) {
+            List rounds = bracket.zp();
+            long[] fees = {200000, 400000, 600000};
+            for (int i = 0; i < rounds.size() - 1; i++)
+                pagarParticipantes((f.G)rounds.get(i), "afc-champions-fase-" + i,
+                        usd(fees[Math.min(i, fees.length - 1)]));
+        }
+        pagar(champion, "afc-champions-final", 1, usd(10000000));
+        pagar(runnerUp, "afc-champions-final", 2, usd(4000000));
+    }
+
+    private static void pagarCaf(at owner, L competition, ah champion, ah runnerUp) {
+        f.s groups = faseLiga(owner, "Fase de Grupos");
+        if (groups != null) {
+            List fixtures = partidas(owner, groups);
+            boolean complete = !fixtures.isEmpty();
+            for (Object value : fixtures) if (!((I)value).e()) complete = false;
+            if (complete) for (Object value : groups.yK())
+                if (value instanceof ah) pagar((ah)value, "caf-champions-grupos", 0, usd(700000));
+        }
+        if (!eventoFinal(owner, competition, champion)) return;
+        f.z bracket = faseChave(owner, "Fase Final");
+        if (bracket != null) {
+            List rounds = bracket.zp();
+            if (rounds.size() > 0) pagarParticipantes((f.G)rounds.get(0), "caf-champions-quartas", usd(200000));
+            if (rounds.size() > 1) pagarParticipantes((f.G)rounds.get(1), "caf-champions-semis", usd(300000));
+        }
+        pagar(runnerUp, "caf-champions-finalista", 2, usd(800000));
+        pagar(champion, "caf-champions-campeao", 1, usd(4800000));
+    }
+
+    private static void pagarMundial(Mundial2029 cup, ah champion, ah runnerUp) {
+        if (cup.mB().length == 0 || !(cup.mB()[0] instanceof f.s)) return;
+        f.s groups = (f.s)cup.mB()[0];
+        List<ah> entrants = new ArrayList<ah>();
+        int index = 0;
+        for (Object value : groups.yK()) if (value instanceof ah) {
+            ah team = (ah)value;
+            entrants.add(team);
+            int confed = index < 12 ? 0 : index < 18 ? 1 : index < 22 ? 2 : index < 26 ? 3 : index < 30 ? 4 : 5;
+            long base = confed == 0
+                    ? 12810000L + Math.round((38190000L - 12810000L) * Math.max(0, Math.min(10, team.getReputacao())) / 10.0)
+                    : confed == 1 ? 15210000L : confed == 5 ? 3580000L : 9550000L;
+            pagar(team, "mundial-2029-participacao", 0, usd(base));
+            index++;
+        }
+        List fixtures = partidas(cup, groups);
+        boolean groupComplete = !fixtures.isEmpty();
+        for (Object value : fixtures) if (!((I)value).e()) groupComplete = false;
+        if (groupComplete) for (Object value : fixtures) {
+            I match = (I)value;
+            if (!match.e() || match.hc() == null || match.hd() == null) continue;
+            if (match.hu() > match.hw()) pagar(match.hc(), "mundial-2029-grupo-vitoria", match.hM(), usd(2000000));
+            else if (match.hw() > match.hu()) pagar(match.hd(), "mundial-2029-grupo-vitoria", match.hM(), usd(2000000));
+            else {
+                pagar(match.hc(), "mundial-2029-grupo-empate", match.hM(), usd(1000000));
+                pagar(match.hd(), "mundial-2029-grupo-empate", match.hM(), usd(1000000));
+            }
+        }
+        f.z bracket = groups.yY();
+        if (bracket == null || bracket.zp().isEmpty()) return;
+        f.G finalRound = (f.G)bracket.zp().get(bracket.zp().size() - 1);
+        if (!vencedorFinal(finalRound, champion)) return;
+        long[] fees = {7500000, 13125000, 21000000};
+        List rounds = bracket.zp();
+        for (int i = 0; i < Math.min(3, rounds.size() - 1); i++)
+            pagarParticipantes((f.G)rounds.get(i), "mundial-2029-mata-mata-" + i, usd(fees[i]));
+        pagar(runnerUp, "mundial-2029-final", 2, usd(30000000));
+        pagar(champion, "mundial-2029-final", 1, usd(40000000));
+    }
+
+    public static void pagarParticipacaoMundial(Mundial2029 cup) {
+        if (cup == null || cup.mB().length == 0 || !(cup.mB()[0] instanceof f.s)) return;
+        List<ah> entrants = new ArrayList<ah>();
+        for (Object value : ((f.s)cup.mB()[0]).yK()) if (value instanceof ah) entrants.add((ah)value);
+        for (ah team : entrants) pagar(team, "mundial-2029-participacao", 0,
+                usd(quotaMundial(team, entrants)));
+    }
+
+    private static long quotaMundial(ah team, List<ah> entrants) {
+        int index = entrants.indexOf(team);
+        int confed = index < 12 ? 0 : index < 18 ? 1 : index < 22 ? 2 : index < 26 ? 3 : index < 30 ? 4 : 5;
+        return confed == 0
+                ? 12810000L + Math.round((38190000L - 12810000L) * Math.max(0, Math.min(10, team.getReputacao())) / 10.0)
+                : confed == 1 ? 15210000L : confed == 5 ? 3580000L : 9550000L;
+    }
+
+    public static void pagarAvancoInternacional(f.z bracket, int completedRound) {
+        if (bracket == null || completedRound < 0 || bracket.zp() == null
+                || completedRound >= bracket.zp().size() || !(bracket.zp().get(completedRound) instanceof f.G)) return;
+        at owner = bracket.yT();
+        if (owner == null) return;
+        String ids = owner.getNome().toLowerCase(Locale.ROOT);
+        String[] keys = owner.mA();
+        if (keys != null) for (String key : keys) if (key != null) ids += " " + key.toLowerCase(Locale.ROOT);
+        f.G round = (f.G)bracket.zp().get(completedRound);
+        if (ids.contains("tr_libertadores") || ids.contains("tr_sulamericana")) {
+            boolean libertadores = ids.contains("tr_libertadores");
+            String code = libertadores ? "libertadores" : "sul-americana";
+            if (bracket == faseChave(owner, "Fase Preliminar")) {
+                long[] fees = {400000, 500000, 600000};
+                if (libertadores) pagarParticipantes(round, code + "-preliminar-" + completedRound,
+                        usd(fees[Math.min(completedRound, fees.length - 1)]));
+                else for (Object value : jogos(round)) if (value instanceof I) {
+                    I match = (I)value;
+                    if (!match.e()) continue;
+                    pagar(match.hc(), code + "-preliminar-casa", match.hM(), usd(225000));
+                    pagar(match.hd(), code + "-preliminar-fora", match.hM(), usd(250000));
+                }
+            } else if (bracket == faseChave(owner, "Fase Final")) {
+                long[] fees = libertadores ? new long[]{1250000, 1700000, 2300000}
+                        : new long[]{500000, 600000, 700000, 800000};
+                pagarParticipantes(round, code + "-mata-mata-" + completedRound,
+                        usd(fees[Math.min(completedRound, fees.length - 1)]));
+            }
+        } else if (ids.contains("tr_ligacampeoes")
+                && bracket == faseChave(owner, "Fase Final")) {
+            long[] fees = {11000000, 12500000, 15000000, 18500000};
+            pagarParticipantes(round, "uefa-ucl-fase-" + completedRound,
+                    euro(fees[Math.min(completedRound, fees.length - 1)]));
+        } else if (ids.contains("tr_ligaafc")
+                && bracket == faseChave(owner, "Fase Final")) {
+            long[] fees = {200000, 400000, 600000};
+            pagarParticipantes(round, "afc-champions-fase-" + completedRound,
+                    usd(fees[Math.min(completedRound, fees.length - 1)]));
+        } else if (ids.contains("tr_ligacaf")
+                && bracket == faseChave(owner, "Fase Final")) {
+            if (completedRound == 0) pagarParticipantes(round, "caf-champions-quartas", usd(200000));
+            if (completedRound == 1) pagarParticipantes(round, "caf-champions-semis", usd(300000));
+        } else if (owner instanceof Mundial2029
+                && bracket == faseChave(owner, "Fase Final")) {
+            long[] fees = {7500000, 13125000, 21000000};
+            if (completedRound < fees.length)
+                pagarParticipantes(round, "mundial-2029-mata-mata-" + completedRound, usd(fees[completedRound]));
+        }
+    }
+
+    private static List partidas(at owner, L phase) {
+        List result = new ArrayList();
+        for (Object value : c.a.SR.R()) {
+            best.a day = (best.a)value;
+            for (Object item : day.h()) if (item instanceof I) {
+                I match = (I)item;
+                if (match.hy() == owner && match.ht() == phase) result.add(match);
+            }
+        }
+        return result;
+    }
+
+    private static f.s faseLiga(at owner, String label) {
+        for (Object value : fases(owner, label)) if (value instanceof f.s) return (f.s)value;
+        return null;
+    }
+
+    private static f.z faseChave(at owner, String label) {
+        for (Object value : fases(owner, label)) if (value instanceof f.z) return (f.z)value;
+        if (owner instanceof Mundial2029) {
+            L[] stages = owner.mB();
+            if (stages != null) for (L stage : stages)
+                if (stage instanceof f.s && ((f.s)stage).yY() != null) return ((f.s)stage).yY();
+        }
+        return null;
+    }
+
+    private static List fases(at owner, String label) {
+        List result = new ArrayList();
+        List components = owner.mC();
+        if (components != null) for (Object value : components)
+            if (value instanceof y && label.equalsIgnoreCase(((y)value).tZ())
+                    && ((y)value).tY() != null)
+                Collections.addAll(result, ((y)value).tY());
+        return result;
+    }
+
+    private static List jogos(f.G round) {
+        List result = new ArrayList();
+        if (round.zW() != null) result.addAll(round.zW());
+        if (round.zX() != null) result.addAll(round.zX());
+        return result;
+    }
+
+    private static void pagarParticipantes(f.G round, String code, long amount) {
+        List<ah> clubs = new ArrayList<ah>();
+        for (Object value : jogos(round)) if (value instanceof I) {
+            I match = (I)value;
+            if (match.e()) { addUnique(clubs, match.hc()); addUnique(clubs, match.hd()); }
+        }
+        for (ah club : clubs) pagar(club, code, 0, amount);
+    }
+
+    private static boolean eventoFinal(at owner, L competition, ah champion) {
+        f.z bracket = competition instanceof f.z ? (f.z)competition
+                : competition instanceof f.s ? ((f.s)competition).yY() : faseChave(owner, "Fase Final");
+        if (bracket == null || bracket.zp() == null || bracket.zp().isEmpty())
+            return competition instanceof f.s && ((f.s)competition).yY() == null;
+        return vencedorFinal((f.G)bracket.zp().get(bracket.zp().size() - 1), champion);
+    }
+
+    private static boolean vencedorFinal(f.G round, ah champion) {
+        if (round == null || round.zW() == null || round.zW().isEmpty()) return false;
+        I first = (I)round.zW().get(0);
+        I second = round.zX() != null && !round.zX().isEmpty() ? (I)round.zX().get(0) : null;
+        return first.e() && (second == null || second.e()) && vencedor(first, second) == champion;
+    }
+
+    private static long usd(long value) { return Math.round(value * 5.15); }
+    private static long euro(long value) { return Math.round(value * 6.0); }
+
+    public static void pagarIntercontinental(int phase, I match, ah winner, ah loser) {
+        if (phase == 1 && match != null) {
+            if ((match.hc() == winner || match.hc() == loser) && (match.hd() == winner || match.hd() == loser))
+                pagar(loser, "fifa-intercontinental-derby", 0, usd(1000000));
+        } else if (phase == 2) {
+            pagar(loser, "fifa-intercontinental-challenger", 0, usd(2000000));
+        } else if (phase == 3) {
+            pagar(winner, "fifa-intercontinental-final", 1, usd(5000000));
+            pagar(loser, "fifa-intercontinental-final", 2, usd(4000000));
         }
     }
 
@@ -185,7 +560,22 @@ public final class Premiacao {
     static long premioDeCampeao(at owner, L competition, ah clube) {
         if(competition==null || owner==null)return -1;
         String name=(owner.getNome()+" "+competition.getNome()).toLowerCase(Locale.ROOT);
+        String ids = name;
+        String[] keys = owner.mA();
+        if (keys != null) for (String key : keys)
+            if (key != null) ids += " " + key.toLowerCase(Locale.ROOT);
         if(name.contains("copa do brasil"))return 78000000;
+        if((name.contains("sul-sudeste") || name.contains("sul sudeste")) && Temporada.ano()==2027)return -1;
+        if(ids.contains("tr_libertadores"))return usd(25000000);
+        if(ids.contains("tr_sulamericana"))return usd(10000000);
+        if(ids.contains("tr_recopasulamaericana"))return usd(1800000);
+        if(name.contains("supercopa rei"))return 6350000+usd(1000000);
+        if(owner instanceof Mundial2029 || ids.contains("tr_mundialclubes"))return usd(40000000);
+        if(ids.contains("tr_ligacampeoes"))return euro(6500000);
+        if(ids.contains("tr_ligaafc"))return usd(10000000);
+        if(ids.contains("tr_ligacaf"))return usd(6000000);
+        if(ids.contains("tr_ligaconcacaf"))return usd(5000000);
+        if(ids.contains("tr_ligaofc"))return -1;
         int serie=clube.getDivisao();
         if(owner.b()==1 && serie>=0 && serie<best.aq.sr.length && best.aq.sr[serie].length>0)return best.aq.sr[serie][0];
         if(owner.b()==3 && owner.ip()==1 && best.aq.su.length>0 && !(owner instanceof o))return best.aq.su[0];
