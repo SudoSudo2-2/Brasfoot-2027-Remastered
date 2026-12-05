@@ -85,6 +85,39 @@ public final class Premiacao {
             pagar(podium.get(i), "copa-rio", i + 1, modeledSplit[i]);
     }
 
+    /** Cotas da Copa do Brasil: última tabela publicada pela CBF (2026), usada como referência para 2027. */
+    public static void pagarCopaBrasilFase(int fase, List<?> partidas, ah campeao, ah vice) {
+        if (fase < 1 || fase > 9) return;
+        if (fase == 9) {
+            pagar(campeao, "copa-brasil", 1, 78000000);
+            pagar(vice, "copa-brasil", 2, 34000000);
+            return;
+        }
+        List<ah> clubes = new ArrayList<ah>();
+        if (partidas != null) for (Object obj : partidas) {
+            if (!(obj instanceof I)) continue;
+            I jogo = (I)obj;
+            addUnique(clubes, jogo.hc());
+            addUnique(clubes, jogo.hd());
+        }
+        for (ah clube : clubes) {
+            long valor = cotaCopaBrasil(fase, clube);
+            if (valor > 0) pagar(clube, "copa-brasil-fase-" + fase, 0, valor);
+        }
+    }
+
+    private static long cotaCopaBrasil(int fase, ah clube) {
+        int divisao = clube.getDivisao();
+        boolean serieA = divisao == 1;
+        boolean serieB = divisao == 2;
+        if (fase == 1) return serieA || serieB ? 0 : 400000;
+        if (fase == 2) return serieA ? 0 : serieB ? 1380000 : 830000;
+        if (fase == 3) return serieA ? 0 : serieB ? 1530000 : 950000;
+        if (fase == 4) return serieA ? 0 : serieB ? 1680000 : 1070000;
+        if (fase <= 8) return new long[]{0, 0, 0, 0, 2000000, 3000000, 4000000, 9000000, 0}[fase];
+        return 0;
+    }
+
     private static void pagarRegional(s league, ah champion, ah runnerUp, String code) {
         if (league != null) {
             for (Object entry : league.yK()) {
@@ -151,10 +184,11 @@ public final class Premiacao {
 
     static long premioDeCampeao(at owner, L competition, ah clube) {
         if(competition==null || owner==null)return -1;
+        String name=(owner.getNome()+" "+competition.getNome()).toLowerCase(Locale.ROOT);
+        if(name.contains("copa do brasil"))return 78000000;
         int serie=clube.getDivisao();
         if(owner.b()==1 && serie>=0 && serie<best.aq.sr.length && best.aq.sr[serie].length>0)return best.aq.sr[serie][0];
         if(owner.b()==3 && owner.ip()==1 && best.aq.su.length>0 && !(owner instanceof o))return best.aq.su[0];
-        String name=(owner.getNome()+" "+competition.getNome()).toLowerCase(Locale.ROOT);
         if(name.contains("copa do nordeste") || name.contains("copa nordeste"))return 1000000;
         if(name.contains("copa verde"))return 400000;
         if(name.contains("sul-sudeste") || name.contains("sul sudeste"))return 500000;
