@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -14,6 +14,9 @@ using System.Windows.Forms;
 class IniciarBrasfoot {
     const string RepositorioPadrao="SudoSudo2-2/Brasfoot-2027-Remastered";
     const string Motor="Brasfoot-Interface.exe";
+    const string Instalador="Instalar-Brasfoot-2027-Remastered.exe";
+    const string Manifesto="atualizacao.json";
+
     static Version Versao(string arquivo){
         using(var zip=ZipFile.OpenRead(arquivo))
         using(var leitor=new StreamReader(zip.GetEntry("brasil2027/versao.txt").Open()))
@@ -21,48 +24,90 @@ class IniciarBrasfoot {
     }
     static string Hash(string path){
         using(var file=File.OpenRead(path))using(var sha=SHA256.Create())
-            return "sha256:"+BitConverter.ToString(sha.ComputeHash(file)).Replace("-","").ToLowerInvariant();
+            return BitConverter.ToString(sha.ComputeHash(file)).Replace("-","").ToLowerInvariant();
     }
     class Cliente:WebClient{
         protected override WebRequest GetWebRequest(Uri uri){
-            var request=base.GetWebRequest(uri);request.Timeout=10000;return request;
+            var request=base.GetWebRequest(uri);request.Timeout=15000;return request;
         }
+    }
+    static string TagEstavel(string repo){
+        var endereco="https://github.com/"+repo+"/releases/latest";
+        var request=(HttpWebRequest)WebRequest.Create(endereco);
+        request.Method="HEAD";
+        request.AllowAutoRedirect=false;
+        request.Timeout=15000;
+        request.UserAgent="Brasfoot-Mod-Updater";
+        try{
+            using(var resposta=(HttpWebResponse)request.GetResponse()){
+                int codigo=(int)resposta.StatusCode;
+                if(codigo==404)return null;
+                if(codigo!=301&&codigo!=302&&codigo!=303&&codigo!=307&&codigo!=308)
+                    throw new WebException("O GitHub não informou a release estável (HTTP "+codigo+").");
+                string location=resposta.Headers[HttpResponseHeader.Location];
+                Uri destino=new Uri(new Uri(endereco),location);
+                string prefixo="/"+repo+"/releases/tag/";
+                if(!destino.Host.Equals("github.com",StringComparison.OrdinalIgnoreCase)||
+                   !destino.AbsolutePath.StartsWith(prefixo,StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("O GitHub retornou um destino de release inválido.");
+                string tag=Uri.UnescapeDataString(destino.AbsolutePath.Substring(prefixo.Length));
+                if(tag.Length==0||tag.Contains("/"))throw new InvalidDataException("Tag de release inválida.");
+                return tag;
+            }
+        }catch(WebException ex){
+            var resposta=ex.Response as HttpWebResponse;
+            if(resposta!=null&&resposta.StatusCode==HttpStatusCode.NotFound){resposta.Dispose();return null;}
+            throw;
+        }
+    }
+    static string Campo(Dictionary<string,object> dados,string chave){
+        object valor;
+        if(!dados.TryGetValue(chave,out valor)||valor==null)throw new InvalidDataException("Manifesto sem "+chave+".");
+        return Convert.ToString(valor);
     }
     static bool Atualizar(string repo){
         if(!Regex.IsMatch(repo,@"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"))throw new InvalidDataException("Use dono/repositorio.");
         ServicePointManager.SecurityProtocol=SecurityProtocolType.Tls12;
         using(var client=new Cliente()){
             client.Headers["User-Agent"]="Brasfoot-Mod-Updater";
-            string json;
-            try{json=client.DownloadString("https://api.github.com/repos/"+repo+"/releases/latest");}
-            catch(WebException ex){
-                var resposta=ex.Response as HttpWebResponse;
-                if(resposta!=null && resposta.StatusCode==HttpStatusCode.NotFound){resposta.Dispose();return false;}
-                throw;
-            }
+            string tag=TagEstavel(repo);
+            if(String.IsNullOrEmpty(tag))return false;
+            Version nova;
+            if(!Version.TryParse(tag.TrimStart('v'),out nova))throw new InvalidDataException("A tag estável não contém uma versão válida.");
+
+            string urlManifesto="https://github.com/"+repo+"/releases/download/"+Uri.EscapeDataString(tag)+"/"+Manifesto;
+            string json=client.DownloadString(urlManifesto);
             var dados=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(json);
-            var tag=(string)dados["tag_name"];Version nova;
-            if(!Version.TryParse(tag.TrimStart('v'),out nova)||nova<=Versao(Motor))return false;
-            string asset="Instalar-Brasfoot-2027-Remastered.exe";
-            foreach(Dictionary<string,object> item in (IEnumerable)dados["assets"]){
-                if(!asset.Equals(item["name"]))continue;
-                string digest=Convert.ToString(item["digest"]), url=(string)item["browser_download_url"];
-                if(!Regex.IsMatch(digest,"^sha256:[a-f0-9]{64}$") || !url.StartsWith("https://github.com/"+repo+"/releases/download/",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Release inválida.");
-                string tmp=Path.GetFullPath(Motor+"."+Guid.NewGuid()+".tmp");
-                try{
-                    client.DownloadFile(url,tmp);
-                    if(Hash(tmp)!=digest)throw new InvalidDataException("Verificação da atualização falhou.");
-                    {
-                        string cache=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"BrasfootRemastered","Atualizacoes");
-                        Directory.CreateDirectory(cache);
-                        string setup=Path.Combine(cache,"Instalar-Brasfoot.exe");
-                        if(File.Exists(setup))File.Replace(tmp,setup,null);else File.Move(tmp,setup);
-                        Process.Start(new ProcessStartInfo(setup,"--atualizar "+Process.GetCurrentProcess().Id){WorkingDirectory=cache});
-                        return true;
-                    }
-                }finally{if(File.Exists(tmp))File.Delete(tmp);}
-            }
-            throw new InvalidDataException("A release não contém "+asset);
+            Version versaoManifesto;
+            if(!Version.TryParse(Campo(dados,"version"),out versaoManifesto)||versaoManifesto!=nova)
+                throw new InvalidDataException("A versão do manifesto não corresponde à release estável.");
+            if(!Instalador.Equals(Campo(dados,"installer"),StringComparison.Ordinal))
+                throw new InvalidDataException("O manifesto aponta para um instalador inesperado.");
+            string hashInstalador=Campo(dados,"installer_sha256").ToLowerInvariant();
+            string hashIniciador=Campo(dados,"launcher_sha256").ToLowerInvariant();
+            if(!Regex.IsMatch(hashInstalador,@"^[a-f0-9]{64}$")||!Regex.IsMatch(hashIniciador,@"^[a-f0-9]{64}$"))
+                throw new InvalidDataException("Hashes inválidos no manifesto da release.");
+
+            Version instalada=Versao(Motor);
+            if(nova<instalada)return false;
+            string iniciador=Process.GetCurrentProcess().MainModule.FileName;
+            bool motorDesatualizado=nova>instalada;
+            bool iniciadorDesatualizado=!String.Equals(Hash(iniciador),hashIniciador,StringComparison.OrdinalIgnoreCase);
+            if(!motorDesatualizado&&!iniciadorDesatualizado)return false;
+
+            string url="https://github.com/"+repo+"/releases/download/"+Uri.EscapeDataString(tag)+"/"+Instalador;
+            string tmp=Path.GetFullPath(Motor+"."+Guid.NewGuid()+".tmp");
+            try{
+                client.DownloadFile(url,tmp);
+                if(!String.Equals(Hash(tmp),hashInstalador,StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidDataException("A verificação de integridade da atualização falhou.");
+                string cache=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"BrasfootRemastered","Atualizacoes");
+                Directory.CreateDirectory(cache);
+                string setup=Path.Combine(cache,"Instalar-Brasfoot.exe");
+                if(File.Exists(setup))File.Replace(tmp,setup,null);else File.Move(tmp,setup);
+                Process.Start(new ProcessStartInfo(setup,"--atualizar "+Process.GetCurrentProcess().Id){WorkingDirectory=cache});
+                return true;
+            }finally{if(File.Exists(tmp))File.Delete(tmp);}
         }
     }
     [STAThread] static void Main(){
@@ -73,9 +118,9 @@ class IniciarBrasfoot {
                 try{dono=lockfile.WaitOne(15000);}catch(AbandonedMutexException){dono=true;}
                 if(dono){
                     string repo=File.Exists("atualizacoes.github.txt")?File.ReadAllText("atualizacoes.github.txt").Trim():RepositorioPadrao;
-                    if(repo.Length>0 && Atualizar(repo))return;
+                    if(repo.Length>0&&Atualizar(repo))return;
                 }
-            }catch(Exception ex){File.WriteAllText("atualizacao.log",DateTime.Now+" "+ex.Message);}
+            }catch(Exception ex){File.WriteAllText("atualizacao.log",DateTime.Now+" "+ex);}
             finally{if(dono)lockfile.ReleaseMutex();}
         }
         try{Java25.Abrir(Directory.GetCurrentDirectory());}

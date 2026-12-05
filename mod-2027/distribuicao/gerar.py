@@ -1,6 +1,7 @@
 """Gera o instalador Windows a partir da distribuição original e do patch local."""
 import argparse
 import hashlib
+import json
 import os
 import subprocess
 import tempfile
@@ -14,6 +15,7 @@ BASE_SHA = "8e3c7a77768d551a1f3c722ef2447c3e451af830613e8a65de33f35bc0e2b33d"
 DATA = {"conf_estadual", "conf_ligas_nacionais", "img", "selecoes", "sons", "teams", "trofeus"}
 SETUP = "Instalar-Brasfoot-2027-Remastered.exe"
 ENGINE = "Brasfoot-Interface.exe"
+MANIFEST = "atualizacao.json"
 ARTE = PROJECT / "arte"
 
 def compile_cs(sources, target, references, resources=()):
@@ -64,6 +66,11 @@ def build(args):
                    referencias+["Microsoft.CSharp","System.Drawing","System.Management"],
                    ["/resource:"+str(work/name)+","+name for name in ["dados.zip","original.tsv"]]+
                    ["/resource:"+str(ARTE/name)+","+name for name in ["menu.jpg","remastered.ico"]])
+        manifesto={"version":args.version,
+                   "installer":SETUP,
+                   "installer_sha256":hashlib.sha256((out/SETUP).read_bytes()).hexdigest(),
+                   "launcher_sha256":hashlib.sha256(files["Iniciar-Brasfoot.exe"]).hexdigest()}
+        (out/MANIFEST).write_text(json.dumps(manifesto,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()

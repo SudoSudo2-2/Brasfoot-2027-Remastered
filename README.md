@@ -205,10 +205,10 @@ A aba **Uniformes** lista fabricantes separadamente dos patrocinadores. Um contr
 Baixe o instalador para Windows na [última release](https://github.com/SudoSudo2-2/Brasfoot-2027-Remastered/releases/latest/download/Instalar-Brasfoot-2027-Remastered.exe). O jogo usa Java 25. Se necessário, o instalador oferece baixar o Eclipse Temurin 25 para uso exclusivo do jogo. A remoção do Brasfoot original é opcional e depende da verificação da instalação e da migração dos saves.
 
 1. Execute **Instalar-Brasfoot-2027-Remastered.exe**. O pacote reúne a base do Brasfoot 22–23 e o patch em uma pasta própria do usuário.
-2. Abra **Brasfoot 2027 Remastered** pelo menu Iniciar ou pela área de trabalho. Esse atalho consulta a release mais recente antes de abrir o jogo.
+2. Abra **Brasfoot 2027 Remastered** pelo menu Iniciar ou pela área de trabalho. A cada abertura, esse atalho procura a última release estável e instala a atualização automaticamente quando necessário. Ele verifica também se o próprio atualizador precisa ser renovado e confere o SHA-256 dos arquivos.
 3. Para trazer uma carreira de outra instalação, feche o jogo e copie os arquivos dessa carreira da pasta `sav` antiga para `%LOCALAPPDATA%\Programs\Brasfoot 2027 Remastered\sav`. Preserve os arquivos que já existirem com o mesmo nome.
 
-As atualizações comparam os arquivos instalados com o manifesto da versão anterior. Carreiras, preferências, arquivos adicionais e dados personalizados são preservados. O executável avulso **Brasfoot-Interface.exe** atende às instalações antigas que já usam o iniciador da versão 2.1.
+As atualizações comparam os arquivos instalados com o manifesto da versão anterior. Carreiras, preferências, arquivos adicionais e dados personalizados são preservados. Os scripts de distribuição geram o arquivo `atualizacao.json`; publique-o junto com o instalador em cada release estável para manter a atualização automática. O executável avulso **Brasfoot-Interface.exe** atende às instalações antigas que já usam o iniciador da versão 2.1.
 
 ## 🤝 Como contribuir
 
