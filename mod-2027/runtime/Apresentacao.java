@@ -11,7 +11,7 @@ import javax.imageio.ImageIO;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
-final class Apresentacao {
+public final class Apresentacao {
     static final Color NOITE=new Color(23,16,39), PAINEL=new Color(43,32,62), LILAS=new Color(205,186,245);
     private static final Map<String,BufferedImage> imagens=new HashMap<>();
 
@@ -33,7 +33,6 @@ final class Apresentacao {
                 if((h.getChangeFlags()&HierarchyEvent.SHOWING_CHANGED)==0 || !h.getComponent().isShowing())return;
                 Component c=h.getComponent();
                 if(c instanceof JPanel){
-                    CarreiraRemaster.observar(c);
                     Container p=c.getParent();
                     if(p!=null && (c instanceof components.E || c instanceof components.F || p.getLayout() instanceof CardLayout || p instanceof JTabbedPane || 
                             c.getClass().getName().startsWith("a.") && p.getWidth()>0 && c.getWidth()>=p.getWidth()*0.7)){
@@ -43,12 +42,29 @@ final class Apresentacao {
             }
         },AWTEvent.WINDOW_EVENT_MASK|AWTEvent.HIERARCHY_EVENT_MASK);
     }
+    // Called by the native navigator after it attaches the page, before showing the window.
+    public static void exibir(Window janela,boolean visivel){
+        if(visivel && janela instanceof RootPaneContainer raiz && prepararPagina(raiz.getContentPane())){
+            janela.validate();
+            centralizar(janela);
+        }
+        janela.setVisible(visivel);
+    }
+    private static boolean prepararPagina(Component c){
+        if(c instanceof a.hU || c instanceof a.bV || c instanceof a.dN){
+            CarreiraRemaster.observar(c);
+            return true;
+        }
+        if(c instanceof Container container && !c.getClass().getName().startsWith("a.")){
+            for(Component filho:container.getComponents())if(prepararPagina(filho))return true;
+        }
+        return false;
+    }
     private static void abrir(Window w){
         if(!(w instanceof RootPaneContainer))return;
         if(w instanceof JFrame){
             JFrame f=(JFrame)w;
             if(f instanceof a.gq)inicio(f);
-            if(f instanceof d.n)editor((d.n)f);
             if(f.getTitle()!=null && f.getTitle().matches("(?i)brasfoot( 22/?23)?"))f.setTitle("Brasfoot Remastered 2027");
             BufferedImage icon=imagem("icone.png");if(icon!=null)f.setIconImage(icon);
         }
@@ -141,7 +157,7 @@ final class Apresentacao {
         }
         if(c instanceof JPanel)for(Component filho:((JPanel)c).getComponents())estiloEditor(filho);
     }
-    private static void editor(d.n frame){
+    public static void editor(d.n frame){
         if(frame.getRootPane().getClientProperty("bf.editor")!=null)return;
         frame.getRootPane().putClientProperty("bf.editor",true);frame.setTitle("Editor · Brasfoot Remastered 2027");
         Container original=frame.getContentPane();

@@ -45,8 +45,44 @@ final class FinancasUI {
         return new DefaultTableModel(campos,0){public boolean isCellEditable(int r,int c){return false;}};
     }
     private static JScrollPane tabela(DefaultTableModel m){
-        JTable t=new JTable(m);t.setFillsViewportHeight(true);t.setRowHeight(25);t.setAutoResizeMode(JTable.AUTO_RESIZE_LAST_COLUMN);
-        if(m.getColumnCount()>1)t.getColumnModel().getColumn(1).setPreferredWidth(185);
+        boolean diario="Data".equals(m.getColumnName(0));
+        boolean pagamentos="Vencimento".equals(m.getColumnName(0));
+        JTable t=new JTable(m){
+            @Override public boolean getScrollableTracksViewportWidth(){
+                if(!(getParent() instanceof JViewport viewport))return super.getScrollableTracksViewportWidth();
+                int minimo=0;
+                for(int i=0;i<getColumnCount();i++)minimo+=getColumnModel().getColumn(i).getMinWidth();
+                return viewport.getExtentSize().width>=minimo;
+            }
+            @Override public String getToolTipText(MouseEvent evento){
+                int linha=rowAtPoint(evento.getPoint()),coluna=columnAtPoint(evento.getPoint());
+                return linha<0 || coluna<0?null:Objects.toString(getValueAt(linha,coluna),"");
+            }
+        };
+        t.setFillsViewportHeight(true);
+        t.setRowHeight(25);
+        t.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
+        if(diario || pagamentos){
+            FontMetrics fonte=t.getFontMetrics(t.getFont());
+            int valor=fonte.stringWidth(dinheiro(9999999999L))+18;
+            int data=fonte.stringWidth("00/00/0000")+24;
+            var numerico=new javax.swing.table.DefaultTableCellRenderer();
+            numerico.setHorizontalAlignment(SwingConstants.RIGHT);
+            for(int i=0;i<t.getColumnCount();i++){
+                var coluna=t.getColumnModel().getColumn(i);
+                if(i==1){
+                    coluna.setMinWidth(180);
+                    coluna.setPreferredWidth(400);
+                }else{
+                    boolean dinheiro=diario?i>=2:i==3;
+                    int largura=dinheiro?valor:i==0?Math.max(data,90):100;
+                    coluna.setMinWidth(largura-12);
+                    coluna.setPreferredWidth(largura);
+                    coluna.setMaxWidth(largura+8);
+                    if(dinheiro)coluna.setCellRenderer(numerico);
+                }
+            }
+        }
         return new JScrollPane(t);
     }
     FinancasUI(eg painel){
@@ -66,6 +102,7 @@ final class FinancasUI {
         credito.addActionListener(ev->emprestar());abas.addTab("Contas e crédito",dividas);
         abas.addTab("Campeonatos",ProjecaoFinanceira.painel(clube));
         abas.addTab("Contratos",tabela(contratos));abas.addTab("Interessados",catalogo(true));abas.addTab("Propor contrato",catalogo(false));
+        abas.addTab("Uniformes",catalogo(false,true));
         corpo.add(abas);janela.setContentPane(corpo);
     }
     void abrir(){
@@ -117,11 +154,42 @@ final class FinancasUI {
         principal.addChangeListener(ev->atualizar.run());prazo.addChangeListener(ev->atualizar.run());atualizar.run();
         if(confirmar(p,"Contrato de crédito",principal,prazo))try{Financas.emprestar(clube,hoje,valor(principal),(int)valor(prazo));atualizar();}catch(IllegalArgumentException ex){JOptionPane.showMessageDialog(janela,ex.getMessage());}
     }
-    private JPanel catalogo(boolean interessados){
+    private JPanel catalogo(boolean interessados){return catalogo(interessados,false);}
+    private JPanel catalogo(boolean interessados,boolean uniformes){
         JPanel p=new JPanel(new BorderLayout(6,6));
-        JTextField filtro=new JTextField(18);JPanel cab=new JPanel(new BorderLayout(6,4));cab.add(new JLabel("Procurar empresa"),BorderLayout.WEST);cab.add(filtro);
-        cab.add(new JLabel("Condições, valores e interesse das empresas são simulados para esta carreira."),BorderLayout.SOUTH);
-        p.add(cab,BorderLayout.NORTH);
+        JTextField filtro=new JTextField(16);
+        JComboBox<String> setores=new JComboBox<>();
+        setores.addItem("Todos os setores");
+        Financas.marcas().stream().filter(m->m.fornecedor==uniformes).map(m->m.setor).distinct().sorted().forEach(setores::addItem);
+        JComboBox<String> espacos=new JComboBox<>();
+        espacos.addItem("Todos os espaços");
+        for(int i=0;i<Financas.UNIFORME;i++)espacos.addItem(Financas.ESPACOS[i]);
+        JComboBox<String> periodo=new JComboBox<>(new String[]{"Qualquer preferência","Prefere anual","Prefere mensal"});
+        JComboBox<String> ordenar=new JComboBox<>(new String[]{"Nome da empresa","Maior valor anual","Maior valor mensal"});
+        JCheckBox compativel=new JCheckBox("Compatível com meu clube",interessados);
+        JPanel cab=new JPanel(new GridLayout(0,2,8,4));
+        campo(cab,"Buscar empresa",filtro);
+        if(!uniformes){campo(cab,"Setor",setores);campo(cab,"Espaço preferido",espacos);}
+        campo(cab,"Pagamento",periodo);
+        campo(cab,"Ordenar",ordenar);
+        if(interessados){
+            compativel.setEnabled(false);
+            compativel.setToolTipText("Os interessados já atendem à divisão e à reputação do clube.");
+        }
+        JPanel cabecalho=new JPanel(new BorderLayout(4,2));cabecalho.add(cab);
+        JPanel situacao=new JPanel(new FlowLayout(FlowLayout.LEADING,4,0));situacao.add(compativel);
+        if(uniformes){
+            JLabel fornecedor=new JLabel();
+            Runnable atualizarFornecedor=()->{
+                var contrato=Financas.fabricante(clube,hoje);
+                fornecedor.setText(contrato==null?"Fornecedor atual: sem contrato":"Camisas produzidas por "+contrato.nome);
+                fornecedor.setIcon(contrato==null?null:clube.bU(1));
+            };
+            atualizarFornecedor.run();abas.addChangeListener(e->{if(abas.getSelectedComponent()==p)atualizarFornecedor.run();});
+            situacao.add(fornecedor);
+        }else situacao.add(new JLabel("Condições simuladas"));
+        cabecalho.add(situacao,BorderLayout.SOUTH);
+        p.add(cabecalho,BorderLayout.NORTH);
         DefaultListModel<Financas.Marca> itens=new DefaultListModel<>();JList<Financas.Marca> lista=new JList<>(itens);
         lista.setLayoutOrientation(JList.HORIZONTAL_WRAP);lista.setVisibleRowCount(-1);lista.setFixedCellWidth(168);lista.setFixedCellHeight(84);
         lista.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -135,12 +203,21 @@ final class FinancasUI {
         JLabel detalhe=new JLabel(" ");JButton propor=new JButton("Negociar");propor.setEnabled(false);
         Runnable filtrar=()->{
             String termo=filtro.getText().strip().toLowerCase(Locale.ROOT);itens.clear();
-            for(Financas.Marca marca:Financas.marcas())if((!interessados||marca.interessa(clube)) && marca.nome.toLowerCase(Locale.ROOT).contains(termo))itens.addElement(marca);
+            java.util.stream.Stream<Financas.Marca> resultado=Financas.marcas().stream()
+                .filter(m->m.fornecedor==uniformes && m.nome.toLowerCase(Locale.ROOT).contains(termo))
+                .filter(m->!compativel.isSelected()||m.interessa(clube))
+                .filter(m->setores.getSelectedIndex()==0 || m.setor.equals(setores.getSelectedItem()))
+                .filter(m->espacos.getSelectedIndex()==0 || m.espaco==espacos.getSelectedIndex()-1)
+                .filter(m->periodo.getSelectedIndex()==0 || m.periodoPreferido==(periodo.getSelectedIndex()==1?12:1));
+            if(ordenar.getSelectedIndex()!=0)resultado=resultado.sorted(Comparator.comparingLong((Financas.Marca m)->m.anual).reversed());
+            resultado.forEach(itens::addElement);
             if(itens.isEmpty())detalhe.setText("Nenhuma empresa encontrada.");
         };
+        for(JComboBox<String> combo:java.util.List.of(setores,espacos,periodo,ordenar))combo.addActionListener(ev->filtrar.run());
+        compativel.addActionListener(ev->filtrar.run());
         filtro.getDocument().addDocumentListener(new DocumentListener(){public void insertUpdate(DocumentEvent e){filtrar.run();}public void removeUpdate(DocumentEvent e){filtrar.run();}public void changedUpdate(DocumentEvent e){filtrar.run();}});
         lista.addListSelectionListener(ev->{Financas.Marca m=lista.getSelectedValue();propor.setEnabled(m!=null);
-            detalhe.setToolTipText(m==null?null:m.fonte);detalhe.setText(m==null?" ":("Divisão mínima: "+(m.divisao>=5?"Regional":"Série "+(char)('A'+m.divisao-1))+"    ·    Reputação: "+m.reputacao+"    ·    Referência anual: "+dinheiro(m.anual)));});
+            detalhe.setToolTipText(m==null?null:m.fonte);detalhe.setText(m==null?" ":(m.setor+"  ·  Divisão: "+(m.divisao>=5?"Regional":"Série "+(char)('A'+m.divisao-1))+"    ·    Reputação: "+m.reputacao+"  ·  "+(m.periodoPreferido==12?"Prefere anual":"Prefere mensal")+"  ·  "+dinheiro(ordenar.getSelectedIndex()==2?m.anual/12:m.anual)+(ordenar.getSelectedIndex()==2?" / mês":" / ano")));});
         propor.addActionListener(ev->{if(lista.getSelectedValue()!=null)negociar(lista.getSelectedValue());});
         lista.addMouseListener(new MouseAdapter(){public void mouseClicked(MouseEvent e){if(e.getClickCount()==2&&lista.getSelectedValue()!=null)negociar(lista.getSelectedValue());}});
         filtrar.run();p.add(new JScrollPane(lista));
@@ -148,13 +225,20 @@ final class FinancasUI {
     }
     private void negociar(Financas.Marca m){
         JPanel p=formulario();
-        JComboBox<String> local=new JComboBox<>(Financas.ESPACOS);local.setSelectedIndex(m.espaco);
+        JComboBox<String> local=new JComboBox<>();
+        for(int i=0;i<Financas.ESPACOS.length;i++){
+            final int espaco=i;
+            if(m.fornecedor==(i==Financas.UNIFORME) && Financas.estado(clube).contratos.stream().noneMatch(c->c.espaco==espaco && c.ativo(hoje)))local.addItem(Financas.ESPACOS[i]);
+        }
+        if(local.getItemCount()==0){JOptionPane.showMessageDialog(janela,"Todas as categorias disponíveis para esta empresa já têm contrato ativo.");return;}
+        for(int i=0;i<local.getItemCount();i++)if(local.getItemAt(i).equals(Financas.ESPACOS[m.espaco]))local.setSelectedIndex(i);
         JComboBox<String> periodo=new JComboBox<>(new String[]{"Anual","Mensal"});JSpinner anos=numero(1,1,5,1),base=numero(m.anual,1,1000000000,1000),luvas=numero(0,0,1000000000,1000),bonus=numero(0,0,1000000000,1000);
         periodo.addActionListener(ev->base.setValue(periodo.getSelectedIndex()==0?m.anual:m.anual/12));
+        periodo.setSelectedIndex(m.periodoPreferido==12?0:1);
         campo(p,"Espaço",local);campo(p,"Período de pagamento",periodo);campo(p,"Anos de contrato",anos);campo(p,"Valor por período (R$)",base);campo(p,"Bônus de assinatura (R$)",luvas);
         campo(p,"Bônus por vitória (R$)",bonus);campo(p,"Primeiro pagamento",new JLabel(AgendaUI.DATA.format(hoje)));
         while(confirmar(p,"Proposta · "+m.nome,anos,base,luvas,bonus))try{
-            Financas.contratar(clube,hoje,m,local.getSelectedIndex(),(int)valor(anos),periodo.getSelectedIndex()==0?12:1,valor(base),valor(luvas),valor(bonus));
+            Financas.contratar(clube,hoje,m,Arrays.asList(Financas.ESPACOS).indexOf(local.getSelectedItem()),(int)valor(anos),periodo.getSelectedIndex()==0?12:1,valor(base),valor(luvas),valor(bonus));
             atualizar();abas.setSelectedIndex(3);return;
         }catch(IllegalArgumentException ex){JOptionPane.showMessageDialog(janela,ex.getMessage());if(!m.interessa(clube))return;}
     }

@@ -11,26 +11,36 @@ import javax.swing.*;
 
 public final class Financas {
     private Financas() {}
-    static final String[] ESPACOS={"Máster","Ombro","Manga","Costas","Calção","Placas no estádio","Parceiro do clube"};
+    static final String[] ESPACOS={"Máster","Ombro","Manga","Costas","Calção","Placas no estádio","Parceiro do clube","KG","Fornecedor de uniformes"};
+    static final int UNIFORME=8;
     private static final Set<String> GLOBAL=Set.of("puma","adidas","byd","coca-cola","basf","nubank","superbet","caixa","ea-sports","new-balance");
-    private static final Set<String> NACIONAL=Set.of("claro","konami","brahma","seara","bmg","brb","unimed","inter","sicoob","sicredi","totvs","ze-delivery","bis","tnt-energy-drink","kappa","unicesumar");
+    private static final Set<String> NACIONAL=Set.of("claro","konami","brahma","seara","bmg","brb","unimed","inter","sicoob","sicredi","totvs","ze-delivery","bis","tnt-energy-drink","kappa","unicesumar","nike","umbro","asics","mizuno","joma","fila","macron","penalty","topper","w-a-sport","diadora","hummel","kelme","capelli-sport","super-bolla","kanxa","dray","oxn","icon-sports","gm","general-motors","volkswagen","toyota","bmw","mercedes-benz","chevrolet","ford","honda","hyundai","fiat","renault","jeep","audi","nissan","volvo","caoa-chery","mitsubishi","kia","peugeot","subaru","land-rover","iveco","scania","michelin","pirelli","bosch","bridgestone");
+    private static final Set<String> PREMIUM=Set.of("bugatti","ferrari","porsche");
     private static final Set<String> REGIONAL=Set.of("kelme","volt","naturagua","rodobens","elgin","ademicon","aurora-coop","habib-s","coco-bambu","wizard","poty","aiwa","grupo-eng","rede-sol-supermercados","santana-textiles","ingresse","maturatta","anjo-tintas","hipper-freios");
+    private static final Set<String> LOCAIS=Set.of("auto-viacao-jabour","transportes-campo-grande","auto-viacao-palmares","reginas","expresso-pegaso","expresso-recreio","transportes-barra","transportes-redentor","auto-viacao-algarve","viacao-bangu","rio-rotas","mobi-rio","viacao-piracicabana","viacao-cometa","viacao-garcia","passaro-marron","viacao-sampaio","util","viacao-1001","viacao-gontijo","viacao-guanabara","expresso-do-sul","viacao-andorinha","sancetur");
     static final class Marca {
-        final String id,nome,fonte,logo;
-        final int nivel,espaco,divisao,reputacao;
+        final String id,nome,fonte,logo,setor;
+        final boolean fornecedor;
+        final int nivel,espaco,divisao,reputacao,periodoPreferido;
         final long anual;
         ImageIcon icone;
         Marca(String[] dados){
             id=dados[0];nome=dados[1];fonte=dados[2];logo=dados[3];
+            setor=dados.length>4&&!dados[4].isBlank()?dados[4]:"Diversas";
+            fornecedor=dados.length>5 && dados[5].equals("1");
             int h=Math.floorMod(id.hashCode(),10000);
+            String nivelId=id.startsWith("uniforme-")?id.substring("uniforme-".length()):id;
             String chave=nome.replace(" ","").toLowerCase(Locale.ROOT);
             boolean master=chave.equals("nubank")||chave.equals("superbet");
             boolean ombro=(chave.contains("redeeconomia")||chave.contains("redeconomia"));
-            if(GLOBAL.contains(id)||id.startsWith("puma-central-europe"))nivel=4;
-            else if(NACIONAL.contains(id))nivel=3;
-            else if(REGIONAL.contains(id))nivel=2;
+            if(LOCAIS.contains(id))nivel=0;
+            else if(GLOBAL.contains(nivelId)||PREMIUM.contains(nivelId)||nivelId.equals("tesla")||nivelId.startsWith("puma-central-europe"))nivel=4;
+            else if(NACIONAL.contains(nivelId)||Set.of("comporte","mobi-rio","sancetur","gontijo","guanabara","garcia","1001","cometa").contains(nivelId))nivel=3;
+            else if(REGIONAL.contains(nivelId))nivel=2;
             else nivel=ombro||h%4==0?1:0;
-            espaco=master?0:ombro?1:(h/7)%ESPACOS.length;
+            // Os sete índices da edição 3.1 continuam a identificar os contratos salvos.
+            espaco=fornecedor?UNIFORME:master?0:ombro?1:(h%17==0?7:(h/7)%7);
+            periodoPreferido=nivel>=3 || h%3==0?12:1;
             divisao=5-nivel;reputacao=nivel*2;
             anual=new long[]{48000,180000,750000,3200000,12000000}[nivel]*(80+(h/17)%61)/100;
         }
@@ -169,10 +179,11 @@ public final class Financas {
     static void contratar(ah time,LocalDate dia,Marca marca,int espaco,int anos,int meses,long valor,long luvas,long bonus){
         if(anos<1||anos>5 || (meses!=1 && meses!=12) || valor<=0 || valor>1000000000L || luvas<0||luvas>1000000000L||bonus<0||bonus>1000000000L||espaco<0||espaco>=ESPACOS.length)
             throw new IllegalArgumentException("Confira os valores, o espaço e o prazo de 1 a 5 anos.");
+        if(marca.fornecedor!=(espaco==UNIFORME))throw new IllegalArgumentException("O fornecimento de uniformes exige uma marca de material esportivo.");
         if(!marca.interessa(time))throw new IllegalArgumentException("A empresa exige divisão ou reputação superior.");
         for(Contrato c:estado(time).contratos)if(c.ativo(dia)){
             if(c.id.equals(marca.id))throw new IllegalArgumentException("Já existe contrato ativo com essa empresa.");
-            if(espaco<=4 && c.espaco==espaco)throw new IllegalArgumentException("Esse espaço da camisa já tem patrocinador.");
+            if(c.espaco==espaco)throw new IllegalArgumentException("Categoria já ocupada por "+c.nome+".");
         }
         long teto=marca.anual*(100L+2*(anos-1))/100;
         if(espaco!=marca.espaco)teto=teto*75/100;
@@ -181,6 +192,51 @@ public final class Financas {
         estado(time).contratos.add(c);
         if(luvas>0)transferir(time,luvas,"Luvas · "+c.nome,dia);
         pagarPatrocinio(time,c,dia);
+    }
+    static Contrato fabricante(ah time,LocalDate hoje){
+        if(time==null || !(time.kc() instanceof Gestao.Elenco elenco) || elenco.financas==null)return null;
+        for(Contrato c:elenco.financas.contratos)
+            if(c.espaco==UNIFORME && c.inicio<=hoje.toEpochDay() && c.ativo(hoje))return c;
+        return null;
+    }
+    private static final class Camisa extends ImageIcon {
+        final ImageIcon original;
+        final String id;
+        Camisa(ImageIcon original,Marca marca){
+            this.original=original;id=marca.id;
+            int w=original.getIconWidth(),h=original.getIconHeight();
+            var imagem=new java.awt.image.BufferedImage(w,h,java.awt.image.BufferedImage.TYPE_INT_ARGB);
+            var g=imagem.createGraphics();
+            g.drawImage(original.getImage(),0,0,null);
+            int tamanho=Math.max(4,Math.min(w,h)/4),x=w/2-tamanho-1,y=h/3;
+            Icon logo=marca.icone();
+            if(logo instanceof ImageIcon png){
+                int altura=Math.max(3,Math.min(tamanho,tamanho*png.getIconHeight()/png.getIconWidth()));
+                g.setColor(new java.awt.Color(255,255,255,220));g.fillRoundRect(x-1,y-1,tamanho+2,altura+2,3,3);
+                g.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION,java.awt.RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+                g.drawImage(png.getImage(),x,y,tamanho,altura,null);
+            }else{
+                g.setFont(new java.awt.Font("Dialog",java.awt.Font.BOLD,tamanho));
+                g.setColor(java.awt.Color.WHITE);g.drawString(marca.nome.substring(0,1),x,y+tamanho);
+            }
+            g.dispose();setImage(imagem);setDescription("Uniforme produzido por "+marca.nome);
+        }
+    }
+    public static ImageIcon uniforme(ImageIcon icone,ah time){
+        if(icone==null)return null;
+        ImageIcon original=icone instanceof Camisa camisa?camisa.original:icone;
+        if(!(time.kc() instanceof Gestao.Elenco elenco) || elenco.financas==null || elenco.financas.contratos.isEmpty() || original.getIconWidth()<1 || original.getIconHeight()<1)return original;
+        best.f carreira=c.a.SR;
+        if(carreira==null || carreira.J()<0 || carreira.J()>=carreira.R().size())return original;
+        Contrato ativo=fabricante(time,Folha.data(carreira.bb()));
+        if(ativo==null)return original;
+        if(icone instanceof Camisa camisa && camisa.id.equals(ativo.id))return camisa;
+        for(Marca marca:marcas())if(marca.id.equals(ativo.id))return new Camisa(original,marca);
+        return original;
+    }
+    public static ImageIcon[] uniformes(ImageIcon[] camisas,ah time){
+        for(int i=0;i<camisas.length;i++)camisas[i]=uniforme(camisas[i],time);
+        return camisas;
     }
     static void vitoria(ah time,best.I partida,LocalDate dia){
         if(!(time.kc() instanceof Gestao.Elenco) || ((Gestao.Elenco)time.kc()).financas==null || partida.hc()==null || partida.hd()==null)return;

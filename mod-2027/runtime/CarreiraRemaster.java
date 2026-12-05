@@ -26,12 +26,10 @@ public final class CarreiraRemaster {
         JPanel p=(JPanel)c;
         if(p.getClientProperty(MARCA)!=null)return;
         p.putClientProperty(MARCA,Boolean.TRUE);
-        EventQueue.invokeLater(()->{
-            if(p instanceof a.hU)configuracao((a.hU)p);
-            else if(p instanceof a.bV)new Escolha((a.bV)p);
-            else salvos((a.dN)p);
-            p.revalidate();p.repaint();
-        });
+        if(p instanceof a.hU)configuracao((a.hU)p);
+        else if(p instanceof a.bV)new Escolha((a.bV)p);
+        else salvos((a.dN)p);
+        p.revalidate();p.repaint();
     }
 
     private static Field campo(Object dono,String nome){

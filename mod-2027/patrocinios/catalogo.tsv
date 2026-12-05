@@ -1,291 +1,429 @@
-id	nome	fonte	logo
-nubank	Nubank	https://www.blog.nubank.com.br/nubank-inter-miami-nu-stadium/	logos/nubank.png
-redeconomia	Redeconomia	https://www.redeconomia.com.br/	logos/redeconomia.png
-superbet	Superbet	https://www.fluminense.com.br/noticia/fluminense-fecha-com-superbet-novo-patrocinio-master	logos/superbet.png
-volt	Volt	https://fortaleza1918.com.br/	logos/volt.png
-santana-textiles	Santana Textiles	https://fortaleza1918.com.br/	logos/santana-textiles.png
-inter	Inter	https://fortaleza1918.com.br/	logos/inter.png
-mercadao-sao-luiz	Mercadão São Luiz	https://fortaleza1918.com.br/	logos/mercadao-sao-luiz.png
-ingresse	Ingresse	https://fortaleza1918.com.br/	logos/ingresse.png
-unimed	Unimed	https://fortaleza1918.com.br/	logos/unimed.png
-hantec-markets	Hantec Markets	https://fortaleza1918.com.br/	logos/hantec-markets.png
-ftrade	FTrade	https://fortaleza1918.com.br/	logos/ftrade.png
-normatel	Normatel	https://fortaleza1918.com.br/	logos/normatel.png
-unicesumar	Unicesumar	https://fortaleza1918.com.br/	logos/unicesumar.png
-consorcio-tradicao	Consórcio Tradição	https://fortaleza1918.com.br/	logos/consorcio-tradicao.png
-hidracor	Hidracor	https://fortaleza1918.com.br/	logos/hidracor.png
-jungle	Jungle	https://fortaleza1918.com.br/	logos/jungle.png
-urb-midia	Urb Mídia	https://fortaleza1918.com.br/	logos/urb-midia.png
-coco-bambu	Coco Bambu	https://fortaleza1918.com.br/	logos/coco-bambu.png
-naturagua	Naturágua	https://fortaleza1918.com.br/	logos/naturagua.png
-sunne	Sunne	https://fortaleza1918.com.br/	logos/sunne.png
-puma	Puma	https://www.esporteclubebahia.com.br/	logos/puma.png
-byd	BYD	https://www.esporteclubebahia.com.br/	logos/byd.png
-bmg	BMG	https://www.esporteclubebahia.com.br/	logos/bmg.png
-famastil	Famastil	https://www.esporteclubebahia.com.br/	logos/famastil.png
-viva-sorte-cap	Viva Sorte Cap	https://www.esporteclubebahia.com.br/	logos/viva-sorte-cap.png
-canaa-alimentos	Canaã Alimentos	https://www.esporteclubebahia.com.br/	logos/canaa-alimentos.png
-brahma	Brahma	https://www.esporteclubebahia.com.br/	logos/brahma.png
-atacadao-dos-pisos	Atacadão dos Pisos	https://www.esporteclubebahia.com.br/	logos/atacadao-dos-pisos.png
-axi	AXI	https://www.esporteclubebahia.com.br/	logos/axi.png
-wizard	Wizard	https://www.esporteclubebahia.com.br/	logos/wizard.png
-basf	BASF	https://www.esporteclubebahia.com.br/	logos/basf.png
-its-brasil	ITS Brasil	https://www.esporteclubebahia.com.br/	logos/its-brasil.png
-mm-aluguel-de-carros	MM Aluguel de Carros	https://www.esporteclubebahia.com.br/	logos/mm-aluguel-de-carros.png
-tnt-energy-drink	TNT Energy Drink	https://www.esporteclubebahia.com.br/	logos/tnt-energy-drink.png
-colegio-evolua	Colégio Evolua	https://www.esporteclubebahia.com.br/	logos/colegio-evolua.png
-mundo-tea	Mundo TEA	https://www.esporteclubebahia.com.br/	logos/mundo-tea.png
-magnifika-emporio	Magnifika Empório	https://www.esporteclubebahia.com.br/	logos/magnifika-emporio.png
-embaixador-imoveis	Embaixador Imóveis	https://www.esporteclubebahia.com.br/	logos/embaixador-imoveis.png
-max-recovery	Max Recovery	https://www.esporteclubebahia.com.br/	logos/max-recovery.png
-mws	MWS	https://www.esporteclubebahia.com.br/	logos/mws.png
-ea-sports	EA Sports	https://www.esporteclubebahia.com.br/	logos/ea-sports.png
-mxm	MXM	https://www.esporteclubebahia.com.br/	logos/mxm.png
-frescatto	Frescatto	https://www.fluminense.com.br/	logos/frescatto.png
-orthopride	Orthopride	https://www.fluminense.com.br/	logos/orthopride.png
-colegio-forca-maxima	Colégio Força Máxima	https://www.fluminense.com.br/	logos/colegio-forca-maxima.png
-predialnet	Predialnet	https://www.fluminense.com.br/	logos/predialnet.png
-auto-viacao-1001	Auto Viação 1001	https://www.fluminense.com.br/	logos/auto-viacao-1001.png
-fecomercio-rj	Fecomércio RJ	https://www.fluminense.com.br/	logos/fecomercio-rj.png
-universidade-iguacu	Universidade Iguaçu	https://www.fluminense.com.br/	logos/universidade-iguacu.png
-ze-delivery	Zé Delivery	https://www.fluminense.com.br/	logos/ze-delivery.png
-caberj-integral-saude	Caberj Integral Saúde	https://www.fluminense.com.br/	logos/caberj-integral-saude.png
-leve-saude	Leve Saúde	https://www.fluminense.com.br/	logos/leve-saude.png
-mega-seguros	Mega Seguros	https://www.fluminense.com.br/	logos/mega-seguros.png
-brb	BRB	https://images.flamengo.com.br/public/arquivos/transparencia/17/171165624507.pdf#page=25	logos/brb.png
-adidas	adidas	https://images.flamengo.com.br/public/arquivos/transparencia/17/171165624507.pdf#page=25	logos/adidas.png
-caixa	CAIXA	https://images.flamengo.com.br/public/arquivos/transparencia/17/171165624507.pdf#page=25	logos/caixa.png
-bis	BIS	https://www.saopaulofc.net/Institucional/	logos/bis.png
-new-balance	New Balance	https://www.saopaulofc.net/Institucional/	logos/new-balance.png
-ademicon	Ademicon	https://www.saopaulofc.net/Institucional/	logos/ademicon.png
-elgin	Elgin	https://www.saopaulofc.net/Institucional/	logos/elgin.png
-moto-da-gente	Moto da Gente	https://www.saopaulofc.net/Institucional/	logos/moto-da-gente.png
-konami	Konami	https://www.saopaulofc.net/Institucional/	logos/konami.png
-matrix-fitness	Matrix Fitness	https://www.saopaulofc.net/Institucional/	logos/matrix-fitness.png
-aiwa	AIWA	https://www.saopaulofc.net/Institucional/	logos/aiwa.png
-coca-cola	Coca-Cola	https://www.saopaulofc.net/Institucional/	logos/coca-cola.png
-conexti	Conexti	https://www.saopaulofc.net/Institucional/	logos/conexti.png
-maestria	Maestria	https://www.saopaulofc.net/Institucional/	logos/maestria.png
-physicus	Physicus	https://www.gremionovorizontino.com.br/	logos/physicus.png
-cenemed	Cenemed	https://www.gremionovorizontino.com.br/	logos/cenemed.png
-grupo-eng	Grupo ENG	https://www.gremionovorizontino.com.br/	logos/grupo-eng.png
-poty	Poty	https://www.gremionovorizontino.com.br/	logos/poty.png
-kodilar	Kodilar	https://www.gremionovorizontino.com.br/	logos/kodilar.png
-oquei	Oquei	https://www.gremionovorizontino.com.br/	logos/oquei.png
-maturatta	Maturatta	https://www.gremionovorizontino.com.br/	logos/maturatta.png
-totvs	TOTVS	https://www.gremionovorizontino.com.br/	logos/totvs.png
-usina-santa-isabel	Usina Santa Isabel	https://www.gremionovorizontino.com.br/	logos/usina-santa-isabel.png
-fassagro	Fassagro	https://www.gremionovorizontino.com.br/	logos/fassagro.png
-rede-sol-supermercados	Rede Sol Supermercados	https://mirassolfc.com.br/	logos/rede-sol-supermercados.png
-ecori-energia-solar	Ecori Energia Solar	https://mirassolfc.com.br/	logos/ecori-energia-solar.png
-seara	Seara	https://mirassolfc.com.br/	logos/seara.png
-rodobens	Rodobens	https://mirassolfc.com.br/	logos/rodobens.png
-lukma	Lukma	https://mirassolfc.com.br/	logos/lukma.png
-effect-ecommerce	Effect Ecommerce	https://mirassolfc.com.br/	logos/effect-ecommerce.png
-nicnet	Nicnet	https://botafogofutebolsa.com.br/	logos/nicnet.png
-sermed	Sermed	https://botafogofutebolsa.com.br/	logos/sermed.png
-falaguasta	Falaguasta	https://botafogofutebolsa.com.br/	logos/falaguasta.png
-claro	Claro	https://botafogofutebolsa.com.br/	logos/claro.png
-habibs	Habib’s	https://botafogofutebolsa.com.br/	logos/habibs.png
-ragazzo	Ragazzo	https://botafogofutebolsa.com.br/	logos/ragazzo.png
-kelme	Kelme	https://pontepreta.com.br/	logos/kelme.png
-sersim	Sersim	https://pontepreta.com.br/	logos/sersim.png
-aurora-coop	Aurora Coop	https://chapecoense.com/	logos/aurora-coop.png
-grupo-bugio	Grupo Bugio	https://chapecoense.com/	logos/grupo-bugio.png
-sicoob	Sicoob	https://chapecoense.com/	logos/sicoob.png
-kappa	Kappa	https://chapecoense.com/	logos/kappa.png
-contassesc	Contassesc	https://chapecoense.com/	logos/contassesc.png
-legacy-comex	Legacy Comex	https://avai.com.br/	logos/legacy-comex.png
-dimas	Dimas	https://avai.com.br/	logos/dimas.png
-zero48-pizzaria	Zero48 Pizzaria	https://avai.com.br/	logos/zero48-pizzaria.png
-sicredi	Sicredi	https://www.criciumaec.com.br/	logos/sicredi.png
-alfamaq-equipamentos	Alfamaq Equipamentos	https://www.criciumaec.com.br/	logos/alfamaq-equipamentos.png
-anjo-tintas	Anjo Tintas	https://www.criciumaec.com.br/	logos/anjo-tintas.png
-brametal	Brametal	https://www.criciumaec.com.br/	logos/brametal.png
-cristalcopo-descartaveis	Cristalcopo descartáveis	https://www.criciumaec.com.br/	logos/cristalcopo-descartaveis.png
-gelos-cubinho	Gelos Cubinho	https://www.criciumaec.com.br/	logos/gelos-cubinho.png
-gwm-tozzo	GWM Tozzo	https://www.criciumaec.com.br/	logos/gwm-tozzo.png
-budny	Budny	https://www.criciumaec.com.br/	logos/budny.png
-baldissera-empreendimentos	Baldissera Empreendimentos	https://www.criciumaec.com.br/	logos/baldissera-empreendimentos.png
-embrasil-servicos	Embrasil Serviços	https://www.criciumaec.com.br/	logos/embrasil-servicos.png
-hipper-freios	Hipper Freios	https://www.criciumaec.com.br/	logos/hipper-freios.png
-1-2-3-gebaudemanagement-kiel-gmbh	1-2-3 Gebäudemanagement Kiel GmbH	https://www.holstein-kiel.de/stoercheclub/1-2-3-gebaudemanagement-kiel-gmbh/	logos/1-2-3-gebaudemanagement-kiel-gmbh.png
-a-karstensen-gmbh-co-kg	A. Karstensen GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/a-karstensen-gmbh-co-kg/	logos/a-karstensen-gmbh-co-kg.png
-all-fish-handelsgesellschaft-mbh	All-Fish Handelsgesellschaft mbH	https://www.holstein-kiel.de/stoercheclub/all-fish-handelsgesellschaft-mbh/	logos/all-fish-handelsgesellschaft-mbh.png
-allianz-kielwater-ohg	Allianz Kielwater OHG	https://www.holstein-kiel.de/stoercheclub/allianz-kielwater-ohg/	logos/allianz-kielwater-ohg.png
-amsa-reinigungstechnik-frank-ameis-gmbh-co-kg	AMSA Reinigungstechnik Frank Ameis GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/amsa-reinigungstechnik-frank-ameis-gmbh-co-kg/	logos/amsa-reinigungstechnik-frank-ameis-gmbh-co-kg.png
-andersen-shopper-manufaktur-inh-sven-andersen-e-k	Andersen Shopper Manufaktur Inh. Sven Andersen e.K	https://www.holstein-kiel.de/stoercheclub/guenter-andersen-shopper-manufaktur-inh-sven-andersen-e-k/	logos/andersen-shopper-manufaktur-inh-sven-andersen-e-k.png
-arendt-elektroanlagen-gmbh-co-kg	Arendt Elektroanlagen GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/arendt-elektroanlagen-gmbh-co-kg/	logos/arendt-elektroanlagen-gmbh-co-kg.png
-arte	ArTe	https://www.holstein-kiel.de/stoercheclub/arte-ug/	logos/arte.png
-auto-centrum-lass-gmbh	Auto Centrum Lass GmbH	https://www.holstein-kiel.de/stoercheclub/auto-centrum-lass-gmbh/	logos/auto-centrum-lass-gmbh.png
-autolackierung-blank	Autolackierung Blank	https://www.holstein-kiel.de/stoercheclub/autolackierung-blank/	logos/autolackierung-blank.png
-ax5-architekten-partg-mbb	AX5 architekten PartG mbB	https://www.holstein-kiel.de/stoercheclub/ax5-architekten-partg-mbb/	logos/ax5-architekten-partg-mbb.png
-axa-rendsburg-pohlmann-konkel-sievers-ohg	AXA Rendsburg Pohlmann Konkel Sievers oHG	https://www.holstein-kiel.de/stoercheclub/axa-rendsburg-pohlmann-konkel-sievers-ohg/	logos/axa-rendsburg-pohlmann-konkel-sievers-ohg.png
-babenerd-barthen-koster-gbr	Babenerd Barthen Köster Gbr	https://www.holstein-kiel.de/stoercheclub/babenerd-barthen-koester-gbr/	logos/babenerd-barthen-koster-gbr.png
-bau-dienst-kiel-gmbh	Bau-Dienst-Kiel GmbH	https://www.holstein-kiel.de/stoercheclub/bau-dienst-kiel-gmbh/	logos/bau-dienst-kiel-gmbh.png
-baugenossenschaft-mittelholstein-eg-sitz-kiel	Baugenossenschaft Mittelholstein eG | Sitz Kiel	https://www.holstein-kiel.de/stoercheclub/baugenossenschaft-mittelholstein-eg/	logos/baugenossenschaft-mittelholstein-eg-sitz-kiel.png
-bdo-ag-wirtschaftsprufungsgesellschaft	BDO AG Wirtschaftsprüfungsgesellschaft	https://www.holstein-kiel.de/stoercheclub/bdo-ag-wirtschaftspruefungsgesellschaft/	logos/bdo-ag-wirtschaftsprufungsgesellschaft.png
-big-bau-investitionsgesellschaft-mbh	BIG BAU Investitionsgesellschaft mbh	https://www.holstein-kiel.de/stoercheclub/big-bau-investitionsgesellschaft-mbh/	logos/big-bau-investitionsgesellschaft-mbh.png
-boconcept-kiel	BoConcept Kiel	https://www.holstein-kiel.de/stoercheclub/boconcept-kiel/	logos/boconcept-kiel.png
-botanica-gartnerei-bjorn-wackernagel	botanica – Gärtnerei Björn Wackernagel	https://www.holstein-kiel.de/stoercheclub/botanica-gaertnerei-bjoern-wackernagel/	logos/botanica-gartnerei-bjorn-wackernagel.png
-bs-immobiliengruppe-gmbh	BS Immobiliengruppe GmbH	https://www.holstein-kiel.de/stoercheclub/bs-immobiliengruppe-gmbh/	logos/bs-immobiliengruppe-gmbh.png
-buchholz-hydraulik-gmbh	Buchholz Hydraulik GmbH	https://www.holstein-kiel.de/stoercheclub/buchholz-hydraulik-gmbh/	logos/buchholz-hydraulik-gmbh.png
-budenzauber-betriebs-cateringgesellschaft	Budenzauber Betriebs- & Cateringgesellschaft	https://www.holstein-kiel.de/stoercheclub/budenzauber-betriebs-cateringgesellschaft/	logos/budenzauber-betriebs-cateringgesellschaft.png
-bundeling-b-v	Bundeling B.V.	https://www.holstein-kiel.de/stoercheclub/bundeling-b-v/	logos/bundeling-b-v.png
-butzkies-stahlbau-gmbh	Butzkies Stahlbau GmbH	https://www.holstein-kiel.de/stoercheclub/butzkies-stahlbau-gmbh/	logos/butzkies-stahlbau-gmbh.png
-carl-stratz-gmbh-co-kg	Carl Stratz GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/carl-stratz-gmbh-co-kg/	logos/carl-stratz-gmbh-co-kg.png
-causa-concilio-koch-partner-mbb-rechtsanwalte	Causa Concilio Koch & Partner mbB Rechtsanwälte	https://www.holstein-kiel.de/stoercheclub/causa-concilio-koch-partner-mbb-rechtsanwaelte/	logos/causa-concilio-koch-partner-mbb-rechtsanwalte.png
-cellagon-hans-gunter-berner-gmbh-und-co-kg	Cellagon / Hans-Günter Berner GmbH und Co. KG	https://www.holstein-kiel.de/stoercheclub/cellagon/	logos/cellagon-hans-gunter-berner-gmbh-und-co-kg.png
-christian-ottow-gmbh-co-kg	Christian Ottow GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/christian-ottow-gmbh-co-kg/	logos/christian-ottow-gmbh-co-kg.png
-claas-bordesholm-gmbh	CLAAS Bordesholm GmbH	https://www.holstein-kiel.de/stoercheclub/claas-bordesholm-gmbh/	logos/claas-bordesholm-gmbh.png
-clean-car-autowaschanlagen-gmbh-co-kg	CLEAN CAR Autowaschanlagen GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/clean-car-autowaschanlagen-gmbh-co-kg/	logos/clean-car-autowaschanlagen-gmbh-co-kg.png
-concordia-generalagentur-detlef-hasler	Concordia Generalagentur Detlef Hasler	https://www.holstein-kiel.de/stoercheclub/concordia-generalagentur-detlef-hasler/	logos/concordia-generalagentur-detlef-hasler.png
-cordeshaus-unternehmensgruppe-gmbh	CordesHaus Unternehmensgruppe GmbH	https://www.holstein-kiel.de/stoercheclub/cordeshaus-unternehmensgruppe-gmbh/	logos/cordeshaus-unternehmensgruppe-gmbh.png
-cup-more-andresen-mehrweglogistik-e-k	cup&more Andresen Mehrweglogistik e.K.	https://www.holstein-kiel.de/stoercheclub/cupmore-andresen-mehrweglogistik-e-k/	logos/cup-more-andresen-mehrweglogistik-e-k.png
-dahm-jess-gmbh	Dahm & Jess GmbH	https://www.holstein-kiel.de/stoercheclub/dahm-jess-gmbh/	logos/dahm-jess-gmbh.png
-das-futterhaus-franchise-gmbh-co-kg	DAS FUTTERHAUS – Franchise GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/das-futterhaus/	logos/das-futterhaus-franchise-gmbh-co-kg.png
-dekra-automobil-gmbh	DEKRA Automobil GmbH	https://www.holstein-kiel.de/stoercheclub/dekra-automobil-gmbh/	logos/dekra-automobil-gmbh.png
-denker-wulf-ag	DENKER & WULF AG	https://www.holstein-kiel.de/stoercheclub/denker-wulf-ag/	logos/denker-wulf-ag.png
-designa-axess-industries-holding	DESIGNA AXESS Industries Holding	https://www.holstein-kiel.de/stoercheclub/designa-axess-industries-holding/	logos/designa-axess-industries-holding.png
-detlef-schoof-immobilien-gmbh-co-kg	Detlef Schoof Immobilien GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/detlef-schoof-immobilien/	logos/detlef-schoof-immobilien-gmbh-co-kg.png
-die2maler-gmbh	Die2Maler GmbH	https://www.holstein-kiel.de/stoercheclub/die2maler-gmbh/	logos/die2maler-gmbh.png
-dieter-schnoor-gmbh-co-kg	Dieter Schnoor GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/dieter-schnoor-gmbh-co-kg/	logos/dieter-schnoor-gmbh-co-kg.png
-dubau-markisen-rollladen-und-tore-gmbh-co-kg	Dubau Markisen Rollladen und Tore GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/dubau-markisen-rollladen-und-tore-gmbh-co-kg/	logos/dubau-markisen-rollladen-und-tore-gmbh-co-kg.png
-ecovium-holding-gmbh	ecovium Holding GmbH	https://www.holstein-kiel.de/stoercheclub/ecovium-holding-gmbh/	logos/ecovium-holding-gmbh.png
-eggemann-concept-gmbh	Eggemann concept GmbH	https://www.holstein-kiel.de/stoercheclub/eggemann-concept-gmbh/	logos/eggemann-concept-gmbh.png
-ehler-ermer-partner-mbb	Ehler Ermer & Partner mbB	https://www.holstein-kiel.de/stoercheclub/ehler-ermer-partner-mbb/	logos/ehler-ermer-partner-mbb.png
-el-movenschiss	El Mövenschiss	https://www.holstein-kiel.de/stoercheclub/el-moevenschiss/	logos/el-movenschiss.png
-elektro-steffen-gmbh-co-kg	Elektro Steffen GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/elektro-steffen-gmbh-co-kg/	logos/elektro-steffen-gmbh-co-kg.png
-elektromeister-nils-lohse	Elektromeister Nils Lohse	https://www.holstein-kiel.de/stoercheclub/elektromeister-nils-lohse/	logos/elektromeister-nils-lohse.png
-elements-vollbrecht-pohl-kg	elements / Vollbrecht + Pohl KG	https://www.holstein-kiel.de/stoercheclub/elements/	logos/elements-vollbrecht-pohl-kg.png
-eog-verwaltung-gmbh	EOG Verwaltung GmbH	https://www.holstein-kiel.de/stoercheclub/eog-verwaltung-gmbh/	logos/eog-verwaltung-gmbh.png
-ernst-zwintzscher-gmbh-co-kg	Ernst Zwintzscher GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/ernst-zwintzscher-gmbh-co-kg/	logos/ernst-zwintzscher-gmbh-co-kg.png
-euroatlas-gmbh	EUROATLAS GmbH	https://www.holstein-kiel.de/stoercheclub/euroatlas-gmbh/	logos/euroatlas-gmbh.png
-euv-wohnen-gmbh	EuV Wohnen GmbH	https://www.holstein-kiel.de/stoercheclub/euv-wohnen-gmbh/	logos/euv-wohnen-gmbh.png
-evidia-mvz-forde-radiologicum-gmbh	Evidia MVZ Förde-Radiologicum GmbH	https://www.holstein-kiel.de/stoercheclub/evidia-mvz-foerde-radiologicum-gmbh/	logos/evidia-mvz-forde-radiologicum-gmbh.png
-f-a-finanz-gmbh	F:A Finanz GmbH	https://www.holstein-kiel.de/stoercheclub/fa-finanz-gmbh/	logos/f-a-finanz-gmbh.png
-famila-handelsmarkt-kiel-gmbh-co-kg	Famila Handelsmarkt Kiel GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/famila-handelsmarkt-kiel-gmbh-co-kg/	logos/famila-handelsmarkt-kiel-gmbh-co-kg.png
-fenster-hubner-gmbh	Fenster Hübner GmbH	https://www.holstein-kiel.de/stoercheclub/fenster-huebner-gmbh/	logos/fenster-hubner-gmbh.png
-fischkuche-laboe	Fischküche Laboe	https://www.holstein-kiel.de/stoercheclub/fischkueche-laboe/	logos/fischkuche-laboe.png
-flensburger-brauerei-emil-petersen-gmbh-co-kg	Flensburger Brauerei Emil Petersen GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/flensburger-brauerei-emil-petersen-gmbh-co-kg/	logos/flensburger-brauerei-emil-petersen-gmbh-co-kg.png
-fockbeker-fahrradhaus-by-finisher-gmbh-co-kg	Fockbeker Fahrradhaus by Finisher GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/fockbeker-fahrradhaus-by-finisher-gmbh-co-kg/	logos/fockbeker-fahrradhaus-by-finisher-gmbh-co-kg.png
-frese-transport-und-logistik-gmbh	Frese Transport und Logistik GmbH	https://www.holstein-kiel.de/stoercheclub/frese-transport-und-logistik-gmbh/	logos/frese-transport-und-logistik-gmbh.png
-fulbier-elektrotechnik	Fülbier Elektrotechnik	https://www.holstein-kiel.de/stoercheclub/fuelbier-elektrotechnik/	logos/fulbier-elektrotechnik.png
-g-uhlmann-tiefbau-gmbh	G. Uhlmann Tiefbau GmbH	https://www.holstein-kiel.de/stoercheclub/g-uhlmann-tiefbau-gmbh/	logos/g-uhlmann-tiefbau-gmbh.png
-gartner-elektrotechnik-gmbh	Gärtner Elektrotechnik GmbH	https://www.holstein-kiel.de/stoercheclub/gaertner-elektrotechnik-gmbh/	logos/gartner-elektrotechnik-gmbh.png
-georg-usbek-gmbh	Georg Usbek GmbH	https://www.holstein-kiel.de/stoercheclub/georg-usbek-gmbh/	logos/georg-usbek-gmbh.png
-getranke-essmann-kg	Getränke Essmann KG	https://www.holstein-kiel.de/stoercheclub/getraenke-essmann-kg/	logos/getranke-essmann-kg.png
-golf-und-landclub-gut-uhlenhorst-gmbh	Golf- und Landclub Gut Uhlenhorst GmbH	https://www.holstein-kiel.de/stoercheclub/golf-und-landclub-gut-uhlenhorst-gmbh/	logos/golf-und-landclub-gut-uhlenhorst-gmbh.png
-greve-greve-gmbh-breiholz	Greve & Greve GmbH Breiholz	https://www.holstein-kiel.de/stoercheclub/greve-greve-gmbh-breiholz/	logos/greve-greve-gmbh-breiholz.png
-gunter-birkhahn-gmbh-inh-oliver-zudock	Günter Birkhahn GmbH, Inh. Oliver Zudock	https://www.holstein-kiel.de/stoercheclub/guenter-birkhahn-gmbh-inh-oliver-zudock/	logos/gunter-birkhahn-gmbh-inh-oliver-zudock.png
-gut-immenhof-gmbh-co-kg	Gut Immenhof GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/gut-immenhof-gmbh-co-kg/	logos/gut-immenhof-gmbh-co-kg.png
-haus-grund-immobilien-gmbh-kiel	Haus & Grund Immobilien GmbH Kiel	https://www.holstein-kiel.de/stoercheclub/haus-und-grund-kiel/	logos/haus-grund-immobilien-gmbh-kiel.png
-hausmeisterservice-schwarz	Hausmeisterservice Schwarz	https://www.holstein-kiel.de/stoercheclub/hausmeisterservice-schwarz/	logos/hausmeisterservice-schwarz.png
-hein-stahltechnik-schonberg-gmbh-co-kg	Hein Stahltechnik Schönberg GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/hein-stahltechnik-schoenberg-gmbh-co-kg/	logos/hein-stahltechnik-schonberg-gmbh-co-kg.png
-heinrich-knievel-grohandel-gmbh-co-kg	Heinrich Knievel Großhandel GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/heinrich-knievel-e-k-inh-thorsten-kibbel/	logos/heinrich-knievel-grohandel-gmbh-co-kg.png
-henning-heesch-installateur-und-heizungsbaumeister	Henning Heesch Installateur- und Heizungsbaumeister	https://www.holstein-kiel.de/stoercheclub/henning-heesch-installateur-und-heizungsbaumeister/	logos/henning-heesch-installateur-und-heizungsbaumeister.png
-henri-benthack-gmbh-co-kg	Henri Benthack GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/henri-benthak-gmbh-co-kg/	logos/henri-benthack-gmbh-co-kg.png
-hermann-reese-baugeschaft-gmbh-co-kg	Hermann Reese Baugeschäft GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/hermann-reese-baugeschaeft-gmbh-co-kg/	logos/hermann-reese-baugeschaft-gmbh-co-kg.png
-hib-infra-gmbh-co-kg	HIB Infra GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/hib-infra-gmbh-co-kg/	logos/hib-infra-gmbh-co-kg.png
-hoedtke-gmbh-co-kg	Hoedtke GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/hoedkte-kiel-gmbh-co-kg/	logos/hoedtke-gmbh-co-kg.png
-hofgut	Hofgut	https://www.holstein-kiel.de/stoercheclub/hofgut/	logos/hofgut.png
-holsteiner-kabel-und-leitungsbau-willi-pohl-gmbh-co-kg	Holsteiner Kabel- und Leitungsbau Willi Pohl GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/holsteiner-kabel-und-leitungsbau-willi-pohl-gmbh-co-kg/	logos/holsteiner-kabel-und-leitungsbau-willi-pohl-gmbh-co-kg.png
-horakustik-oberdieck-gbr	Hörakustik Oberdieck GbR	https://www.holstein-kiel.de/stoercheclub/hoerakustik-oberdieck-gbr/	logos/horakustik-oberdieck-gbr.png
-hugo-hamann-gmbh-co-kg	Hugo Hamann GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/hugo-hamann-gmbh-co-kg/	logos/hugo-hamann-gmbh-co-kg.png
-ihw-consult-gmbh	IHW Consult GmbH	https://www.holstein-kiel.de/stoercheclub/ihw-consult-gmbh/	logos/ihw-consult-gmbh.png
-immo-tec-bautrager-gmbh	IMMO-TEC Bauträger GmbH	https://www.holstein-kiel.de/stoercheclub/immo-tec-bautraeger-gmbh/	logos/immo-tec-bautrager-gmbh.png
-impulsholzbau-gmbh	ImpulsHolzbau GmbH	https://www.holstein-kiel.de/stoercheclub/impulsholzbau-gmbh/	logos/impulsholzbau-gmbh.png
-ingenieurteam-trebes-gmbh	Ingenieurteam Trebes GmbH	https://www.holstein-kiel.de/stoercheclub/ingenieurteam-trebes-gmbh/	logos/ingenieurteam-trebes-gmbh.png
-intersport-knudsen-sport-profimarkt-hansen-gmbh	INTERSPORT Knudsen / Sport-Profimarkt Hansen GmbH	https://www.holstein-kiel.de/stoercheclub/intersport-knudsen/	logos/intersport-knudsen-sport-profimarkt-hansen-gmbh.png
-j-p-sauer-sohn-maschinenbau-beteiligungsgesellschaft-mbh	J. P. Sauer & Sohn Maschinenbau Beteiligungsgesellschaft mbh	https://www.holstein-kiel.de/stoercheclub/sauer-compressors/	logos/j-p-sauer-sohn-maschinenbau-beteiligungsgesellschaft-mbh.png
-joh-kriegel-gmbh	Joh.Kriegel GmbH	https://www.holstein-kiel.de/stoercheclub/joh-kriegel-gmbh/	logos/joh-kriegel-gmbh.png
-joker-pictures-gmbh	Joker Pictures GmbH	https://www.holstein-kiel.de/stoercheclub/joker-pictures-gmbh/	logos/joker-pictures-gmbh.png
-juwelier-mahlberg-gmbh-co-kg	Juwelier Mahlberg GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/juwelier-mahlberg-gmbh-co-kg/	logos/juwelier-mahlberg-gmbh-co-kg.png
-k-guttau-gmbh-co-kg	K.Guttau GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/gebaeudereinigung-guttau-gmbh-co-kg/	logos/k-guttau-gmbh-co-kg.png
-kbk-godel-beton-gmbh-co-kg	KBK Godel-Beton GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/kbk-kies-beton-krebs-gmbh-co-kg/	logos/kbk-godel-beton-gmbh-co-kg.png
-ki-architekten-hoff-klinck-inbar-gmbh	KI Architekten hoff-klinck-inbar GmbH	https://www.holstein-kiel.de/stoercheclub/ki-architekten/	logos/ki-architekten-hoff-klinck-inbar-gmbh.png
-kieler-nachrichten-kieler-zeitung-verlags-und-druckerei-kg-gmbh-co	Kieler Nachrichten / Kieler Zeitung, Verlags-und Druckerei KG-GmbH & Co.	https://www.holstein-kiel.de/stoercheclub/kieler-nachrichten/	logos/kieler-nachrichten-kieler-zeitung-verlags-und-druckerei-kg-gmbh-co.png
-kieler-seifen-gmbh	Kieler Seifen GmbH	https://www.holstein-kiel.de/stoercheclub/kieler-seifen-gmbh/	logos/kieler-seifen-gmbh.png
-kieler-volksbank-eg	Kieler Volksbank eG	https://www.holstein-kiel.de/stoercheclub/kieler-volksbank-eg/	logos/kieler-volksbank-eg.png
-knutzen-teppich-hof-gmbh	KNUTZEN Teppich-Hof GmbH	https://www.holstein-kiel.de/stoercheclub/knutzen-teppich-hof-gmbh/	logos/knutzen-teppich-hof-gmbh.png
-kreutzberger-gmbh-co-kg	Kreutzberger GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/kreutzberger-gmbh-co-kg/	logos/kreutzberger-gmbh-co-kg.png
-krug-transporte-kiel-gmbh-co-kg	Krug Transporte Kiel GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/krug-transporte-kiel-gmbh-co-kg/	logos/krug-transporte-kiel-gmbh-co-kg.png
-kusnierczyk-fliesenverlegung-meisterbetrieb-inh-rafael-kusnierczyk	Kusnierczyk Fliesenverlegung Meisterbetrieb Inh. Rafael Kusnierczyk	https://www.holstein-kiel.de/stoercheclub/kusnierczyk-fliesenverlegung-meisterbetrieb-inh-rafael-kusnierczyk/	logos/kusnierczyk-fliesenverlegung-meisterbetrieb-inh-rafael-kusnierczyk.png
-l-und-s-digital-gmbh-co-kg	L und S Digital GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/l-und-s-digital-gmbh-co-kg/	logos/l-und-s-digital-gmbh-co-kg.png
-lasertechnik-nord	Lasertechnik Nord	https://www.holstein-kiel.de/stoercheclub/gartendeko-fockbek/	logos/lasertechnik-nord.png
-lighthouse-cruises-gmbh	Lighthouse Cruises GmbH	https://www.holstein-kiel.de/stoercheclub/lighthouse-cruises-gmbh/	logos/lighthouse-cruises-gmbh.png
-ls-gmbh-co-kg	LS GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/ls-gmbh-co-kg/	logos/ls-gmbh-co-kg.png
-lubinus-kliniken-gmbh	Lubinus Kliniken GmbH	https://www.holstein-kiel.de/stoercheclub/lubinus-stiftung/	logos/lubinus-kliniken-gmbh.png
-macros-financial-technology-consult-gmbh	macros Financial Technology Consult GmbH	https://www.holstein-kiel.de/stoercheclub/macros-financial-technology-consult-gmbh/	logos/macros-financial-technology-consult-gmbh.png
-malereibetrieb-jens-struck-gmbh	Malereibetrieb Jens Struck GmbH	https://www.holstein-kiel.de/stoercheclub/malereibetrieb-jens-struck-gmbh/	logos/malereibetrieb-jens-struck-gmbh.png
-malermeister-oldenburg-gmbh	Malermeister Oldenburg GmbH	https://www.holstein-kiel.de/stoercheclub/malermeister-oldenburg-gmbh/	logos/malermeister-oldenburg-gmbh.png
-mare-health-club-spa-gmbh-co-kg	MARE Health Club SPA GmbH & Co.KG	https://www.holstein-kiel.de/stoercheclub/mare-health-club-spa-gmbh-co-kg/	logos/mare-health-club-spa-gmbh-co-kg.png
-markant-fritz-feldmann-gmbh-co-kg	MARKANT / Fritz Feldmann GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/markant/	logos/markant-fritz-feldmann-gmbh-co-kg.png
-mc-pack-gmbh	Mc Pack GmbH	https://www.holstein-kiel.de/stoercheclub/mc-pack-gmbh/	logos/mc-pack-gmbh.png
-mehrfisch-eckernforde	Mehrfisch Eckernförde	https://www.holstein-kiel.de/stoercheclub/mehrfisch-eckernfoerde/	logos/mehrfisch-eckernforde.png
-michael-gieseler-heizung-sanitar-klima	Michael Gieseler Heizung – Sanitär – Klima	https://www.holstein-kiel.de/stoercheclub/michael-gieseler-heizung-sanitaer-klima/	logos/michael-gieseler-heizung-sanitar-klima.png
-mobilitatsmanagement-thoms-e-k	Mobilitätsmanagement-Thoms e.K.	https://www.holstein-kiel.de/stoercheclub/mobilitaetsmanagement-thoms-e-k/	logos/mobilitatsmanagement-thoms-e-k.png
-ms-solartechnik-gmbh	MS-Solartechnik GmbH	https://www.holstein-kiel.de/stoercheclub/ms-solartechnik-gmbh/	logos/ms-solartechnik-gmbh.png
-my-boo-gmbh-kustenrad-e-bike-stores	my Boo GmbH / Küstenrad E-Bike Stores	https://www.holstein-kiel.de/stoercheclub/my-boo-gmbh/	logos/my-boo-gmbh-kustenrad-e-bike-stores.png
-neuwerk-architekten-ingenieure-gmbh	neuwerk Architekten + Ingenieure GmbH	https://www.holstein-kiel.de/stoercheclub/neuwerk-architekten-ingenieure-gmbh/	logos/neuwerk-architekten-ingenieure-gmbh.png
-oar-gartenservice-gmbh	oar Gartenservice GmbH	https://www.holstein-kiel.de/stoercheclub/oar-gartenservice-gmbh/	logos/oar-gartenservice-gmbh.png
-online-cleaning-technologies-gmbh	Online Cleaning Technologies GmbH	https://www.holstein-kiel.de/stoercheclub/online-cleaning-technologies-gmbh/	logos/online-cleaning-technologies-gmbh.png
-original-lowe-gebr-schroder-gmbh	Original LÖWE / Gebr. Schröder GmbH	https://www.holstein-kiel.de/stoercheclub/original-loewe/	logos/original-lowe-gebr-schroder-gmbh.png
-otto-dorner-entsorgung-gmbh	Otto Dörner Entsorgung GmbH	https://www.holstein-kiel.de/stoercheclub/otto-doerner-entsorgung-gmbh/	logos/otto-dorner-entsorgung-gmbh.png
-parbs-osterloh-steuerkanzlei	Parbs Osterloh (Steuerkanzlei)	https://www.holstein-kiel.de/stoercheclub/parbs-osterloh-inh-stb-ra-jan-osterloh/	logos/parbs-osterloh-steuerkanzlei.png
-petersen-partner-steuerberater-gbr	Petersen & Partner Steuerberater GbR	https://www.holstein-kiel.de/stoercheclub/petersen-partner-steuerberater-gbr/	logos/petersen-partner-steuerberater-gbr.png
-pm-energy-gmbh	pm-energy GmbH	https://www.holstein-kiel.de/stoercheclub/pm-energy-gmbh/	logos/pm-energy-gmbh.png
-popp-feinkost-gmbh	Popp Feinkost GmbH	https://www.holstein-kiel.de/stoercheclub/popp-feinkost-gmbh/	logos/popp-feinkost-gmbh.png
-postbank-finanzberatung-ag	Postbank Finanzberatung AG	https://www.holstein-kiel.de/stoercheclub/postbank-finanzberatung-ag/	logos/postbank-finanzberatung-ag.png
-premium-mobile-kuntz-gmbh	Premium Mobile Kuntz GmbH	https://www.holstein-kiel.de/stoercheclub/premium-mobile-kuntz-gmbh/	logos/premium-mobile-kuntz-gmbh.png
-provinzial-altenholz-bezirkskommissariat-lars-habermann-e-k	Provinzial Altenholz – Bezirkskommissariat Lars Habermann e.K	https://www.holstein-kiel.de/stoercheclub/provinzial-altenholz/	logos/provinzial-altenholz-bezirkskommissariat-lars-habermann-e-k.png
-provinzial-nord-bandkasse-ag	Provinzial Nord Bandkasse AG	https://www.holstein-kiel.de/stoercheclub/provinzial-nord-bandkasse-ag/	logos/provinzial-nord-bandkasse-ag.png
-puma-central-europe-gmbh	PUMA Central Europe GmbH	https://www.holstein-kiel.de/stoercheclub/puma-2/	logos/puma-central-europe-gmbh.png
-r-sh-radio-schleswig-holstein-regiocast-gmbh-co-kg	R.SH Radio Schleswig-Holstein / REGIOCAST GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/r-sh-radio-schleswig-holstein/	logos/r-sh-radio-schleswig-holstein-regiocast-gmbh-co-kg.png
-rath-gmbh-co-kg	Rath GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/rath-gmbh-co-kg/	logos/rath-gmbh-co-kg.png
-raumkreativ-tischlerei-mb	RAUMKREATIV Tischlerei MB	https://www.holstein-kiel.de/stoercheclub/raumkreativ-tischlerei-mb/	logos/raumkreativ-tischlerei-mb.png
-rbk-industrie	RBK Industrie	https://www.holstein-kiel.de/stoercheclub/rbk-industrie/	logos/rbk-industrie.png
-rechtsanwalt-dirk-petersen	Rechtsanwalt Dirk Petersen	https://www.holstein-kiel.de/stoercheclub/rechtsanwalt-dirk-petersen/	logos/rechtsanwalt-dirk-petersen.png
-repro-dohm-gbr	Repro Dohm GbR	https://www.holstein-kiel.de/stoercheclub/repro-dohm-gbr/	logos/repro-dohm-gbr.png
-rohwer-stahl-metallbau-gmbh	ROHWER STAHL & METALLBAU GMBH	https://www.holstein-kiel.de/stoercheclub/rohwer-stahl-metallbau-gmbh/	logos/rohwer-stahl-metallbau-gmbh.png
-rossdam-thomsen-petersen-michael-beiersdorf-part-mbb	Rossdam, Thomsen, Petersen, Michael, Beiersdorf Part mbB	https://www.holstein-kiel.de/stoercheclub/rossdam-thomsen-petersen-michael-beiersdorf-mbh/	logos/rossdam-thomsen-petersen-michael-beiersdorf-part-mbb.png
-rt-revision-treuhand-gmbh-co-kg	rt Revision + Treuhand GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/rt-revision-treuhand-gmbh-co-kg/	logos/rt-revision-treuhand-gmbh-co-kg.png
-rummeli-partner-mbb	Rümmeli & Partner mbB	https://www.holstein-kiel.de/stoercheclub/ruemmeli-partner-mbb/	logos/rummeli-partner-mbb.png
-s-w-elektrobau-gmbh	S&W Elektrobau GmbH	https://www.holstein-kiel.de/stoercheclub/sw-elektrobau-gmbh/	logos/s-w-elektrobau-gmbh.png
-saphir-radiochirurgie-zentrum-norddeutschland-gmbh	SAPHIR Radiochirurgie Zentrum Norddeutschland GmbH	https://www.holstein-kiel.de/stoercheclub/saphir-radiochirurgie-zentrum-norddeutschland-gmbh/	logos/saphir-radiochirurgie-zentrum-norddeutschland-gmbh.png
-schlemmer-markt-freund-lebensmittelmarkte-gmbh	Schlemmer-Markt Freund Lebensmittelmärkte GmbH	https://www.holstein-kiel.de/stoercheclub/schlemmer-markt-freund-lebensmittelmaerkte-gmbh/	logos/schlemmer-markt-freund-lebensmittelmarkte-gmbh.png
-schmidt-hoffmann-mobilitat	Schmidt & Hoffmann Mobilität	https://www.holstein-kiel.de/stoercheclub/volkswagenzentrum-kiel/	logos/schmidt-hoffmann-mobilitat.png
-schulz-kuhnapfel-bautechnik-gmbh	Schulz & Kühnapfel Bautechnik GmbH	https://www.holstein-kiel.de/stoercheclub/schulz-kuehnapfel-bautechnik-gmbh/	logos/schulz-kuhnapfel-bautechnik-gmbh.png
-schweitzer-media-gmbh	Schweitzer Media GmbH	https://www.holstein-kiel.de/stoercheclub/schweitzer-media-gmbh/	logos/schweitzer-media-gmbh.png
-sectari-gmbh	Sectari GmbH	https://www.holstein-kiel.de/stoercheclub/sectari-gmbh/	logos/sectari-gmbh.png
-seloca-gmbh	SELOCA GmbH	https://www.holstein-kiel.de/stoercheclub/seloca-gmbh/	logos/seloca-gmbh.png
-sievert-partner-steuerberater	Sievert & Partner Steuerberater	https://www.holstein-kiel.de/stoercheclub/sievert-partner-steuerberater/	logos/sievert-partner-steuerberater.png
-sks-roltec-ag	SKS-Roltec AG	https://www.holstein-kiel.de/stoercheclub/sks-roltec-ag/	logos/sks-roltec-ag.png
-soho-kitchen	SOHO Kitchen	https://www.holstein-kiel.de/stoercheclub/soho-kitchen/	logos/soho-kitchen.png
-sonne-sh-gmbh	sonne.sh GmbH	https://www.holstein-kiel.de/stoercheclub/sonne-sh-gmbh/	logos/sonne-sh-gmbh.png
-spedition-frank-westermann	Spedition Frank Westermann	https://www.holstein-kiel.de/stoercheclub/spedition-frank-westermann/	logos/spedition-frank-westermann.png
-sport-und-freizeitcenter-kiel-indoor-soccer-sportsbar-firmenevents	Sport- und Freizeitcenter Kiel – Indoor Soccer, Sportsbar & Firmenevents	https://www.holstein-kiel.de/stoercheclub/sport-und-freizeitcenter-kiel/	logos/sport-und-freizeitcenter-kiel-indoor-soccer-sportsbar-firmenevents.png
-srb-steuerberatungsgesellschaft-mbh	SRB Steuerberatungsgesellschaft mbH	https://www.holstein-kiel.de/stoercheclub/srb-steuerberatungsgesellschaft-mbh/	logos/srb-steuerberatungsgesellschaft-mbh.png
-stadtwerke-sh-gmbh-co-kg	Stadtwerke SH GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/stadtwerke-sh-gmbh-co-kg/	logos/stadtwerke-sh-gmbh-co-kg.png
-steiskal-gmbh-co-kg	Steiskal GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/steiskal-gmbh-co-kg/	logos/steiskal-gmbh-co-kg.png
-stroer-deutsche-stadte-medien-gmbh	Ströer Deutsche Städte Medien GmbH	https://www.holstein-kiel.de/stoercheclub/stroer-deutsche-staedte-medien-gmbh/	logos/stroer-deutsche-stadte-medien-gmbh.png
-sven-schuster-bau-gmbh	Sven Schuster Bau GmbH	https://www.holstein-kiel.de/stoercheclub/sven-schuster-bau-gmbh/	logos/sven-schuster-bau-gmbh.png
-tas-juwelier-gmbh	Tas Juwelier GmbH	https://www.holstein-kiel.de/stoercheclub/tas-juwelier-gmbh/	logos/tas-juwelier-gmbh.png
-th-ottow-e-k	Th. Ottow e.K.	https://www.holstein-kiel.de/stoercheclub/th-ottow-e-k/	logos/th-ottow-e-k.png
-tim-henningsen-schornsteinfegermeister	Tim Henningsen Schornsteinfegermeister	https://www.holstein-kiel.de/stoercheclub/tim-henningsen-schornsteinfegermeister/	logos/tim-henningsen-schornsteinfegermeister.png
-tobey-fun-e-k	Tobey Fun e.K.	https://www.holstein-kiel.de/stoercheclub/tobey-fun-e-k/	logos/tobey-fun-e-k.png
-ts-finance-leasing-gmbh	TS Finance & Leasing GmbH	https://www.holstein-kiel.de/stoercheclub/ts-finance-leasing-gmbh/	logos/ts-finance-leasing-gmbh.png
-tuv-nord-mobilitat-gmbh-co-kg	TÜV NORD Mobilität GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/tuev-nord-mobilitaet-gmbh-co-kg/	logos/tuv-nord-mobilitat-gmbh-co-kg.png
-vermeer-immobilien-gmbh	Vermeer Immobilien GmbH	https://www.holstein-kiel.de/stoercheclub/vermeer-immobilien-gmbh/	logos/vermeer-immobilien-gmbh.png
-viking-telecom-business-service-gmbh	Viking Telecom Business Service GmbH	https://www.holstein-kiel.de/stoercheclub/viking-telecom-business-service-gmbh/	logos/viking-telecom-business-service-gmbh.png
-w-doormann-kopplin-gmbh-co-kg	W. Doormann & Kopplin GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/w-doormann-kopplin-gmbh-co-kg/	logos/w-doormann-kopplin-gmbh-co-kg.png
-wacken-foundation	Wacken Foundation	https://www.holstein-kiel.de/stoercheclub/wacken-foundation/	logos/wacken-foundation.png
-wegner-stahr-partner-rechtsanwalte-und-notare	Wegner, Stähr & Partner – Rechtsanwälte und Notare	https://www.holstein-kiel.de/stoercheclub/wegner-straehr-partner/	logos/wegner-stahr-partner-rechtsanwalte-und-notare.png
-wetreu-ntrg-mbh	Wetreu NTRG mbH	https://www.holstein-kiel.de/stoercheclub/wetreu-ntrg-mbh/	logos/wetreu-ntrg-mbh.png
-wilms-gmbh	Wilms GmbH	https://www.holstein-kiel.de/stoercheclub/wilms-gmbh/	logos/wilms-gmbh.png
-wir-drei-werbung-gmbh	Wir Drei Werbung GmbH	https://www.holstein-kiel.de/stoercheclub/wir-drei-werbung-gmbh/	logos/wir-drei-werbung-gmbh.png
-wittenseer-quelle-mineralbrunnen-gmbh	Wittenseer Quelle Mineralbrunnen GmbH	https://www.holstein-kiel.de/stoercheclub/wittenseer-quelle-mineralbrunnen-gmbh/	logos/wittenseer-quelle-mineralbrunnen-gmbh.png
-wolfgang-gruner-bau-gmbh	Wolfgang Gruner Bau GmbH	https://www.holstein-kiel.de/stoercheclub/wolfgang-gruner-bau-gmbh/	logos/wolfgang-gruner-bau-gmbh.png
-zamek-frischdienst-gmbh	Zamek Frischdienst GmbH	https://www.holstein-kiel.de/stoercheclub/zamek-frischdienst-gmbh/	logos/zamek-frischdienst-gmbh.png
-zippels-lauferwelt-kiel-gmbh	Zippels Läuferwelt Kiel GmbH	https://www.holstein-kiel.de/stoercheclub/zippels-laeuferwelt-kiel-gmbh/	logos/zippels-lauferwelt-kiel-gmbh.png
-zwei-kommunikation-gbr	ZWEI Kommunikation GbR	https://www.holstein-kiel.de/stoercheclub/zwei-kommunikation-gbr/	logos/zwei-kommunikation-gbr.png
+id	nome	fonte	logo	setor	fornecedor
+nubank	Nubank	https://www.blog.nubank.com.br/nubank-inter-miami-nu-stadium/	logos/nubank.png	Bancos e finanças	0
+redeconomia	Redeconomia	https://www.redeconomia.com.br/	logos/redeconomia.png	Mercados	0
+superbet	Superbet	https://www.fluminense.com.br/noticia/fluminense-fecha-com-superbet-novo-patrocinio-master	logos/superbet.png	Bets	0
+volt	Volt	https://fortaleza1918.com.br/	logos/volt.png	Uniformes	0
+santana-textiles	Santana Textiles	https://fortaleza1918.com.br/	logos/santana-textiles.png	Indústria	0
+inter	Inter	https://fortaleza1918.com.br/	logos/inter.png	Bancos e finanças	0
+mercadao-sao-luiz	Mercadão São Luiz	https://fortaleza1918.com.br/	logos/mercadao-sao-luiz.png	Mercados	0
+ingresse	Ingresse	https://fortaleza1918.com.br/	logos/ingresse.png	Diversas	0
+unimed	Unimed	https://fortaleza1918.com.br/	logos/unimed.png	Saúde	0
+hantec-markets	Hantec Markets	https://fortaleza1918.com.br/	logos/hantec-markets.png	Diversas	0
+ftrade	FTrade	https://fortaleza1918.com.br/	logos/ftrade.png	Diversas	0
+normatel	Normatel	https://fortaleza1918.com.br/	logos/normatel.png	Diversas	0
+unicesumar	Unicesumar	https://fortaleza1918.com.br/	logos/unicesumar.png	Educação	0
+consorcio-tradicao	Consórcio Tradição	https://fortaleza1918.com.br/	logos/consorcio-tradicao.png	Bancos e finanças	0
+hidracor	Hidracor	https://fortaleza1918.com.br/	logos/hidracor.png	Indústria	0
+jungle	Jungle	https://fortaleza1918.com.br/	logos/jungle.png	Diversas	0
+urb-midia	Urb Mídia	https://fortaleza1918.com.br/	logos/urb-midia.png	Mídia	0
+coco-bambu	Coco Bambu	https://fortaleza1918.com.br/	logos/coco-bambu.png	Alimentícia	0
+naturagua	Naturágua	https://fortaleza1918.com.br/	logos/naturagua.png	Alimentícia	0
+sunne	Sunne	https://fortaleza1918.com.br/	logos/sunne.png	Diversas	0
+puma	Puma	https://www.esporteclubebahia.com.br/	logos/puma.png	Uniformes	0
+byd	BYD	https://www.esporteclubebahia.com.br/	logos/byd.png	Diversas	0
+bmg	BMG	https://www.esporteclubebahia.com.br/	logos/bmg.png	Bancos e finanças	0
+famastil	Famastil	https://www.esporteclubebahia.com.br/	logos/famastil.png	Diversas	0
+viva-sorte-cap	Viva Sorte Cap	https://www.esporteclubebahia.com.br/	logos/viva-sorte-cap.png	Diversas	0
+canaa-alimentos	Canaã Alimentos	https://www.esporteclubebahia.com.br/	logos/canaa-alimentos.png	Alimentícia	0
+brahma	Brahma	https://www.esporteclubebahia.com.br/	logos/brahma.png	Alimentícia	0
+atacadao-dos-pisos	Atacadão dos Pisos	https://www.esporteclubebahia.com.br/	logos/atacadao-dos-pisos.png	Mercados	0
+axi	AXI	https://www.esporteclubebahia.com.br/	logos/axi.png	Diversas	0
+wizard	Wizard	https://www.esporteclubebahia.com.br/	logos/wizard.png	Diversas	0
+basf	BASF	https://www.esporteclubebahia.com.br/	logos/basf.png	Indústria	0
+its-brasil	ITS Brasil	https://www.esporteclubebahia.com.br/	logos/its-brasil.png	Diversas	0
+mm-aluguel-de-carros	MM Aluguel de Carros	https://www.esporteclubebahia.com.br/	logos/mm-aluguel-de-carros.png	Automobilística	0
+tnt-energy-drink	TNT Energy Drink	https://www.esporteclubebahia.com.br/	logos/tnt-energy-drink.png	Alimentícia	0
+colegio-evolua	Colégio Evolua	https://www.esporteclubebahia.com.br/	logos/colegio-evolua.png	Diversas	0
+mundo-tea	Mundo TEA	https://www.esporteclubebahia.com.br/	logos/mundo-tea.png	Diversas	0
+magnifika-emporio	Magnifika Empório	https://www.esporteclubebahia.com.br/	logos/magnifika-emporio.png	Diversas	0
+embaixador-imoveis	Embaixador Imóveis	https://www.esporteclubebahia.com.br/	logos/embaixador-imoveis.png	Diversas	0
+max-recovery	Max Recovery	https://www.esporteclubebahia.com.br/	logos/max-recovery.png	Diversas	0
+mws	MWS	https://www.esporteclubebahia.com.br/	logos/mws.png	Diversas	0
+ea-sports	EA Sports	https://www.esporteclubebahia.com.br/	logos/ea-sports.png	Tecnologia	0
+mxm	MXM	https://www.esporteclubebahia.com.br/	logos/mxm.png	Diversas	0
+frescatto	Frescatto	https://www.fluminense.com.br/	logos/frescatto.png	Diversas	0
+orthopride	Orthopride	https://www.fluminense.com.br/	logos/orthopride.png	Diversas	0
+colegio-forca-maxima	Colégio Força Máxima	https://www.fluminense.com.br/	logos/colegio-forca-maxima.png	Diversas	0
+predialnet	Predialnet	https://www.fluminense.com.br/	logos/predialnet.png	Diversas	0
+auto-viacao-1001	Auto Viação 1001	https://www.fluminense.com.br/	logos/auto-viacao-1001.png	Viação	0
+fecomercio-rj	Fecomércio RJ	https://www.fluminense.com.br/	logos/fecomercio-rj.png	Diversas	0
+universidade-iguacu	Universidade Iguaçu	https://www.fluminense.com.br/	logos/universidade-iguacu.png	Educação	0
+ze-delivery	Zé Delivery	https://www.fluminense.com.br/	logos/ze-delivery.png	Alimentícia	0
+caberj-integral-saude	Caberj Integral Saúde	https://www.fluminense.com.br/	logos/caberj-integral-saude.png	Saúde	0
+leve-saude	Leve Saúde	https://www.fluminense.com.br/	logos/leve-saude.png	Saúde	0
+mega-seguros	Mega Seguros	https://www.fluminense.com.br/	logos/mega-seguros.png	Bancos e finanças	0
+brb	BRB	https://images.flamengo.com.br/public/arquivos/transparencia/17/171165624507.pdf#page=25	logos/brb.png	Bancos e finanças	0
+adidas	adidas	https://images.flamengo.com.br/public/arquivos/transparencia/17/171165624507.pdf#page=25	logos/adidas.png	Uniformes	0
+caixa	CAIXA	https://images.flamengo.com.br/public/arquivos/transparencia/17/171165624507.pdf#page=25	logos/caixa.png	Bancos e finanças	0
+bis	BIS	https://www.saopaulofc.net/Institucional/	logos/bis.png	Diversas	0
+new-balance	New Balance	https://www.saopaulofc.net/Institucional/	logos/new-balance.png	Uniformes	0
+ademicon	Ademicon	https://www.saopaulofc.net/Institucional/	logos/ademicon.png	Diversas	0
+elgin	Elgin	https://www.saopaulofc.net/Institucional/	logos/elgin.png	Diversas	0
+moto-da-gente	Moto da Gente	https://www.saopaulofc.net/Institucional/	logos/moto-da-gente.png	Diversas	0
+konami	Konami	https://www.saopaulofc.net/Institucional/	logos/konami.png	Tecnologia	0
+matrix-fitness	Matrix Fitness	https://www.saopaulofc.net/Institucional/	logos/matrix-fitness.png	Diversas	0
+aiwa	AIWA	https://www.saopaulofc.net/Institucional/	logos/aiwa.png	Diversas	0
+coca-cola	Coca-Cola	https://www.saopaulofc.net/Institucional/	logos/coca-cola.png	Alimentícia	0
+conexti	Conexti	https://www.saopaulofc.net/Institucional/	logos/conexti.png	Diversas	0
+maestria	Maestria	https://www.saopaulofc.net/Institucional/	logos/maestria.png	Diversas	0
+physicus	Physicus	https://www.gremionovorizontino.com.br/	logos/physicus.png	Diversas	0
+cenemed	Cenemed	https://www.gremionovorizontino.com.br/	logos/cenemed.png	Diversas	0
+grupo-eng	Grupo ENG	https://www.gremionovorizontino.com.br/	logos/grupo-eng.png	Construtoras	0
+poty	Poty	https://www.gremionovorizontino.com.br/	logos/poty.png	Diversas	0
+kodilar	Kodilar	https://www.gremionovorizontino.com.br/	logos/kodilar.png	Diversas	0
+oquei	Oquei	https://www.gremionovorizontino.com.br/	logos/oquei.png	Diversas	0
+maturatta	Maturatta	https://www.gremionovorizontino.com.br/	logos/maturatta.png	Alimentícia	0
+totvs	TOTVS	https://www.gremionovorizontino.com.br/	logos/totvs.png	Tecnologia	0
+usina-santa-isabel	Usina Santa Isabel	https://www.gremionovorizontino.com.br/	logos/usina-santa-isabel.png	Diversas	0
+fassagro	Fassagro	https://www.gremionovorizontino.com.br/	logos/fassagro.png	Diversas	0
+rede-sol-supermercados	Rede Sol Supermercados	https://mirassolfc.com.br/	logos/rede-sol-supermercados.png	Mercados	0
+ecori-energia-solar	Ecori Energia Solar	https://mirassolfc.com.br/	logos/ecori-energia-solar.png	Energia	0
+seara	Seara	https://mirassolfc.com.br/	logos/seara.png	Alimentícia	0
+rodobens	Rodobens	https://mirassolfc.com.br/	logos/rodobens.png	Diversas	0
+lukma	Lukma	https://mirassolfc.com.br/	logos/lukma.png	Diversas	0
+effect-ecommerce	Effect Ecommerce	https://mirassolfc.com.br/	logos/effect-ecommerce.png	Diversas	0
+nicnet	Nicnet	https://botafogofutebolsa.com.br/	logos/nicnet.png	Diversas	0
+sermed	Sermed	https://botafogofutebolsa.com.br/	logos/sermed.png	Diversas	0
+falaguasta	Falaguasta	https://botafogofutebolsa.com.br/	logos/falaguasta.png	Diversas	0
+claro	Claro	https://botafogofutebolsa.com.br/	logos/claro.png	Telefonia	0
+habibs	Habib’s	https://botafogofutebolsa.com.br/	logos/habibs.png	Diversas	0
+ragazzo	Ragazzo	https://botafogofutebolsa.com.br/	logos/ragazzo.png	Diversas	0
+kelme	Kelme	https://pontepreta.com.br/	logos/kelme.png	Uniformes	0
+sersim	Sersim	https://pontepreta.com.br/	logos/sersim.png	Diversas	0
+aurora-coop	Aurora Coop	https://chapecoense.com/	logos/aurora-coop.png	Diversas	0
+grupo-bugio	Grupo Bugio	https://chapecoense.com/	logos/grupo-bugio.png	Diversas	0
+sicoob	Sicoob	https://chapecoense.com/	logos/sicoob.png	Bancos e finanças	0
+kappa	Kappa	https://chapecoense.com/	logos/kappa.png	Uniformes	0
+contassesc	Contassesc	https://chapecoense.com/	logos/contassesc.png	Diversas	0
+legacy-comex	Legacy Comex	https://avai.com.br/	logos/legacy-comex.png	Diversas	0
+dimas	Dimas	https://avai.com.br/	logos/dimas.png	Diversas	0
+zero48-pizzaria	Zero48 Pizzaria	https://avai.com.br/	logos/zero48-pizzaria.png	Alimentícia	0
+sicredi	Sicredi	https://www.criciumaec.com.br/	logos/sicredi.png	Bancos e finanças	0
+alfamaq-equipamentos	Alfamaq Equipamentos	https://www.criciumaec.com.br/	logos/alfamaq-equipamentos.png	Indústria	0
+anjo-tintas	Anjo Tintas	https://www.criciumaec.com.br/	logos/anjo-tintas.png	Indústria	0
+brametal	Brametal	https://www.criciumaec.com.br/	logos/brametal.png	Diversas	0
+cristalcopo-descartaveis	Cristalcopo descartáveis	https://www.criciumaec.com.br/	logos/cristalcopo-descartaveis.png	Diversas	0
+gelos-cubinho	Gelos Cubinho	https://www.criciumaec.com.br/	logos/gelos-cubinho.png	Diversas	0
+gwm-tozzo	GWM Tozzo	https://www.criciumaec.com.br/	logos/gwm-tozzo.png	Diversas	0
+budny	Budny	https://www.criciumaec.com.br/	logos/budny.png	Diversas	0
+baldissera-empreendimentos	Baldissera Empreendimentos	https://www.criciumaec.com.br/	logos/baldissera-empreendimentos.png	Construtoras	0
+embrasil-servicos	Embrasil Serviços	https://www.criciumaec.com.br/	logos/embrasil-servicos.png	Diversas	0
+hipper-freios	Hipper Freios	https://www.criciumaec.com.br/	logos/hipper-freios.png	Diversas	0
+1-2-3-gebaudemanagement-kiel-gmbh	1-2-3 Gebäudemanagement Kiel GmbH	https://www.holstein-kiel.de/stoercheclub/1-2-3-gebaudemanagement-kiel-gmbh/	logos/1-2-3-gebaudemanagement-kiel-gmbh.png	Diversas	0
+a-karstensen-gmbh-co-kg	A. Karstensen GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/a-karstensen-gmbh-co-kg/	logos/a-karstensen-gmbh-co-kg.png	Diversas	0
+all-fish-handelsgesellschaft-mbh	All-Fish Handelsgesellschaft mbH	https://www.holstein-kiel.de/stoercheclub/all-fish-handelsgesellschaft-mbh/	logos/all-fish-handelsgesellschaft-mbh.png	Diversas	0
+allianz-kielwater-ohg	Allianz Kielwater OHG	https://www.holstein-kiel.de/stoercheclub/allianz-kielwater-ohg/	logos/allianz-kielwater-ohg.png	Diversas	0
+amsa-reinigungstechnik-frank-ameis-gmbh-co-kg	AMSA Reinigungstechnik Frank Ameis GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/amsa-reinigungstechnik-frank-ameis-gmbh-co-kg/	logos/amsa-reinigungstechnik-frank-ameis-gmbh-co-kg.png	Tecnologia	0
+andersen-shopper-manufaktur-inh-sven-andersen-e-k	Andersen Shopper Manufaktur Inh. Sven Andersen e.K	https://www.holstein-kiel.de/stoercheclub/guenter-andersen-shopper-manufaktur-inh-sven-andersen-e-k/	logos/andersen-shopper-manufaktur-inh-sven-andersen-e-k.png	Diversas	0
+arendt-elektroanlagen-gmbh-co-kg	Arendt Elektroanlagen GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/arendt-elektroanlagen-gmbh-co-kg/	logos/arendt-elektroanlagen-gmbh-co-kg.png	Diversas	0
+arte	ArTe	https://www.holstein-kiel.de/stoercheclub/arte-ug/	logos/arte.png	Diversas	0
+auto-centrum-lass-gmbh	Auto Centrum Lass GmbH	https://www.holstein-kiel.de/stoercheclub/auto-centrum-lass-gmbh/	logos/auto-centrum-lass-gmbh.png	Automobilística	0
+autolackierung-blank	Autolackierung Blank	https://www.holstein-kiel.de/stoercheclub/autolackierung-blank/	logos/autolackierung-blank.png	Diversas	0
+ax5-architekten-partg-mbb	AX5 architekten PartG mbB	https://www.holstein-kiel.de/stoercheclub/ax5-architekten-partg-mbb/	logos/ax5-architekten-partg-mbb.png	Diversas	0
+axa-rendsburg-pohlmann-konkel-sievers-ohg	AXA Rendsburg Pohlmann Konkel Sievers oHG	https://www.holstein-kiel.de/stoercheclub/axa-rendsburg-pohlmann-konkel-sievers-ohg/	logos/axa-rendsburg-pohlmann-konkel-sievers-ohg.png	Diversas	0
+babenerd-barthen-koster-gbr	Babenerd Barthen Köster Gbr	https://www.holstein-kiel.de/stoercheclub/babenerd-barthen-koester-gbr/	logos/babenerd-barthen-koster-gbr.png	Diversas	0
+bau-dienst-kiel-gmbh	Bau-Dienst-Kiel GmbH	https://www.holstein-kiel.de/stoercheclub/bau-dienst-kiel-gmbh/	logos/bau-dienst-kiel-gmbh.png	Diversas	0
+baugenossenschaft-mittelholstein-eg-sitz-kiel	Baugenossenschaft Mittelholstein eG | Sitz Kiel	https://www.holstein-kiel.de/stoercheclub/baugenossenschaft-mittelholstein-eg/	logos/baugenossenschaft-mittelholstein-eg-sitz-kiel.png	Diversas	0
+bdo-ag-wirtschaftsprufungsgesellschaft	BDO AG Wirtschaftsprüfungsgesellschaft	https://www.holstein-kiel.de/stoercheclub/bdo-ag-wirtschaftspruefungsgesellschaft/	logos/bdo-ag-wirtschaftsprufungsgesellschaft.png	Diversas	0
+big-bau-investitionsgesellschaft-mbh	BIG BAU Investitionsgesellschaft mbh	https://www.holstein-kiel.de/stoercheclub/big-bau-investitionsgesellschaft-mbh/	logos/big-bau-investitionsgesellschaft-mbh.png	Bancos e finanças	0
+boconcept-kiel	BoConcept Kiel	https://www.holstein-kiel.de/stoercheclub/boconcept-kiel/	logos/boconcept-kiel.png	Diversas	0
+botanica-gartnerei-bjorn-wackernagel	botanica – Gärtnerei Björn Wackernagel	https://www.holstein-kiel.de/stoercheclub/botanica-gaertnerei-bjoern-wackernagel/	logos/botanica-gartnerei-bjorn-wackernagel.png	Diversas	0
+bs-immobiliengruppe-gmbh	BS Immobiliengruppe GmbH	https://www.holstein-kiel.de/stoercheclub/bs-immobiliengruppe-gmbh/	logos/bs-immobiliengruppe-gmbh.png	Diversas	0
+buchholz-hydraulik-gmbh	Buchholz Hydraulik GmbH	https://www.holstein-kiel.de/stoercheclub/buchholz-hydraulik-gmbh/	logos/buchholz-hydraulik-gmbh.png	Diversas	0
+budenzauber-betriebs-cateringgesellschaft	Budenzauber Betriebs- & Cateringgesellschaft	https://www.holstein-kiel.de/stoercheclub/budenzauber-betriebs-cateringgesellschaft/	logos/budenzauber-betriebs-cateringgesellschaft.png	Bets	0
+bundeling-b-v	Bundeling B.V.	https://www.holstein-kiel.de/stoercheclub/bundeling-b-v/	logos/bundeling-b-v.png	Diversas	0
+butzkies-stahlbau-gmbh	Butzkies Stahlbau GmbH	https://www.holstein-kiel.de/stoercheclub/butzkies-stahlbau-gmbh/	logos/butzkies-stahlbau-gmbh.png	Diversas	0
+carl-stratz-gmbh-co-kg	Carl Stratz GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/carl-stratz-gmbh-co-kg/	logos/carl-stratz-gmbh-co-kg.png	Diversas	0
+causa-concilio-koch-partner-mbb-rechtsanwalte	Causa Concilio Koch & Partner mbB Rechtsanwälte	https://www.holstein-kiel.de/stoercheclub/causa-concilio-koch-partner-mbb-rechtsanwaelte/	logos/causa-concilio-koch-partner-mbb-rechtsanwalte.png	Diversas	0
+cellagon-hans-gunter-berner-gmbh-und-co-kg	Cellagon / Hans-Günter Berner GmbH und Co. KG	https://www.holstein-kiel.de/stoercheclub/cellagon/	logos/cellagon-hans-gunter-berner-gmbh-und-co-kg.png	Diversas	0
+christian-ottow-gmbh-co-kg	Christian Ottow GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/christian-ottow-gmbh-co-kg/	logos/christian-ottow-gmbh-co-kg.png	Diversas	0
+claas-bordesholm-gmbh	CLAAS Bordesholm GmbH	https://www.holstein-kiel.de/stoercheclub/claas-bordesholm-gmbh/	logos/claas-bordesholm-gmbh.png	Diversas	0
+clean-car-autowaschanlagen-gmbh-co-kg	CLEAN CAR Autowaschanlagen GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/clean-car-autowaschanlagen-gmbh-co-kg/	logos/clean-car-autowaschanlagen-gmbh-co-kg.png	Diversas	0
+concordia-generalagentur-detlef-hasler	Concordia Generalagentur Detlef Hasler	https://www.holstein-kiel.de/stoercheclub/concordia-generalagentur-detlef-hasler/	logos/concordia-generalagentur-detlef-hasler.png	Diversas	0
+cordeshaus-unternehmensgruppe-gmbh	CordesHaus Unternehmensgruppe GmbH	https://www.holstein-kiel.de/stoercheclub/cordeshaus-unternehmensgruppe-gmbh/	logos/cordeshaus-unternehmensgruppe-gmbh.png	Diversas	0
+cup-more-andresen-mehrweglogistik-e-k	cup&more Andresen Mehrweglogistik e.K.	https://www.holstein-kiel.de/stoercheclub/cupmore-andresen-mehrweglogistik-e-k/	logos/cup-more-andresen-mehrweglogistik-e-k.png	Diversas	0
+dahm-jess-gmbh	Dahm & Jess GmbH	https://www.holstein-kiel.de/stoercheclub/dahm-jess-gmbh/	logos/dahm-jess-gmbh.png	Diversas	0
+das-futterhaus-franchise-gmbh-co-kg	DAS FUTTERHAUS – Franchise GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/das-futterhaus/	logos/das-futterhaus-franchise-gmbh-co-kg.png	Diversas	0
+dekra-automobil-gmbh	DEKRA Automobil GmbH	https://www.holstein-kiel.de/stoercheclub/dekra-automobil-gmbh/	logos/dekra-automobil-gmbh.png	Diversas	0
+denker-wulf-ag	DENKER & WULF AG	https://www.holstein-kiel.de/stoercheclub/denker-wulf-ag/	logos/denker-wulf-ag.png	Diversas	0
+designa-axess-industries-holding	DESIGNA AXESS Industries Holding	https://www.holstein-kiel.de/stoercheclub/designa-axess-industries-holding/	logos/designa-axess-industries-holding.png	Diversas	0
+detlef-schoof-immobilien-gmbh-co-kg	Detlef Schoof Immobilien GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/detlef-schoof-immobilien/	logos/detlef-schoof-immobilien-gmbh-co-kg.png	Diversas	0
+die2maler-gmbh	Die2Maler GmbH	https://www.holstein-kiel.de/stoercheclub/die2maler-gmbh/	logos/die2maler-gmbh.png	Diversas	0
+dieter-schnoor-gmbh-co-kg	Dieter Schnoor GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/dieter-schnoor-gmbh-co-kg/	logos/dieter-schnoor-gmbh-co-kg.png	Diversas	0
+dubau-markisen-rollladen-und-tore-gmbh-co-kg	Dubau Markisen Rollladen und Tore GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/dubau-markisen-rollladen-und-tore-gmbh-co-kg/	logos/dubau-markisen-rollladen-und-tore-gmbh-co-kg.png	Diversas	0
+ecovium-holding-gmbh	ecovium Holding GmbH	https://www.holstein-kiel.de/stoercheclub/ecovium-holding-gmbh/	logos/ecovium-holding-gmbh.png	Diversas	0
+eggemann-concept-gmbh	Eggemann concept GmbH	https://www.holstein-kiel.de/stoercheclub/eggemann-concept-gmbh/	logos/eggemann-concept-gmbh.png	Diversas	0
+ehler-ermer-partner-mbb	Ehler Ermer & Partner mbB	https://www.holstein-kiel.de/stoercheclub/ehler-ermer-partner-mbb/	logos/ehler-ermer-partner-mbb.png	Diversas	0
+el-movenschiss	El Mövenschiss	https://www.holstein-kiel.de/stoercheclub/el-moevenschiss/	logos/el-movenschiss.png	Diversas	0
+elektro-steffen-gmbh-co-kg	Elektro Steffen GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/elektro-steffen-gmbh-co-kg/	logos/elektro-steffen-gmbh-co-kg.png	Diversas	0
+elektromeister-nils-lohse	Elektromeister Nils Lohse	https://www.holstein-kiel.de/stoercheclub/elektromeister-nils-lohse/	logos/elektromeister-nils-lohse.png	Diversas	0
+elements-vollbrecht-pohl-kg	elements / Vollbrecht + Pohl KG	https://www.holstein-kiel.de/stoercheclub/elements/	logos/elements-vollbrecht-pohl-kg.png	Diversas	0
+eog-verwaltung-gmbh	EOG Verwaltung GmbH	https://www.holstein-kiel.de/stoercheclub/eog-verwaltung-gmbh/	logos/eog-verwaltung-gmbh.png	Diversas	0
+ernst-zwintzscher-gmbh-co-kg	Ernst Zwintzscher GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/ernst-zwintzscher-gmbh-co-kg/	logos/ernst-zwintzscher-gmbh-co-kg.png	Diversas	0
+euroatlas-gmbh	EUROATLAS GmbH	https://www.holstein-kiel.de/stoercheclub/euroatlas-gmbh/	logos/euroatlas-gmbh.png	Diversas	0
+euv-wohnen-gmbh	EuV Wohnen GmbH	https://www.holstein-kiel.de/stoercheclub/euv-wohnen-gmbh/	logos/euv-wohnen-gmbh.png	Diversas	0
+evidia-mvz-forde-radiologicum-gmbh	Evidia MVZ Förde-Radiologicum GmbH	https://www.holstein-kiel.de/stoercheclub/evidia-mvz-foerde-radiologicum-gmbh/	logos/evidia-mvz-forde-radiologicum-gmbh.png	Automobilística	0
+f-a-finanz-gmbh	F:A Finanz GmbH	https://www.holstein-kiel.de/stoercheclub/fa-finanz-gmbh/	logos/f-a-finanz-gmbh.png	Diversas	0
+famila-handelsmarkt-kiel-gmbh-co-kg	Famila Handelsmarkt Kiel GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/famila-handelsmarkt-kiel-gmbh-co-kg/	logos/famila-handelsmarkt-kiel-gmbh-co-kg.png	Diversas	0
+fenster-hubner-gmbh	Fenster Hübner GmbH	https://www.holstein-kiel.de/stoercheclub/fenster-huebner-gmbh/	logos/fenster-hubner-gmbh.png	Diversas	0
+fischkuche-laboe	Fischküche Laboe	https://www.holstein-kiel.de/stoercheclub/fischkueche-laboe/	logos/fischkuche-laboe.png	Diversas	0
+flensburger-brauerei-emil-petersen-gmbh-co-kg	Flensburger Brauerei Emil Petersen GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/flensburger-brauerei-emil-petersen-gmbh-co-kg/	logos/flensburger-brauerei-emil-petersen-gmbh-co-kg.png	Alimentícia	0
+fockbeker-fahrradhaus-by-finisher-gmbh-co-kg	Fockbeker Fahrradhaus by Finisher GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/fockbeker-fahrradhaus-by-finisher-gmbh-co-kg/	logos/fockbeker-fahrradhaus-by-finisher-gmbh-co-kg.png	Diversas	0
+frese-transport-und-logistik-gmbh	Frese Transport und Logistik GmbH	https://www.holstein-kiel.de/stoercheclub/frese-transport-und-logistik-gmbh/	logos/frese-transport-und-logistik-gmbh.png	Viação	0
+fulbier-elektrotechnik	Fülbier Elektrotechnik	https://www.holstein-kiel.de/stoercheclub/fuelbier-elektrotechnik/	logos/fulbier-elektrotechnik.png	Tecnologia	0
+g-uhlmann-tiefbau-gmbh	G. Uhlmann Tiefbau GmbH	https://www.holstein-kiel.de/stoercheclub/g-uhlmann-tiefbau-gmbh/	logos/g-uhlmann-tiefbau-gmbh.png	Diversas	0
+gartner-elektrotechnik-gmbh	Gärtner Elektrotechnik GmbH	https://www.holstein-kiel.de/stoercheclub/gaertner-elektrotechnik-gmbh/	logos/gartner-elektrotechnik-gmbh.png	Tecnologia	0
+georg-usbek-gmbh	Georg Usbek GmbH	https://www.holstein-kiel.de/stoercheclub/georg-usbek-gmbh/	logos/georg-usbek-gmbh.png	Diversas	0
+getranke-essmann-kg	Getränke Essmann KG	https://www.holstein-kiel.de/stoercheclub/getraenke-essmann-kg/	logos/getranke-essmann-kg.png	Diversas	0
+golf-und-landclub-gut-uhlenhorst-gmbh	Golf- und Landclub Gut Uhlenhorst GmbH	https://www.holstein-kiel.de/stoercheclub/golf-und-landclub-gut-uhlenhorst-gmbh/	logos/golf-und-landclub-gut-uhlenhorst-gmbh.png	Diversas	0
+greve-greve-gmbh-breiholz	Greve & Greve GmbH Breiholz	https://www.holstein-kiel.de/stoercheclub/greve-greve-gmbh-breiholz/	logos/greve-greve-gmbh-breiholz.png	Diversas	0
+gunter-birkhahn-gmbh-inh-oliver-zudock	Günter Birkhahn GmbH, Inh. Oliver Zudock	https://www.holstein-kiel.de/stoercheclub/guenter-birkhahn-gmbh-inh-oliver-zudock/	logos/gunter-birkhahn-gmbh-inh-oliver-zudock.png	Diversas	0
+gut-immenhof-gmbh-co-kg	Gut Immenhof GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/gut-immenhof-gmbh-co-kg/	logos/gut-immenhof-gmbh-co-kg.png	Diversas	0
+haus-grund-immobilien-gmbh-kiel	Haus & Grund Immobilien GmbH Kiel	https://www.holstein-kiel.de/stoercheclub/haus-und-grund-kiel/	logos/haus-grund-immobilien-gmbh-kiel.png	Diversas	0
+hausmeisterservice-schwarz	Hausmeisterservice Schwarz	https://www.holstein-kiel.de/stoercheclub/hausmeisterservice-schwarz/	logos/hausmeisterservice-schwarz.png	Diversas	0
+hein-stahltechnik-schonberg-gmbh-co-kg	Hein Stahltechnik Schönberg GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/hein-stahltechnik-schoenberg-gmbh-co-kg/	logos/hein-stahltechnik-schonberg-gmbh-co-kg.png	Tecnologia	0
+heinrich-knievel-grohandel-gmbh-co-kg	Heinrich Knievel Großhandel GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/heinrich-knievel-e-k-inh-thorsten-kibbel/	logos/heinrich-knievel-grohandel-gmbh-co-kg.png	Diversas	0
+henning-heesch-installateur-und-heizungsbaumeister	Henning Heesch Installateur- und Heizungsbaumeister	https://www.holstein-kiel.de/stoercheclub/henning-heesch-installateur-und-heizungsbaumeister/	logos/henning-heesch-installateur-und-heizungsbaumeister.png	Diversas	0
+henri-benthack-gmbh-co-kg	Henri Benthack GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/henri-benthak-gmbh-co-kg/	logos/henri-benthack-gmbh-co-kg.png	Diversas	0
+hermann-reese-baugeschaft-gmbh-co-kg	Hermann Reese Baugeschäft GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/hermann-reese-baugeschaeft-gmbh-co-kg/	logos/hermann-reese-baugeschaft-gmbh-co-kg.png	Diversas	0
+hib-infra-gmbh-co-kg	HIB Infra GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/hib-infra-gmbh-co-kg/	logos/hib-infra-gmbh-co-kg.png	Diversas	0
+hoedtke-gmbh-co-kg	Hoedtke GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/hoedkte-kiel-gmbh-co-kg/	logos/hoedtke-gmbh-co-kg.png	Diversas	0
+hofgut	Hofgut	https://www.holstein-kiel.de/stoercheclub/hofgut/	logos/hofgut.png	Diversas	0
+holsteiner-kabel-und-leitungsbau-willi-pohl-gmbh-co-kg	Holsteiner Kabel- und Leitungsbau Willi Pohl GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/holsteiner-kabel-und-leitungsbau-willi-pohl-gmbh-co-kg/	logos/holsteiner-kabel-und-leitungsbau-willi-pohl-gmbh-co-kg.png	Diversas	0
+horakustik-oberdieck-gbr	Hörakustik Oberdieck GbR	https://www.holstein-kiel.de/stoercheclub/hoerakustik-oberdieck-gbr/	logos/horakustik-oberdieck-gbr.png	Diversas	0
+hugo-hamann-gmbh-co-kg	Hugo Hamann GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/hugo-hamann-gmbh-co-kg/	logos/hugo-hamann-gmbh-co-kg.png	Diversas	0
+ihw-consult-gmbh	IHW Consult GmbH	https://www.holstein-kiel.de/stoercheclub/ihw-consult-gmbh/	logos/ihw-consult-gmbh.png	Diversas	0
+immo-tec-bautrager-gmbh	IMMO-TEC Bauträger GmbH	https://www.holstein-kiel.de/stoercheclub/immo-tec-bautraeger-gmbh/	logos/immo-tec-bautrager-gmbh.png	Diversas	0
+impulsholzbau-gmbh	ImpulsHolzbau GmbH	https://www.holstein-kiel.de/stoercheclub/impulsholzbau-gmbh/	logos/impulsholzbau-gmbh.png	Diversas	0
+ingenieurteam-trebes-gmbh	Ingenieurteam Trebes GmbH	https://www.holstein-kiel.de/stoercheclub/ingenieurteam-trebes-gmbh/	logos/ingenieurteam-trebes-gmbh.png	Diversas	0
+intersport-knudsen-sport-profimarkt-hansen-gmbh	INTERSPORT Knudsen / Sport-Profimarkt Hansen GmbH	https://www.holstein-kiel.de/stoercheclub/intersport-knudsen/	logos/intersport-knudsen-sport-profimarkt-hansen-gmbh.png	Diversas	0
+j-p-sauer-sohn-maschinenbau-beteiligungsgesellschaft-mbh	J. P. Sauer & Sohn Maschinenbau Beteiligungsgesellschaft mbh	https://www.holstein-kiel.de/stoercheclub/sauer-compressors/	logos/j-p-sauer-sohn-maschinenbau-beteiligungsgesellschaft-mbh.png	Bets	0
+joh-kriegel-gmbh	Joh.Kriegel GmbH	https://www.holstein-kiel.de/stoercheclub/joh-kriegel-gmbh/	logos/joh-kriegel-gmbh.png	Diversas	0
+joker-pictures-gmbh	Joker Pictures GmbH	https://www.holstein-kiel.de/stoercheclub/joker-pictures-gmbh/	logos/joker-pictures-gmbh.png	Diversas	0
+juwelier-mahlberg-gmbh-co-kg	Juwelier Mahlberg GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/juwelier-mahlberg-gmbh-co-kg/	logos/juwelier-mahlberg-gmbh-co-kg.png	Diversas	0
+k-guttau-gmbh-co-kg	K.Guttau GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/gebaeudereinigung-guttau-gmbh-co-kg/	logos/k-guttau-gmbh-co-kg.png	Diversas	0
+kbk-godel-beton-gmbh-co-kg	KBK Godel-Beton GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/kbk-kies-beton-krebs-gmbh-co-kg/	logos/kbk-godel-beton-gmbh-co-kg.png	Bets	0
+ki-architekten-hoff-klinck-inbar-gmbh	KI Architekten hoff-klinck-inbar GmbH	https://www.holstein-kiel.de/stoercheclub/ki-architekten/	logos/ki-architekten-hoff-klinck-inbar-gmbh.png	Diversas	0
+kieler-nachrichten-kieler-zeitung-verlags-und-druckerei-kg-gmbh-co	Kieler Nachrichten / Kieler Zeitung, Verlags-und Druckerei KG-GmbH & Co.	https://www.holstein-kiel.de/stoercheclub/kieler-nachrichten/	logos/kieler-nachrichten-kieler-zeitung-verlags-und-druckerei-kg-gmbh-co.png	Diversas	0
+kieler-seifen-gmbh	Kieler Seifen GmbH	https://www.holstein-kiel.de/stoercheclub/kieler-seifen-gmbh/	logos/kieler-seifen-gmbh.png	Diversas	0
+kieler-volksbank-eg	Kieler Volksbank eG	https://www.holstein-kiel.de/stoercheclub/kieler-volksbank-eg/	logos/kieler-volksbank-eg.png	Bancos e finanças	0
+knutzen-teppich-hof-gmbh	KNUTZEN Teppich-Hof GmbH	https://www.holstein-kiel.de/stoercheclub/knutzen-teppich-hof-gmbh/	logos/knutzen-teppich-hof-gmbh.png	Diversas	0
+kreutzberger-gmbh-co-kg	Kreutzberger GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/kreutzberger-gmbh-co-kg/	logos/kreutzberger-gmbh-co-kg.png	Diversas	0
+krug-transporte-kiel-gmbh-co-kg	Krug Transporte Kiel GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/krug-transporte-kiel-gmbh-co-kg/	logos/krug-transporte-kiel-gmbh-co-kg.png	Viação	0
+kusnierczyk-fliesenverlegung-meisterbetrieb-inh-rafael-kusnierczyk	Kusnierczyk Fliesenverlegung Meisterbetrieb Inh. Rafael Kusnierczyk	https://www.holstein-kiel.de/stoercheclub/kusnierczyk-fliesenverlegung-meisterbetrieb-inh-rafael-kusnierczyk/	logos/kusnierczyk-fliesenverlegung-meisterbetrieb-inh-rafael-kusnierczyk.png	Bets	0
+l-und-s-digital-gmbh-co-kg	L und S Digital GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/l-und-s-digital-gmbh-co-kg/	logos/l-und-s-digital-gmbh-co-kg.png	Tecnologia	0
+lasertechnik-nord	Lasertechnik Nord	https://www.holstein-kiel.de/stoercheclub/gartendeko-fockbek/	logos/lasertechnik-nord.png	Tecnologia	0
+lighthouse-cruises-gmbh	Lighthouse Cruises GmbH	https://www.holstein-kiel.de/stoercheclub/lighthouse-cruises-gmbh/	logos/lighthouse-cruises-gmbh.png	Diversas	0
+ls-gmbh-co-kg	LS GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/ls-gmbh-co-kg/	logos/ls-gmbh-co-kg.png	Diversas	0
+lubinus-kliniken-gmbh	Lubinus Kliniken GmbH	https://www.holstein-kiel.de/stoercheclub/lubinus-stiftung/	logos/lubinus-kliniken-gmbh.png	Uniformes	0
+macros-financial-technology-consult-gmbh	macros Financial Technology Consult GmbH	https://www.holstein-kiel.de/stoercheclub/macros-financial-technology-consult-gmbh/	logos/macros-financial-technology-consult-gmbh.png	Tecnologia	0
+malereibetrieb-jens-struck-gmbh	Malereibetrieb Jens Struck GmbH	https://www.holstein-kiel.de/stoercheclub/malereibetrieb-jens-struck-gmbh/	logos/malereibetrieb-jens-struck-gmbh.png	Bets	0
+malermeister-oldenburg-gmbh	Malermeister Oldenburg GmbH	https://www.holstein-kiel.de/stoercheclub/malermeister-oldenburg-gmbh/	logos/malermeister-oldenburg-gmbh.png	Diversas	0
+mare-health-club-spa-gmbh-co-kg	MARE Health Club SPA GmbH & Co.KG	https://www.holstein-kiel.de/stoercheclub/mare-health-club-spa-gmbh-co-kg/	logos/mare-health-club-spa-gmbh-co-kg.png	Diversas	0
+markant-fritz-feldmann-gmbh-co-kg	MARKANT / Fritz Feldmann GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/markant/	logos/markant-fritz-feldmann-gmbh-co-kg.png	Diversas	0
+mc-pack-gmbh	Mc Pack GmbH	https://www.holstein-kiel.de/stoercheclub/mc-pack-gmbh/	logos/mc-pack-gmbh.png	Diversas	0
+mehrfisch-eckernforde	Mehrfisch Eckernförde	https://www.holstein-kiel.de/stoercheclub/mehrfisch-eckernfoerde/	logos/mehrfisch-eckernforde.png	Automobilística	0
+michael-gieseler-heizung-sanitar-klima	Michael Gieseler Heizung – Sanitär – Klima	https://www.holstein-kiel.de/stoercheclub/michael-gieseler-heizung-sanitaer-klima/	logos/michael-gieseler-heizung-sanitar-klima.png	Diversas	0
+mobilitatsmanagement-thoms-e-k	Mobilitätsmanagement-Thoms e.K.	https://www.holstein-kiel.de/stoercheclub/mobilitaetsmanagement-thoms-e-k/	logos/mobilitatsmanagement-thoms-e-k.png	Diversas	0
+ms-solartechnik-gmbh	MS-Solartechnik GmbH	https://www.holstein-kiel.de/stoercheclub/ms-solartechnik-gmbh/	logos/ms-solartechnik-gmbh.png	Energia	0
+my-boo-gmbh-kustenrad-e-bike-stores	my Boo GmbH / Küstenrad E-Bike Stores	https://www.holstein-kiel.de/stoercheclub/my-boo-gmbh/	logos/my-boo-gmbh-kustenrad-e-bike-stores.png	Diversas	0
+neuwerk-architekten-ingenieure-gmbh	neuwerk Architekten + Ingenieure GmbH	https://www.holstein-kiel.de/stoercheclub/neuwerk-architekten-ingenieure-gmbh/	logos/neuwerk-architekten-ingenieure-gmbh.png	Diversas	0
+oar-gartenservice-gmbh	oar Gartenservice GmbH	https://www.holstein-kiel.de/stoercheclub/oar-gartenservice-gmbh/	logos/oar-gartenservice-gmbh.png	Diversas	0
+online-cleaning-technologies-gmbh	Online Cleaning Technologies GmbH	https://www.holstein-kiel.de/stoercheclub/online-cleaning-technologies-gmbh/	logos/online-cleaning-technologies-gmbh.png	Tecnologia	0
+original-lowe-gebr-schroder-gmbh	Original LÖWE / Gebr. Schröder GmbH	https://www.holstein-kiel.de/stoercheclub/original-loewe/	logos/original-lowe-gebr-schroder-gmbh.png	Diversas	0
+otto-dorner-entsorgung-gmbh	Otto Dörner Entsorgung GmbH	https://www.holstein-kiel.de/stoercheclub/otto-doerner-entsorgung-gmbh/	logos/otto-dorner-entsorgung-gmbh.png	Diversas	0
+parbs-osterloh-steuerkanzlei	Parbs Osterloh (Steuerkanzlei)	https://www.holstein-kiel.de/stoercheclub/parbs-osterloh-inh-stb-ra-jan-osterloh/	logos/parbs-osterloh-steuerkanzlei.png	Diversas	0
+petersen-partner-steuerberater-gbr	Petersen & Partner Steuerberater GbR	https://www.holstein-kiel.de/stoercheclub/petersen-partner-steuerberater-gbr/	logos/petersen-partner-steuerberater-gbr.png	Diversas	0
+pm-energy-gmbh	pm-energy GmbH	https://www.holstein-kiel.de/stoercheclub/pm-energy-gmbh/	logos/pm-energy-gmbh.png	Energia	0
+popp-feinkost-gmbh	Popp Feinkost GmbH	https://www.holstein-kiel.de/stoercheclub/popp-feinkost-gmbh/	logos/popp-feinkost-gmbh.png	Diversas	0
+postbank-finanzberatung-ag	Postbank Finanzberatung AG	https://www.holstein-kiel.de/stoercheclub/postbank-finanzberatung-ag/	logos/postbank-finanzberatung-ag.png	Bancos e finanças	0
+premium-mobile-kuntz-gmbh	Premium Mobile Kuntz GmbH	https://www.holstein-kiel.de/stoercheclub/premium-mobile-kuntz-gmbh/	logos/premium-mobile-kuntz-gmbh.png	Diversas	0
+provinzial-altenholz-bezirkskommissariat-lars-habermann-e-k	Provinzial Altenholz – Bezirkskommissariat Lars Habermann e.K	https://www.holstein-kiel.de/stoercheclub/provinzial-altenholz/	logos/provinzial-altenholz-bezirkskommissariat-lars-habermann-e-k.png	Diversas	0
+provinzial-nord-bandkasse-ag	Provinzial Nord Bandkasse AG	https://www.holstein-kiel.de/stoercheclub/provinzial-nord-bandkasse-ag/	logos/provinzial-nord-bandkasse-ag.png	Diversas	0
+puma-central-europe-gmbh	PUMA Central Europe GmbH	https://www.holstein-kiel.de/stoercheclub/puma-2/	logos/puma-central-europe-gmbh.png	Uniformes	0
+r-sh-radio-schleswig-holstein-regiocast-gmbh-co-kg	R.SH Radio Schleswig-Holstein / REGIOCAST GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/r-sh-radio-schleswig-holstein/	logos/r-sh-radio-schleswig-holstein-regiocast-gmbh-co-kg.png	Mídia	0
+rath-gmbh-co-kg	Rath GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/rath-gmbh-co-kg/	logos/rath-gmbh-co-kg.png	Diversas	0
+raumkreativ-tischlerei-mb	RAUMKREATIV Tischlerei MB	https://www.holstein-kiel.de/stoercheclub/raumkreativ-tischlerei-mb/	logos/raumkreativ-tischlerei-mb.png	Diversas	0
+rbk-industrie	RBK Industrie	https://www.holstein-kiel.de/stoercheclub/rbk-industrie/	logos/rbk-industrie.png	Diversas	0
+rechtsanwalt-dirk-petersen	Rechtsanwalt Dirk Petersen	https://www.holstein-kiel.de/stoercheclub/rechtsanwalt-dirk-petersen/	logos/rechtsanwalt-dirk-petersen.png	Diversas	0
+repro-dohm-gbr	Repro Dohm GbR	https://www.holstein-kiel.de/stoercheclub/repro-dohm-gbr/	logos/repro-dohm-gbr.png	Diversas	0
+rohwer-stahl-metallbau-gmbh	ROHWER STAHL & METALLBAU GMBH	https://www.holstein-kiel.de/stoercheclub/rohwer-stahl-metallbau-gmbh/	logos/rohwer-stahl-metallbau-gmbh.png	Diversas	0
+rossdam-thomsen-petersen-michael-beiersdorf-part-mbb	Rossdam, Thomsen, Petersen, Michael, Beiersdorf Part mbB	https://www.holstein-kiel.de/stoercheclub/rossdam-thomsen-petersen-michael-beiersdorf-mbh/	logos/rossdam-thomsen-petersen-michael-beiersdorf-part-mbb.png	Diversas	0
+rt-revision-treuhand-gmbh-co-kg	rt Revision + Treuhand GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/rt-revision-treuhand-gmbh-co-kg/	logos/rt-revision-treuhand-gmbh-co-kg.png	Diversas	0
+rummeli-partner-mbb	Rümmeli & Partner mbB	https://www.holstein-kiel.de/stoercheclub/ruemmeli-partner-mbb/	logos/rummeli-partner-mbb.png	Diversas	0
+s-w-elektrobau-gmbh	S&W Elektrobau GmbH	https://www.holstein-kiel.de/stoercheclub/sw-elektrobau-gmbh/	logos/s-w-elektrobau-gmbh.png	Diversas	0
+saphir-radiochirurgie-zentrum-norddeutschland-gmbh	SAPHIR Radiochirurgie Zentrum Norddeutschland GmbH	https://www.holstein-kiel.de/stoercheclub/saphir-radiochirurgie-zentrum-norddeutschland-gmbh/	logos/saphir-radiochirurgie-zentrum-norddeutschland-gmbh.png	Mídia	0
+schlemmer-markt-freund-lebensmittelmarkte-gmbh	Schlemmer-Markt Freund Lebensmittelmärkte GmbH	https://www.holstein-kiel.de/stoercheclub/schlemmer-markt-freund-lebensmittelmaerkte-gmbh/	logos/schlemmer-markt-freund-lebensmittelmarkte-gmbh.png	Diversas	0
+schmidt-hoffmann-mobilitat	Schmidt & Hoffmann Mobilität	https://www.holstein-kiel.de/stoercheclub/volkswagenzentrum-kiel/	logos/schmidt-hoffmann-mobilitat.png	Diversas	0
+schulz-kuhnapfel-bautechnik-gmbh	Schulz & Kühnapfel Bautechnik GmbH	https://www.holstein-kiel.de/stoercheclub/schulz-kuehnapfel-bautechnik-gmbh/	logos/schulz-kuhnapfel-bautechnik-gmbh.png	Tecnologia	0
+schweitzer-media-gmbh	Schweitzer Media GmbH	https://www.holstein-kiel.de/stoercheclub/schweitzer-media-gmbh/	logos/schweitzer-media-gmbh.png	Mídia	0
+sectari-gmbh	Sectari GmbH	https://www.holstein-kiel.de/stoercheclub/sectari-gmbh/	logos/sectari-gmbh.png	Diversas	0
+seloca-gmbh	SELOCA GmbH	https://www.holstein-kiel.de/stoercheclub/seloca-gmbh/	logos/seloca-gmbh.png	Diversas	0
+sievert-partner-steuerberater	Sievert & Partner Steuerberater	https://www.holstein-kiel.de/stoercheclub/sievert-partner-steuerberater/	logos/sievert-partner-steuerberater.png	Diversas	0
+sks-roltec-ag	SKS-Roltec AG	https://www.holstein-kiel.de/stoercheclub/sks-roltec-ag/	logos/sks-roltec-ag.png	Diversas	0
+soho-kitchen	SOHO Kitchen	https://www.holstein-kiel.de/stoercheclub/soho-kitchen/	logos/soho-kitchen.png	Diversas	0
+sonne-sh-gmbh	sonne.sh GmbH	https://www.holstein-kiel.de/stoercheclub/sonne-sh-gmbh/	logos/sonne-sh-gmbh.png	Diversas	0
+spedition-frank-westermann	Spedition Frank Westermann	https://www.holstein-kiel.de/stoercheclub/spedition-frank-westermann/	logos/spedition-frank-westermann.png	Diversas	0
+sport-und-freizeitcenter-kiel-indoor-soccer-sportsbar-firmenevents	Sport- und Freizeitcenter Kiel – Indoor Soccer, Sportsbar & Firmenevents	https://www.holstein-kiel.de/stoercheclub/sport-und-freizeitcenter-kiel/	logos/sport-und-freizeitcenter-kiel-indoor-soccer-sportsbar-firmenevents.png	Diversas	0
+srb-steuerberatungsgesellschaft-mbh	SRB Steuerberatungsgesellschaft mbH	https://www.holstein-kiel.de/stoercheclub/srb-steuerberatungsgesellschaft-mbh/	logos/srb-steuerberatungsgesellschaft-mbh.png	Diversas	0
+stadtwerke-sh-gmbh-co-kg	Stadtwerke SH GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/stadtwerke-sh-gmbh-co-kg/	logos/stadtwerke-sh-gmbh-co-kg.png	Diversas	0
+steiskal-gmbh-co-kg	Steiskal GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/steiskal-gmbh-co-kg/	logos/steiskal-gmbh-co-kg.png	Diversas	0
+stroer-deutsche-stadte-medien-gmbh	Ströer Deutsche Städte Medien GmbH	https://www.holstein-kiel.de/stoercheclub/stroer-deutsche-staedte-medien-gmbh/	logos/stroer-deutsche-stadte-medien-gmbh.png	Diversas	0
+sven-schuster-bau-gmbh	Sven Schuster Bau GmbH	https://www.holstein-kiel.de/stoercheclub/sven-schuster-bau-gmbh/	logos/sven-schuster-bau-gmbh.png	Diversas	0
+tas-juwelier-gmbh	Tas Juwelier GmbH	https://www.holstein-kiel.de/stoercheclub/tas-juwelier-gmbh/	logos/tas-juwelier-gmbh.png	Diversas	0
+th-ottow-e-k	Th. Ottow e.K.	https://www.holstein-kiel.de/stoercheclub/th-ottow-e-k/	logos/th-ottow-e-k.png	Diversas	0
+tim-henningsen-schornsteinfegermeister	Tim Henningsen Schornsteinfegermeister	https://www.holstein-kiel.de/stoercheclub/tim-henningsen-schornsteinfegermeister/	logos/tim-henningsen-schornsteinfegermeister.png	Telefonia	0
+tobey-fun-e-k	Tobey Fun e.K.	https://www.holstein-kiel.de/stoercheclub/tobey-fun-e-k/	logos/tobey-fun-e-k.png	Diversas	0
+ts-finance-leasing-gmbh	TS Finance & Leasing GmbH	https://www.holstein-kiel.de/stoercheclub/ts-finance-leasing-gmbh/	logos/ts-finance-leasing-gmbh.png	Bancos e finanças	0
+tuv-nord-mobilitat-gmbh-co-kg	TÜV NORD Mobilität GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/tuev-nord-mobilitaet-gmbh-co-kg/	logos/tuv-nord-mobilitat-gmbh-co-kg.png	Diversas	0
+vermeer-immobilien-gmbh	Vermeer Immobilien GmbH	https://www.holstein-kiel.de/stoercheclub/vermeer-immobilien-gmbh/	logos/vermeer-immobilien-gmbh.png	Diversas	0
+viking-telecom-business-service-gmbh	Viking Telecom Business Service GmbH	https://www.holstein-kiel.de/stoercheclub/viking-telecom-business-service-gmbh/	logos/viking-telecom-business-service-gmbh.png	Telefonia	0
+w-doormann-kopplin-gmbh-co-kg	W. Doormann & Kopplin GmbH & Co. KG	https://www.holstein-kiel.de/stoercheclub/w-doormann-kopplin-gmbh-co-kg/	logos/w-doormann-kopplin-gmbh-co-kg.png	Diversas	0
+wacken-foundation	Wacken Foundation	https://www.holstein-kiel.de/stoercheclub/wacken-foundation/	logos/wacken-foundation.png	Diversas	0
+wegner-stahr-partner-rechtsanwalte-und-notare	Wegner, Stähr & Partner – Rechtsanwälte und Notare	https://www.holstein-kiel.de/stoercheclub/wegner-straehr-partner/	logos/wegner-stahr-partner-rechtsanwalte-und-notare.png	Diversas	0
+wetreu-ntrg-mbh	Wetreu NTRG mbH	https://www.holstein-kiel.de/stoercheclub/wetreu-ntrg-mbh/	logos/wetreu-ntrg-mbh.png	Diversas	0
+wilms-gmbh	Wilms GmbH	https://www.holstein-kiel.de/stoercheclub/wilms-gmbh/	logos/wilms-gmbh.png	Diversas	0
+wir-drei-werbung-gmbh	Wir Drei Werbung GmbH	https://www.holstein-kiel.de/stoercheclub/wir-drei-werbung-gmbh/	logos/wir-drei-werbung-gmbh.png	Diversas	0
+wittenseer-quelle-mineralbrunnen-gmbh	Wittenseer Quelle Mineralbrunnen GmbH	https://www.holstein-kiel.de/stoercheclub/wittenseer-quelle-mineralbrunnen-gmbh/	logos/wittenseer-quelle-mineralbrunnen-gmbh.png	Diversas	0
+wolfgang-gruner-bau-gmbh	Wolfgang Gruner Bau GmbH	https://www.holstein-kiel.de/stoercheclub/wolfgang-gruner-bau-gmbh/	logos/wolfgang-gruner-bau-gmbh.png	Diversas	0
+zamek-frischdienst-gmbh	Zamek Frischdienst GmbH	https://www.holstein-kiel.de/stoercheclub/zamek-frischdienst-gmbh/	logos/zamek-frischdienst-gmbh.png	Diversas	0
+zippels-lauferwelt-kiel-gmbh	Zippels Läuferwelt Kiel GmbH	https://www.holstein-kiel.de/stoercheclub/zippels-laeuferwelt-kiel-gmbh/	logos/zippels-lauferwelt-kiel-gmbh.png	Diversas	0
+zwei-kommunikation-gbr	ZWEI Kommunikation GbR	https://www.holstein-kiel.de/stoercheclub/zwei-kommunikation-gbr/	logos/zwei-kommunikation-gbr.png	Educação	0
+gm	General Motors	https://www.gm.com.br/	logos/gm.png	Automobilística	0
+volkswagen	Volkswagen	https://www.vw.com.br/pt/volkswagen/volkswagen-do-brasil.html	logos/volkswagen.png	Automobilística	0
+bugatti	Bugatti	https://www.bugatti.com/	logos/bugatti.png	Automobilística	0
+toyota	Toyota	https://www.toyota.com.br/	logos/toyota.png	Automobilística	0
+bmw	BMW	https://www.bmw.com.br/	logos/bmw.png	Automobilística	0
+mercedes-benz	Mercedes-Benz	https://www.mercedes-benz.com.br/	logos/mercedes-benz.png	Automobilística	0
+ferrari	Ferrari	https://www.ferrari.com/	logos/ferrari.png	Automobilística	0
+porsche	Porsche	https://www.porsche.com/brazil/pt/	logos/porsche.png	Automobilística	0
+chevrolet	Chevrolet	https://www.chevrolet.com.br/	logos/chevrolet.png	Automobilística	0
+ford	Ford	https://www.ford.com.br/	logos/ford.png	Automobilística	0
+honda	Honda	https://www.honda.com.br/	logos/honda.png	Automobilística	0
+hyundai	Hyundai	https://www.hyundai.com.br/	logos/hyundai.png	Automobilística	0
+fiat	Fiat	https://www.fiat.com.br/	logos/fiat.png	Automobilística	0
+renault	Renault	https://www.renault.com.br/	logos/renault.png	Automobilística	0
+jeep	Jeep	https://www.jeep.com.br/	logos/jeep.png	Automobilística	0
+audi	Audi	https://www.audi.com.br/	logos/audi.png	Automobilística	0
+nissan	Nissan	https://www.nissan.com.br/	logos/nissan.png	Automobilística	0
+volvo	Volvo	https://www.volvocars.com/br/	logos/volvo.png	Automobilística	0
+caoa-chery	CAOA Chery	https://caoachery.com.br/	logos/caoa-chery.png	Automobilística	0
+mitsubishi	Mitsubishi Motors	https://www.mitsubishimotors.com.br/	logos/mitsubishi.png	Automobilística	0
+kia	Kia	https://www.kia.com/br/	logos/kia.png	Automobilística	0
+peugeot	Peugeot	https://www.peugeot.com.br/	logos/peugeot.png	Automobilística	0
+subaru	Subaru	https://www.subaru.com.br/	logos/subaru.png	Automobilística	0
+tesla	Tesla	https://www.tesla.com/pt_br	logos/tesla.png	Automobilística	0
+land-rover	Land Rover	https://www.landrover.com.br/	logos/land-rover.png	Automobilística	0
+iveco	Iveco	https://www.iveco.com/brasil	logos/iveco.png	Automobilística	0
+scania	Scania	https://www.scania.com/br/pt/home.html	logos/scania.png	Automobilística	0
+michelin	Michelin	https://www.michelin.com.br/	logos/michelin.png	Automobilística	0
+pirelli	Pirelli	https://www.pirelli.com/tyres/pt-br/carro	logos/pirelli.png	Automobilística	0
+bosch	Bosch	https://www.bosch.com.br/	logos/bosch.png	Automobilística	0
+bridgestone	Bridgestone	https://www.bridgestone.com.br/	logos/bridgestone.png	Automobilística	0
+auto-viacao-jabour	Auto Viação Jabour	https://rioonibus.com/consorcio-santa-cruz/	logos/auto-viacao-jabour.png	Viação	0
+transportes-campo-grande	Transportes Campo Grande	https://rioonibus.com/consorcio-santa-cruz/	logos/transportes-campo-grande.png	Viação	0
+auto-viacao-palmares	Auto Viação Palmares	https://rioonibus.com/consorcio-santa-cruz/	logos/auto-viacao-palmares.png	Viação	0
+reginas	Viação Reginas	https://semove.org.br/empresas/	logos/reginas.png	Viação	0
+comporte	Grupo Comporte	https://www.holdingcomporte.com.br/	logos/comporte.png	Viação	0
+expresso-pegaso	Expresso Pégaso	https://rioonibus.com/consorcio-santa-cruz/	logos/expresso-pegaso.png	Viação	0
+expresso-recreio	Expresso Recreio	https://rioonibus.com/consorcio-santa-cruz/	logos/expresso-recreio.png	Viação	0
+transportes-barra	Transportes Barra	https://rioonibus.com/consorcio-santa-cruz/	logos/transportes-barra.png	Viação	0
+transportes-redentor	Transportes Redentor	https://rioonibus.com/category/consorcios-e-empresas/	logos/transportes-redentor.png	Viação	0
+auto-viacao-algarve	Auto Viação Algarve	https://rioonibusinforma.com/quem-somos	logos/auto-viacao-algarve.png	Viação	0
+viacao-bangu	Viação Bangu	https://rioonibusinforma.com/quem-somos	logos/viacao-bangu.png	Viação	0
+rio-rotas	Rio Rotas	https://rioonibusinforma.com/quem-somos	logos/rio-rotas.png	Viação	0
+mobi-rio	Mobi-Rio	https://mobi-rio.rio.br/	logos/mobi-rio.png	Viação	0
+viacao-piracicabana	Viação Piracicabana	https://www.grupocomporte.com.br/	logos/viacao-piracicabana.png	Viação	0
+viacao-cometa	Viação Cometa	https://www.viacaocometa.com.br/	logos/viacao-cometa.png	Viação	0
+viacao-garcia	Viação Garcia	https://www.viacaogarcia.com.br/	logos/viacao-garcia.png	Viação	0
+passaro-marron	Pássaro Marron	https://www.passaromarron.com.br/	logos/passaro-marron.png	Viação	0
+viacao-sampaio	Viação Sampaio	https://www.sampaio.com.br/	logos/viacao-sampaio.png	Viação	0
+util	Viação Útil	https://www.util.com.br/	logos/util.png	Viação	0
+viacao-1001	Auto Viação 1001	https://www.autoviacao1001.com.br/	logos/viacao-1001.png	Viação	0
+viacao-gontijo	Viação Gontijo	https://www.gontijo.com.br/	logos/viacao-gontijo.png	Viação	0
+viacao-guanabara	Expresso Guanabara	https://www.expressoguanabara.com.br/	logos/viacao-guanabara.png	Viação	0
+expresso-do-sul	Expresso do Sul	https://www.expressodosul.com.br/	logos/expresso-do-sul.png	Viação	0
+viacao-andorinha	Viação Andorinha	https://www.andorinha.com/	logos/viacao-andorinha.png	Viação	0
+sancetur	Sancetur	https://www.soutransportes.com.br/	logos/sancetur.png	Viação	0
+banco-do-brasil	Banco do Brasil	https://www.bb.com.br/	logos/banco-do-brasil.png	Bancos e finanças	0
+bradesco	Bradesco	https://banco.bradesco/	logos/bradesco.png	Bancos e finanças	0
+itau	Itaú	https://www.itau.com.br/	logos/itau.png	Bancos e finanças	0
+santander	Santander	https://www.santander.com.br/	logos/santander.png	Bancos e finanças	0
+vivo	Vivo	https://www.vivo.com.br/	logos/vivo.png	Telefonia	0
+tim	TIM	https://www.tim.com.br/	logos/tim.png	Telefonia	0
+oi	Oi	https://www.oi.com.br/	logos/oi.png	Telefonia	0
+carrefour	Carrefour	https://www.carrefour.com.br/	logos/carrefour.png	Mercados	0
+assai	Assaí Atacadista	https://www.assai.com.br/	logos/assai.png	Mercados	0
+atacadao	Atacadão	https://www.atacadao.com.br/	logos/atacadao.png	Mercados	0
+grupo-mateus	Grupo Mateus	https://www.grupomateus.com.br/	logos/grupo-mateus.png	Mercados	0
+mrv	MRV	https://www.mrv.com.br/	logos/mrv.png	Construtoras	0
+direcional	Direcional Engenharia	https://www.direcional.com.br/	logos/direcional.png	Construtoras	0
+cyrela	Cyrela	https://www.cyrela.com.br/	logos/cyrela.png	Construtoras	0
+tenda	Construtora Tenda	https://www.tenda.com/	logos/tenda.png	Construtoras	0
+ambev	Ambev	https://www.ambev.com.br/	logos/ambev.png	Alimentícia	0
+brf	BRF	https://www.brf-global.com/	logos/brf.png	Alimentícia	0
+nestle	Nestlé	https://www.nestle.com.br/	logos/nestle.png	Alimentícia	0
+ifood	iFood	https://www.ifood.com.br/	logos/ifood.png	Alimentícia	0
+mcdonalds	McDonald’s	https://www.mcdonalds.com.br/	logos/mcdonalds.png	Alimentícia	0
+jbs	JBS	https://jbs.com.br/	logos/jbs.png	Alimentícia	0
+betano	Betano	https://www.betano.com/	logos/betano.png	Bets	0
+bet365	bet365	https://www.bet365.com/	logos/bet365.png	Bets	0
+pixbet	Pixbet	https://pixbet.com/	logos/pixbet.png	Bets	0
+kto	KTO	https://www.kto.bet.br/	logos/kto.png	Bets	0
+sportingbet	Sportingbet	https://www.sportingbet.com/	logos/sportingbet.png	Bets	0
+betnacional	Betnacional	https://www.betnacional.com/	logos/betnacional.png	Bets	0
+betfair	Betfair	https://www.betfair.com/	logos/betfair.png	Bets	0
+nike	Nike	https://www.nike.com.br/	logos/nike.png	Uniformes	0
+umbro	Umbro	https://www.umbro.com.br/	logos/umbro.png	Uniformes	0
+penalty	Penalty	https://www.penalty.com.br/	logos/penalty.png	Uniformes	0
+topper	Topper	https://www.topper.com.br/	logos/topper.png	Uniformes	0
+joma	Joma	https://www.joma-sport.com/	logos/joma.png	Uniformes	0
+mizuno	Mizuno	https://www.mizuno.com.br/	logos/mizuno.png	Uniformes	0
+diadora	Diadora	https://www.diadora.com/	logos/diadora.png	Uniformes	0
+fila	Fila	https://www.fila.com.br/	logos/fila.png	Uniformes	0
+macron	Macron	https://www.macron.com/	logos/macron.png	Uniformes	0
+errea	Erreà	https://www.errea.com/	logos/errea.png	Uniformes	0
+hummel	hummel	https://www.hummel.net/	logos/hummel.png	Uniformes	0
+reebok	Reebok	https://www.reebok.com/	logos/reebok.png	Uniformes	0
+lotto	Lotto	https://www.lotto.it/	logos/lotto.png	Uniformes	0
+uhlsport	Uhlsport	https://www.uhlsport.com/	logos/uhlsport.png	Uniformes	0
+kanxa	Kanxa	https://www.kanxa.com.br/	logos/kanxa.png	Uniformes	0
+dray	Dray	https://www.dray.com.br/	logos/dray.png	Uniformes	0
+oxn	OXN	https://www.oxn.com.br/	logos/oxn.png	Uniformes	0
+super-bolla	Super Bolla	https://www.superbolla.com.br/	logos/super-bolla.png	Uniformes	0
+icon-sports	Icone Sports	https://www.iconesports.com.br/	logos/icon-sports.png	Uniformes	0
+capelli-sport	Capelli Sport	https://capellisport.com/	logos/capelli-sport.png	Uniformes	0
+jako	JAKO	https://www.jako.com/	logos/jako.png	Uniformes	0
+finta	Finta	https://www.finta.com.br/	logos/finta.png	Uniformes	0
+lupo	Lupo Sport	https://www.lupo.com.br/	logos/lupo.png	Uniformes	0
+w-a-sport	W.A. Sport	https://wasport.com.br/	logos/w-a-sport.png	Uniformes	0
+uniforme-nike	Nike	https://www.nike.com.br/	logos/uniforme-nike.png	Uniformes	1
+uniforme-adidas	adidas	https://www.adidas.com.br/	logos/uniforme-adidas.png	Uniformes	1
+uniforme-umbro	Umbro	https://www.umbro.com.br/	logos/uniforme-umbro.png	Uniformes	1
+uniforme-puma	Puma	https://br.puma.com/	logos/uniforme-puma.png	Uniformes	1
+uniforme-penalty	Penalty	https://www.penalty.com.br/	logos/uniforme-penalty.png	Uniformes	1
+uniforme-topper	Topper	https://www.topper.com.br/	logos/uniforme-topper.png	Uniformes	1
+uniforme-joma	Joma	https://www.joma-sport.com/	logos/uniforme-joma.png	Uniformes	1
+uniforme-mizuno	Mizuno	https://www.mizuno.com.br/	logos/uniforme-mizuno.png	Uniformes	1
+uniforme-new-balance	New Balance	https://www.newbalance.com.br/	logos/uniforme-new-balance.png	Uniformes	1
+uniforme-kappa	Kappa	https://www.kappa.com.br/	logos/uniforme-kappa.png	Uniformes	1
+uniforme-diadora	Diadora	https://www.diadora.com/	logos/uniforme-diadora.png	Uniformes	1
+uniforme-fila	Fila	https://www.fila.com.br/	logos/uniforme-fila.png	Uniformes	1
+uniforme-macron	Macron	https://www.macron.com/	logos/uniforme-macron.png	Uniformes	1
+uniforme-errea	Erreà	https://www.errea.com/	logos/uniforme-errea.png	Uniformes	1
+uniforme-hummel	hummel	https://www.hummel.net/	logos/uniforme-hummel.png	Uniformes	1
+uniforme-kelme	Kelme	https://www.kelme.com/	logos/uniforme-kelme.png	Uniformes	1
+uniforme-reebok	Reebok	https://www.reebok.com/	logos/uniforme-reebok.png	Uniformes	1
+uniforme-lotto	Lotto	https://www.lotto.it/	logos/uniforme-lotto.png	Uniformes	1
+uniforme-uhlsport	Uhlsport	https://www.uhlsport.com/	logos/uniforme-uhlsport.png	Uniformes	1
+uniforme-kanxa	Kanxa	https://www.kanxa.com.br/	logos/uniforme-kanxa.png	Uniformes	1
+uniforme-dray	Dray	https://www.dray.com.br/	logos/uniforme-dray.png	Uniformes	1
+uniforme-oxn	OXN	https://www.oxn.com.br/	logos/uniforme-oxn.png	Uniformes	1
+uniforme-super-bolla	Super Bolla	https://www.superbolla.com.br/	logos/uniforme-super-bolla.png	Uniformes	1
+uniforme-volt	Volt Sport	https://volt-sports.com.br/	logos/uniforme-volt.png	Uniformes	1
+uniforme-icon-sports	Icone Sports	https://www.iconesports.com.br/	logos/uniforme-icon-sports.png	Uniformes	1
+uniforme-capelli-sport	Capelli Sport	https://capellisport.com/	logos/uniforme-capelli-sport.png	Uniformes	1
+uniforme-jako	JAKO	https://www.jako.com/	logos/uniforme-jako.png	Uniformes	1
+uniforme-finta	Finta	https://www.finta.com.br/	logos/uniforme-finta.png	Uniformes	1
+uniforme-lupo	Lupo Sport	https://www.lupo.com.br/	logos/uniforme-lupo.png	Uniformes	1
+uniforme-w-a-sport	W.A. Sport	https://wasport.com.br/	logos/uniforme-w-a-sport.png	Uniformes	1

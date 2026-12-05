@@ -68,6 +68,6 @@ def build(args):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("original",type=Path);p.add_argument("--sevenzip",default="7z")
-    p.add_argument("--out",type=Path,default=HERE/"dist");p.add_argument("--version",default="3.0.0")
+    p.add_argument("--out",type=Path,default=HERE/"dist");p.add_argument("--version",default="3.2.0")
     p.add_argument("--motor",type=Path,default=GAME/ENGINE)
     build(p.parse_args())

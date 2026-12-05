@@ -5,7 +5,7 @@
 ### BF27 Remastered · Uma nova dimensão para a gestão do futebol.
 
 ![Temporada 2027](https://img.shields.io/badge/Temporada-2027-16a34a?style=for-the-badge)
-![Java](https://img.shields.io/badge/Linguagem-Java-f89820?style=for-the-badge)
+![Java 25](https://img.shields.io/badge/Java-25-f89820?style=for-the-badge)
 ![Projeto independente](https://img.shields.io/badge/Projeto-Independente-2563eb?style=for-the-badge)
 
 **Melhor patch atual do brasfoot22-23!.**
@@ -163,7 +163,7 @@ O compromisso do projeto é priorizar fontes confiáveis, documentar os dados hi
 
 O projeto é desenvolvido em **Java**, aproveitando e expandindo sua arquitetura existente.
 
-Os princípios técnicos desta edição são:
+O motor desta edição roda em Java 25. Os princípios técnicos são:
 
 - Integração entre calendário, partidas, finanças, contratos, treinamento, infraestrutura, IA e histórico;
 - Reutilização dos sistemas existentes sempre que possível;
@@ -188,11 +188,17 @@ A tabela apresenta as principais frentes de desenvolvimento do BF27 Remastered. 
 | 🎨 Interface e dados | Modernizar telas e revisar escudos, estádios, estatísticas e geração de nomes. |
 | 🧪 Estabilidade | Testar carreiras de múltiplas temporadas, migração de saves e regressões. |
 
+## Clubes e busca de jogadores
+
+Na aba de clubes, escolha uma série, competição internacional ou estado para ver os escudos em uma grade. A busca filtra o grupo selecionado — inclusive os clubes internacionais — e a opção **Todos os clubes** amplia a consulta para toda a lista. Ao abrir a tela de negociação a partir de **Procurar**, o jogo seleciona automaticamente o clube de origem e o jogador escolhido.
+
 ## Finanças do clube
 
 Abra **Finanças** na barra do clube para consultar o extrato, os vencimentos e a projeção por campeonato. A bilheteria prevista considera os mandos já agendados e a arrecadação da carreira. O prêmio por título aparece separadamente. Em uma carreira antiga, o extrato começa pelo saldo de abertura.
 
-Em **Contas e crédito**, confira o total com juros e o prazo antes de contratar. Em **Interessados**, veja as empresas compatíveis com a divisão e a reputação do clube. **Propor contrato** permite consultar o catálogo completo e negociar espaço, duração, pagamentos mensais ou anuais, luvas e bônus por vitória. A primeira parcela vence na assinatura. Os valores e as exigências são simulados pelo jogo.
+Em **Contas e crédito**, confira o total com juros e o prazo antes de contratar. Em **Interessados**, veja as empresas compatíveis com a divisão e a reputação do clube. **Propor contrato** permite filtrar por setor, espaço na camisa, preferência de pagamento e valor anual ou mensal, além de negociar duração, luvas e bônus por vitória. O catálogo reúne mais de 400 empresas de automóveis, mercados, construção, transporte, bancos, telefonia, alimentação, apostas e outros setores.
+
+A aba **Uniformes** lista fabricantes separadamente dos patrocinadores. Um contrato de fornecedor produz as camisas do clube e ocupa sua própria categoria; cada categoria aceita apenas um contrato ativo. Os valores e as exigências dos contratos são estimativas simuladas pelo jogo, não ofertas comerciais reais.
 
 ## 📥 Como jogar
 

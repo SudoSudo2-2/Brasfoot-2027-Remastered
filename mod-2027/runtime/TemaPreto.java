@@ -50,6 +50,7 @@ public final class TemaPreto {
     }
 
     private static void catalogos(Component c){
+        if(c instanceof a.gx)TimesUI.observarProcura((a.gx)c);
         if(c instanceof JTree){TimesUI.abrir((JTree)c);return;}
         if(c instanceof Container)for(Component child:((Container)c).getComponents())catalogos(child);
     }
