@@ -2,6 +2,9 @@
 import struct
 
 def instrumentar(data):
+    assinaturas = [b"(Lbest/ah;II)V", b"(Lbest/ah;J)V"]
+    if b"brasil2027/Financas" in data and all(assinatura in data for assinatura in assinaturas):
+        return data
     count = int.from_bytes(data[8:10], "big")
     pos = 10
     entries = [None]

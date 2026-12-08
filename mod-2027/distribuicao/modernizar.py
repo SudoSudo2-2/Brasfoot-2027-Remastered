@@ -18,7 +18,7 @@ def motor(base, saida, javac, version):
         for nome in original.namelist():
             if nome.endswith(".jar") and "/" not in nome:
                 original.extract(nome, classes)
-        fontes = ["Gestao", "GestaoUI", "AgendaClube", "Financas", "FinancasUI", "Premiacao", "Estadual", "CopaBrasil", "CopaBrasil2027", "Intercontinental", "Mundial2029", "ProjecaoFinanceira",
+        fontes = ["Gestao", "GestaoUI", "AgendaClube", "AgendaUI", "AutoSubstituicao", "Repescagem", "Financas", "FinancasUI", "Premiacao", "Estadual", "CopaBrasil", "CopaBrasil2027", "Intercontinental", "Mundial2029", "ProjecaoFinanceira",
                   "TabelaAcademia", "CentroUI", "JunioresUI", "MenuFrame", "Apresentacao", "TelaUtil", "Fundos", "TemaPreto", "CarreiraRemaster", "TimesUI"]
         subprocess.run([javac, "--release", "25", "-encoding", "UTF-8", "-cp", f"{base};{classes}/*",
                         "-d",str(classes),*[str(MOD/"runtime"/(f+".java")) for f in fontes],str(MOD/"runtime/editor/aD.java")],check=True)

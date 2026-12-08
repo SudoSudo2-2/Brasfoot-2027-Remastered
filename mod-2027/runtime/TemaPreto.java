@@ -18,6 +18,7 @@ public final class TemaPreto {
     private TemaPreto() {}
 
     static void opcoes(a.eg painel) {
+        AutoSubstituicao.observar(painel);
         try {
             java.lang.reflect.Field campo=a.eg.class.getDeclaredField("Hx");
             campo.setAccessible(true);
@@ -31,6 +32,7 @@ public final class TemaPreto {
                 JOptionPane.showMessageDialog(painel,"A preferência foi salva. Reabra o Brasfoot para aplicar o tema.");
             });
             menu.add(escuro);
+            AutoSubstituicao.adicionarOpcao(menu);
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException("Menu Opções indisponível",e);
         }

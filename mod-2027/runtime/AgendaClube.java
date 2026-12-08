@@ -164,7 +164,10 @@ public final class AgendaClube {
         if(!Boolean.TRUE.equals(VIRADA.get())) carreira.V();
     }
     public static Boolean controlePartida(ah clube) {
-        return Boolean.TRUE.equals(SIMULANDO.get()) ? Boolean.FALSE : clube.jZ();
+        // When the calendar skips a match, use the engine's native headless
+        // simulation loop. The live-match branch waits for the match-screen clock.
+        return Boolean.TRUE.equals(SIMULANDO.get()) ? Boolean.FALSE
+            : clube != null && Boolean.TRUE.equals(clube.jZ());
     }
     public static boolean interfaceAtiva(f carreira) {
         return carreira.bs && !Boolean.TRUE.equals(SIMULANDO.get());
@@ -177,6 +180,56 @@ public final class AgendaClube {
         dia.f(0);
         dia.f(1);
         dia.a(true);
+    }
+    /** Keeps unfinished knockout fixtures attached to a reachable calendar date. */
+    public static boolean assegurarPartidasFuturas(Collection<best.I> jogos,int tipo) {
+        if(c.a.SR==null || jogos==null || jogos.isEmpty()) return false;
+        ArrayList<best.I> pendentes=new ArrayList<>();
+        for(best.I jogo:jogos) if(jogo!=null && !jogo.e()) pendentes.add(jogo);
+        if(pendentes.isEmpty()) return true;
+        int atual=c.a.SR.J();
+        boolean precisaMover=false;
+        for(best.I jogo:pendentes) {
+            boolean encontrado=false;
+            for(int i=0;i<c.a.SR.R().size();i++) {
+                best.a dia=(best.a)c.a.SR.R().get(i);
+                if(!dia.h().contains(jogo)) continue;
+                encontrado=true;
+                if(i<atual || dia.e()) precisaMover=true;
+                break;
+            }
+            if(!encontrado) precisaMover=true;
+        }
+        if(!precisaMover) return true;
+        int destino=-1;
+        for(int i=Math.max(0,atual+1);i<c.a.SR.R().size();i++) {
+            best.a dia=(best.a)c.a.SR.R().get(i);
+            if(dia.e()) continue;
+            boolean conflito=false;
+            for(Object item:dia.h()) {
+                best.I existente=(best.I)item;
+                if(pendentes.contains(existente)) continue;
+                for(best.I pendente:pendentes) {
+                    if(existente.hc()==pendente.hc() || existente.hc()==pendente.hd()
+                            || existente.hd()==pendente.hc() || existente.hd()==pendente.hd()) {
+                        conflito=true;break;
+                    }
+                }
+                if(conflito) break;
+            }
+            if(conflito) continue;
+            destino=i;
+            break;
+        }
+        if(destino<0) return false;
+        for(Object item:c.a.SR.R()) ((best.a)item).h().removeAll(pendentes);
+        best.a dia=(best.a)c.a.SR.R().get(destino);
+        int tipoOriginal=dia.b();
+        try {
+            dia.a(tipo);
+            for(best.I pendente:pendentes) dia.a(pendente);
+        } finally { dia.a(tipoOriginal); }
+        return true;
     }
     static void prepararEscalacao(ah clube,best.I jogo) {
         boolean casa=jogo.hc()==clube;
@@ -201,18 +254,28 @@ public final class AgendaClube {
         clube.I(true);
     }
     static boolean passo(f carreira,LocalDate destino) {
+        return passo(carreira,destino,best.f.B());
+    }
+    static boolean passo(f carreira,LocalDate destino,ah clube) {
         best.a rodada=(best.a)carreira.R().get(carreira.J());
         LocalDate data=Folha.data(rodada.a());
         if(data.isAfter(destino) || carreira.bk) return false;
         if(!rodada.e() && !rodada.h().isEmpty()) {
-            // The quick-match path uses the same engine and postseason dispatch as the native round.
+            // If the selected date is the user's match, leave it pending so closing
+            // the calendar opens the normal match screen instead of skipping it.
+            for(Object item:rodada.h()) {
+                best.I jogo=(best.I)item;
+                if((jogo.hc()==clube || jogo.hd()==clube) && !jogo.e()
+                    && data.equals(destino)) return false;
+            }
+            // Earlier matches run through the native c.b full simulation and round dispatcher.
             SIMULANDO.set(true);
             try {
                 for(Object item:rodada.h()) {
                     best.I jogo=(best.I)item;
-                    for(ah clube:new ah[]{jogo.hc(),jogo.hd()})
-                        if(Boolean.TRUE.equals(clube.jZ()) && !clube.kf())
-                            prepararEscalacao(clube,jogo);
+                    for(ah participante:new ah[]{jogo.hc(),jogo.hd()})
+                        if(Boolean.TRUE.equals(participante.jZ()) && !participante.kf())
+                            prepararEscalacao(participante,jogo);
                 }
                 ah.kh();
                 best.I.he();
@@ -221,6 +284,11 @@ public final class AgendaClube {
             return data.isBefore(destino);
         }
         fecharDiaLivre(rodada);
+        if(data.equals(destino)) {
+            // Process the requested day inclusively, while keeping its date selected.
+            avancar(carreira,carreira.J());
+            return false;
+        }
         if(!data.isBefore(destino)) return false;
         if(carreira.J()+1>=carreira.R().size()) {
             // The native year-end screen owns awards, contract decisions and season setup.
@@ -239,6 +307,8 @@ public final class AgendaClube {
         int inicio=carreira.J();
         for(int i=inicio;i<=destino;i++) {
             carreira.l(i);
+            Repescagem.retomar();
+            Intercontinental.retomar();
             Calendar dia=carreira.bb();
             if(dia.get(Calendar.MONTH)==Calendar.DECEMBER && carreira.isJogaIntClubes()){
                 if(!(carreira.aR() instanceof Intercontinental))Intercontinental.install();

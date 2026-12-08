@@ -27,6 +27,7 @@ public final class Intercontinental extends f.A {
         if (!c.a.SR.isJogaIntClubes()) return;
         if (!(c.a.SR.aR() instanceof Intercontinental))
             c.a.SR.a(new Intercontinental());
+        retomar();
         // The native world-cup trigger may run before Libertadores has a champion.
         for (int i=0;i<c.a.SR.R().size();i++) {
             best.a day=(best.a)c.a.SR.R().get(i);
@@ -35,7 +36,31 @@ public final class Intercontinental extends f.A {
         }
     }
 
+    public static void retomar() {
+        if(c.a.SR!=null && c.a.SR.aR() instanceof Intercontinental cup)
+            cup.retomarEtapa();
+    }
+
+    private void retomarEtapa() {
+        Stage active=null;
+        for(int i=stages.size()-1;i>=0;i--) {
+            Stage candidate=(Stage)stages.get(i);
+            if(!candidate.done) {active=candidate;break;}
+        }
+        if(active==null || active.zp().isEmpty()) return;
+        G round=(G)active.zp().get(0);
+        if(round.zW().isEmpty()) return;
+        boolean completa=true;
+        for(Object item:round.zW()) if(!((I)item).e()) {completa=false;break;}
+        if(completa) advance(active);
+        else AgendaClube.assegurarPartidasFuturas(round.zW(),96);
+    }
+
     public void zC() {
+        if(!stages.isEmpty()) {
+            retomarEtapa();
+            for(z stage:stages) if(!((Stage)stage).done) return;
+        }
         if (c.a.SR.aI()==null || c.a.SR.aF()==null || c.a.SR.aP()==null
                 || c.a.SR.aO()==null || c.a.SR.aL()==null || c.a.SR.aQ()==null) return;
         ah eu=c.a.SR.aI().cS(), sa=c.a.SR.aF().cS(), na=c.a.SR.aP().cS();
@@ -50,7 +75,11 @@ public final class Intercontinental extends f.A {
 
     public void start(ah uefa, ah conmebol, ah concacaf, ah caf, ah afc, ah ofc) {
         int season = Temporada.ano();
-        if (year == season && !stages.isEmpty()) return;
+        if (!stages.isEmpty()) {
+            retomarEtapa();
+            for(z stage:stages) if(!((Stage)stage).done) return;
+            if(year==season) return;
+        }
         if (Arrays.asList(uefa,conmebol,concacaf,caf,afc,ofc).contains(null)) return;
         if (new HashSet<ah>(Arrays.asList(uefa,conmebol,concacaf,caf,afc,ofc)).size()!=6) return;
         ArrayList<Integer> slots = new ArrayList<Integer>();
@@ -66,7 +95,8 @@ public final class Intercontinental extends f.A {
             if(!busy)slots.add(i);
         }
         if (slots.size()<4) return;
-        dates = new int[4];
+        if(dates==null || dates.length!=4) dates=new int[4];
+        Arrays.fill(dates,-1);
         for (int i=0;i<4;i++) dates[i]=slots.get(i*(slots.size()-1)/3);
         year=season;
         stages.clear(); europe=uefa; south=conmebol; north=concacaf;
@@ -75,11 +105,31 @@ public final class Intercontinental extends f.A {
         draw(africaFirst?caf:afc, ofc);
     }
 
+    private int escolherData(int phase,ah... clubs) {
+        if(dates!=null && phase<dates.length && dataLivre(dates[phase],clubs)) return dates[phase];
+        for(int i=c.a.SR.J()+1;i<c.a.SR.R().size();i++) if(dataLivre(i,clubs)) return i;
+        return -1;
+    }
+
+    private boolean dataLivre(int index,ah... clubs) {
+        if(index<=c.a.SR.J() || index>=c.a.SR.R().size()) return false;
+        best.a day=(best.a)c.a.SR.R().get(index);
+        if(day.e()) return false;
+        for(Object item:day.h()) {
+            I match=(I)item;
+            for(ah club:clubs) if(match.hc()==club || match.hd()==club) return false;
+        }
+        return true;
+    }
+
     private void draw(ah... clubs) {
         int phase=stages.size();
+        int index=escolherData(phase,clubs);
+        if(index<0) throw new IllegalStateException("Não há data futura para a Copa Intercontinental");
+        dates[phase]=index;
         Stage bracket=new Stage(this, clubs.length, phase);
         stages.add(bracket);
-        best.a day=(best.a)c.a.SR.R().get(dates[phase]);
+        best.a day=(best.a)c.a.SR.R().get(index);
         int original=day.b();
         try {
             day.a(96);

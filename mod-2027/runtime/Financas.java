@@ -41,7 +41,9 @@ public final class Financas {
             // Os sete índices da edição 3.1 continuam a identificar os contratos salvos.
             espaco=fornecedor?UNIFORME:master?0:ombro?1:(h%17==0?7:(h/7)%7);
             periodoPreferido=nivel>=3 || h%3==0?12:1;
-            divisao=5-nivel;reputacao=nivel*2;
+            divisao=5-nivel;
+            // The native club reputation scale is 0-5; sponsor tiers use it directly.
+            reputacao=nivel;
             anual=new long[]{48000,180000,750000,3200000,12000000}[nivel]*(80+(h/17)%61)/100;
         }
         boolean interessa(ah time){

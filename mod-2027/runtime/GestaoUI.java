@@ -5,10 +5,18 @@ import best.ah;
 import best.F;
 import java.awt.BorderLayout;
 import java.awt.Component;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.FlowLayout;
+import java.awt.Insets;
 import java.awt.Window;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import java.lang.reflect.Field;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 
@@ -29,6 +37,8 @@ public final class GestaoUI {
         if (panel == null || panel.qp() == null) return;
         EstadiosCarreira.migrar(c.a.SR);
         TemaPreto.opcoes(panel);
+        redirecionarSaldo(panel);
+        ocultarFinancasNativas(bar);
         JButton stadium = null, youth = null;
         for (Component item : bar.getComponents()) {
             if (!(item instanceof JButton)) continue;
@@ -72,6 +82,66 @@ public final class GestaoUI {
         AgendaUI.botao(bar,date,panel,"Calendário",inbox.isVisible());
         FinancasUI.botao(bar,date,panel,inbox.isVisible());
         if (inbox.isVisible()) inbox.setText(Gestao.consultar(panel.qp()).isEmpty() ? "Mensagens" : "Mensagens •");
+        organizarBarra(bar,date);
+    }
+
+    private static void ocultarFinancasNativas(JToolBar bar) {
+        for (Component item : bar.getComponents()) if (item instanceof JButton button
+                && button.getClientProperty("brasfoot.financas") == null && button.getText() != null) {
+            String nome = java.text.Normalizer.normalize(button.getText().trim(), java.text.Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "").toLowerCase(java.util.Locale.ROOT);
+            if (nome.equals("financas") || nome.equals("financeiro") || nome.equals("finance")) button.setVisible(false);
+        }
+    }
+
+    private static void redirecionarSaldo(eg painel) {
+        try {
+            Field campo = eg.class.getDeclaredField("Iw");
+            campo.setAccessible(true);
+            JLabel saldo = (JLabel)campo.get(painel);
+            if (saldo == null || Boolean.TRUE.equals(saldo.getClientProperty("brasfoot.financas.patch"))) return;
+            for (MouseListener listener : saldo.getMouseListeners()) saldo.removeMouseListener(listener);
+            saldo.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            saldo.setToolTipText("Abrir as finanças do patch");
+            saldo.addMouseListener(new MouseAdapter() {
+                @Override public void mouseClicked(MouseEvent evento) {
+                    if (SwingUtilities.isLeftMouseButton(evento) && painel.qp() != null)
+                        new FinancasUI(painel).abrir();
+                }
+            });
+            saldo.putClientProperty("brasfoot.financas.patch", Boolean.TRUE);
+        } catch (ReflectiveOperationException ex) {
+            throw new IllegalStateException("Atalho nativo do caixa indisponível", ex);
+        }
+    }
+
+    private static void organizarBarra(JToolBar bar, JLabel data) {
+        Dimension aba = new Dimension(68, 60);
+        for (Component item : bar.getComponents()) if (item instanceof JButton button) {
+            button.setPreferredSize(aba);
+            button.setMinimumSize(aba);
+            button.setMaximumSize(aba);
+            button.setHorizontalAlignment(SwingConstants.CENTER);
+            button.setHorizontalTextPosition(SwingConstants.CENTER);
+            button.setVerticalTextPosition(SwingConstants.BOTTOM);
+            button.setIconTextGap(2);
+            button.setMargin(new Insets(1, 1, 1, 1));
+            button.setFont(button.getFont().deriveFont(Font.BOLD, 11f));
+            if (button.getIcon() instanceof ImageIcon icone && icone.getIconWidth() > 0
+                    && !Boolean.TRUE.equals(button.getClientProperty("brasfoot.icone.uniforme"))) {
+                button.setIcon(new ImageIcon(icone.getImage().getScaledInstance(28, 28, java.awt.Image.SCALE_SMOOTH)));
+                button.putClientProperty("brasfoot.icone.uniforme", Boolean.TRUE);
+            }
+        }
+        int larguraData = Math.max(86, data.getPreferredSize().width);
+        Dimension dataUniforme = new Dimension(larguraData, 60);
+        data.setPreferredSize(dataUniforme);
+        data.setMinimumSize(dataUniforme);
+        data.setMaximumSize(dataUniforme);
+        data.setHorizontalAlignment(SwingConstants.CENTER);
+        data.setVerticalAlignment(SwingConstants.CENTER);
+        bar.revalidate();
+        bar.repaint();
     }
 
     static void atualizarCaixa(eg painel) {
